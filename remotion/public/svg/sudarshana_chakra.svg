@@ -1,0 +1,30 @@
+<svg width="600" height="600" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="600" height="600" fill="none"/>
+<g id="Generated illustration" clip-path="url(#clip0_0_1)">
+<g id="background"><path id="Vector" d="M600 0H0V600H600V0Z" fill="none"/></g>
+<g id="chakra" data-pivot="300 300">
+<circle id="Vector_2" fill="#F2B52A" stroke-width="2" stroke="#92713A" cx="300" cy="300" r="200"/>
+<circle id="Vector_3" fill="#E8821E" stroke-width="1.5" stroke="#92713A" cx="300" cy="300" r="156"/>
+<path id="Vector_4" fill="#F6D45C" stroke-width="1.2" stroke-linejoin="round" stroke="#92713A" d="M454.9 281.3L544 300L454.9 318.7Z"/>
+<path id="Vector_5" fill="#F6D45C" stroke-width="1.2" stroke-linejoin="round" stroke="#92713A" d="M443.5 361.3L511.3 422L424.8 393.6Z"/>
+<path id="Vector_6" fill="#F6D45C" stroke-width="1.2" stroke-linejoin="round" stroke="#92713A" d="M393.6 424.8L422 511.3L361.3 443.5Z"/>
+<path id="Vector_7" fill="#F6D45C" stroke-width="1.2" stroke-linejoin="round" stroke="#92713A" d="M318.7 454.9L300 544L281.3 454.9Z"/>
+<path id="Vector_8" fill="#F6D45C" stroke-width="1.2" stroke-linejoin="round" stroke="#92713A" d="M238.7 443.5L178 511.3L206.4 424.8Z"/>
+<path id="Vector_9" fill="#F6D45C" stroke-width="1.2" stroke-linejoin="round" stroke="#92713A" d="M175.2 393.6L88.7 422L156.5 361.3Z"/>
+<path id="Vector_10" fill="#F6D45C" stroke-width="1.2" stroke-linejoin="round" stroke="#92713A" d="M145.1 318.7L56 300L145.1 281.3Z"/>
+<path id="Vector_11" fill="#F6D45C" stroke-width="1.2" stroke-linejoin="round" stroke="#92713A" d="M156.5 238.7L88.7 178L175.2 206.4Z"/>
+<path id="Vector_12" fill="#F6D45C" stroke-width="1.2" stroke-linejoin="round" stroke="#92713A" d="M206.4 175.2L178 88.7L238.7 156.5Z"/>
+<path id="Vector_13" fill="#F6D45C" stroke-width="1.2" stroke-linejoin="round" stroke="#92713A" d="M281.3 145.1L300 56L318.7 145.1Z"/>
+<path id="Vector_14" fill="#F6D45C" stroke-width="1.2" stroke-linejoin="round" stroke="#92713A" d="M361.3 156.5L422 88.7L393.6 175.2Z"/>
+<path id="Vector_15" fill="#F6D45C" stroke-width="1.2" stroke-linejoin="round" stroke="#92713A" d="M424.8 206.4L511.3 178L443.5 238.7Z"/>
+<circle id="Vector_16" fill="#F6D45C" stroke-width="1.5" stroke="#92713A" cx="300" cy="300" r="60"/>
+</g>
+<g id="glow" data-pivot="300 300">
+<circle id="Vector_17" fill="url(#paint0_radial_0_1)" cx="300" cy="300" r="260"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(300 300) scale(260 260)"><stop offset="0.7" stop-color="#FFE9A0" stop-opacity="0"/><stop offset="0.8" stop-color="#F6D45C" stop-opacity="0.3"/><stop offset="1" stop-color="#F6D45C" stop-opacity="0"/></radialGradient>
+<clipPath id="clip0_0_1"><rect width="600" height="600" fill="white"/></clipPath>
+</defs>
+</svg>

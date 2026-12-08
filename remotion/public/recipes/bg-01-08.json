@@ -1,0 +1,162 @@
+{
+  "verse_id": "bg-01-08",
+  "channel_bug": "G",
+  "audio": "bg-01-08/voice.wav",
+  "timings": "bg-01-08/timings.json",
+  "scenes": [
+    {
+      "type": "hook",
+      "cue": "Six names in one breath",
+      "from": 9.5,
+      "to": 14.5,
+      "props": {
+        "eyebrow": "VERSE 1.8",
+        "headline": "SIX NAMES IN ONE BREATH",
+        "chip": "A ROLL CALL OF REASSURANCE"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "title",
+      "from": 0.0,
+      "to": 9.5,
+      "props": {
+        "book_chip": "BHAGAVAD GITA \u00b7 1.8",
+        "deva": [
+          "\u092d\u0935\u093e\u0928\u094d\u092d\u0940\u0937\u094d\u092e\u0936\u094d\u091a \u0915\u0930\u094d\u0923\u0936\u094d\u091a",
+          "\u0915\u0943\u092a\u0936\u094d\u091a \u0938\u092e\u093f\u0924\u093f\u091e\u094d\u091c\u092f\u0903 \u0964",
+          "\u0905\u0936\u094d\u0935\u0924\u094d\u0925\u093e\u092e\u093e \u0935\u093f\u0915\u0930\u094d\u0923\u0936\u094d\u091a",
+          "\u0938\u094c\u092e\u0926\u0924\u094d\u0924\u093f\u0938\u094d\u0924\u0925\u0948\u0935 \u091a \u0965\u096e\u0965"
+        ],
+        "latin": "Bhagavad Gita 1.8 \u00b7 the roll call, chanted"
+      }
+    },
+    {
+      "type": "spotlight",
+      "cue": "Bheeshma",
+      "from": 14.5,
+      "to": 22.0,
+      "props": {
+        "char": "bhishma",
+        "pose": "idle",
+        "background": "bg_celestial",
+        "eyebrow": "THE GRANDSIRE",
+        "headline": "VICTORIOUS IN BATTLE",
+        "glow": "cool"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "spotlight",
+      "cue": "Karna",
+      "from": 22.0,
+      "to": 30.0,
+      "props": {
+        "char": "karna",
+        "pose": "idle",
+        "background": "bg_battlefield",
+        "eyebrow": "THE COMPLICATED LOYALTY",
+        "headline": "KARNA",
+        "glow": "hot"
+      },
+      "music": "low"
+    },
+    {
+      "type": "two_armies",
+      "cue": "Every name a reassurance",
+      "from": 30.0,
+      "to": 40.0,
+      "props": {
+        "left_army": "army_kaurava",
+        "right_army": "army_pandava",
+        "keyword": "SIX ON HIS SIDE",
+        "background": "bg_battlefield_dusk"
+      },
+      "music": "drop"
+    },
+    {
+      "type": "reflection",
+      "cue": "Every reassurance a quiet",
+      "from": 40.0,
+      "to": 47.0,
+      "props": {
+        "glyph_svg": "gada_mace",
+        "left": {
+          "char": "duryodhana",
+          "pose": "idle"
+        },
+        "right": {
+          "char": "bhishma",
+          "pose": "idle"
+        },
+        "dividing_line": false
+      },
+      "music": "low"
+    },
+    {
+      "type": "emphasis",
+      "cue": "Naming is boasting",
+      "from": 47.0,
+      "to": 53.0,
+      "props": {
+        "big_text": "NAMING IS BOASTING",
+        "sub_text": "BOASTING IS FEAR",
+        "halo_color": "hot"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "outro",
+      "cue": "Who do you list",
+      "from": 53.0,
+      "to": 60.0,
+      "props": {
+        "left_char": "krishna",
+        "right_char": "arjuna",
+        "halo_svg": "lotus",
+        "headline": "WHO DO YOU LIST WHEN YOU NEED TO FEEL BIG?",
+        "chips": [
+          "NEXT \u00b7 VERSE 1.9"
+        ]
+      },
+      "music": "swell"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "cue": "Bheeshma",
+      "kind": "conch",
+      "db": -8,
+      "offset": 0.1
+    },
+    {
+      "cue": "Every name a reassurance",
+      "kind": "wind",
+      "db": -14
+    },
+    {
+      "cue": "Naming is boasting",
+      "kind": "heartbeat",
+      "db": -9
+    }
+  ],
+  "caption_keywords": {
+    "hot": [
+      "boasting",
+      "fear",
+      "reassurance",
+      "needs",
+      "big",
+      "jacket"
+    ],
+    "cool": [
+      "bheeshma",
+      "karna",
+      "kripa",
+      "ashwatthama",
+      "vikarna",
+      "bhurishrava",
+      "grandsire"
+    ]
+  }
+}

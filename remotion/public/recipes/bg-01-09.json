@@ -1,0 +1,141 @@
+{
+  "verse_id": "bg-01-09",
+  "channel_bug": "G",
+  "audio": "bg-01-09/voice.wav",
+  "timings": "bg-01-09/timings.json",
+  "scenes": [
+    {
+      "type": "hook",
+      "cue": "He says many more",
+      "from": 9.5,
+      "to": 15.0,
+      "props": {
+        "eyebrow": "VERSE 1.9",
+        "headline": "WHY DOES HE NEED TO SAY IT?",
+        "chip": "THE UNNAMED CROWD"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "title",
+      "from": 0.0,
+      "to": 9.5,
+      "props": {
+        "book_chip": "BHAGAVAD GITA \u00b7 1.9",
+        "deva": [
+          "\u0905\u0928\u094d\u092f\u0947 \u091a \u092c\u0939\u0935\u0903 \u0936\u0942\u0930\u093e",
+          "\u092e\u0926\u0930\u094d\u0925\u0947 \u0924\u094d\u092f\u0915\u094d\u0924\u091c\u0940\u0935\u093f\u0924\u093e\u0903 \u0964",
+          "\u0928\u093e\u0928\u093e\u0936\u0938\u094d\u0924\u094d\u0930\u092a\u094d\u0930\u0939\u0930\u0923\u093e\u0903",
+          "\u0938\u0930\u094d\u0935\u0947 \u092f\u0941\u0926\u094d\u0927\u0935\u093f\u0936\u093e\u0930\u0926\u093e\u0903 \u0965\u096f\u0965"
+        ],
+        "latin": "Bhagavad Gita 1.9 \u00b7 the unnamed many, chanted"
+      }
+    },
+    {
+      "type": "spotlight",
+      "cue": "After the famous names",
+      "from": 15.0,
+      "to": 22.0,
+      "props": {
+        "char": "duryodhana",
+        "pose": "idle",
+        "background": "bg_battlefield",
+        "eyebrow": "THE PRINCE",
+        "headline": "REACHES PAST THE NAMES",
+        "glow": "hot"
+      },
+      "music": "low"
+    },
+    {
+      "type": "two_armies",
+      "cue": "All skilled in the art",
+      "from": 22.0,
+      "to": 32.0,
+      "props": {
+        "left_army": "army_kaurava",
+        "right_army": "army_pandava",
+        "keyword": "MANY MORE, UNNAMED",
+        "background": "bg_battlefield_dusk"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "reflection",
+      "cue": "The named ones are not enough",
+      "from": 32.0,
+      "to": 40.0,
+      "props": {
+        "glyph_svg": "inverted_tree",
+        "left": {
+          "char": "duryodhana",
+          "pose": "idle"
+        },
+        "right": {
+          "char": "drona",
+          "pose": "idle"
+        },
+        "dividing_line": true
+      },
+      "music": "low"
+    },
+    {
+      "type": "emphasis",
+      "cue": "Reassurance is its own",
+      "from": 40.0,
+      "to": 46.0,
+      "props": {
+        "big_text": "REASSURANCE",
+        "sub_text": "IS ITS OWN CONFESSION",
+        "halo_color": "hot"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "outro",
+      "cue": "The louder the roster",
+      "from": 46.0,
+      "to": 53.0,
+      "props": {
+        "left_char": "krishna",
+        "right_char": "arjuna",
+        "halo_svg": "lotus",
+        "headline": "WHO DO YOU CALL WHEN YOU NEED NUMBERS?",
+        "chips": [
+          "NEXT \u00b7 VERSE 1.10"
+        ]
+      },
+      "music": "swell"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "cue": "All skilled in the art",
+      "kind": "wind",
+      "db": -14,
+      "offset": 0.2
+    },
+    {
+      "cue": "Reassurance is its own",
+      "kind": "heartbeat",
+      "db": -9
+    }
+  ],
+  "caption_keywords": {
+    "hot": [
+      "unnamed",
+      "silence",
+      "quieter",
+      "reassurance",
+      "confession",
+      "roster"
+    ],
+    "cool": [
+      "heroes",
+      "warriors",
+      "weapons",
+      "warfare",
+      "many",
+      "skilled"
+    ]
+  }
+}

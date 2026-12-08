@@ -1,0 +1,188 @@
+{
+  "verse_id": "bg-01-07",
+  "channel_bug": "G",
+  "audio": "bg-01-07/voice.wav",
+  "timings": "bg-01-07/timings.json",
+  "scenes": [
+    {
+      "type": "hook",
+      "cue": "The prince calls his teacher",
+      "from": 0.0,
+      "to": 9.46,
+      "props": {
+        "eyebrow": "VERSE 1.7",
+        "headline": "BEST OF BRAHMINS",
+        "chip": "AND IT IS NOT A COMPLIMENT"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "title",
+      "from": 9.46,
+      "to": 18.62,
+      "props": {
+        "book_chip": "BHAGAVAD GITA · 1.7",
+        "deva": [
+          "अस्माकं तु विशिष्टा ये",
+          "तान्निबोध द्विजोत्तम ।",
+          "नायका मम सैन्यस्य",
+          "संज्ञार्थं तान्ब्रवीमि ते ॥७॥"
+        ],
+        "latin": "Bhagavad Gita 1.7 · the veiled dig, chanted"
+      }
+    },
+    {
+      "type": "dialogue",
+      "cue": "Duryodhana turns to his",
+      "from": 18.92,
+      "to": 29.15,
+      "props": {
+        "left": {
+          "char": "duryodhana",
+          "pose": "idle",
+          "label": "THE PRINCE",
+          "chip_tint": "hot"
+        },
+        "right": {
+          "char": "drona",
+          "pose": "idle",
+          "label": "THE TEACHER",
+          "chip_tint": "cool"
+        },
+        "background": "bg_battlefield"
+      },
+      "music": "low"
+    },
+    {
+      "type": "spotlight",
+      "cue": "He does not say teacher",
+      "from": 29.15,
+      "to": 34.83,
+      "props": {
+        "char": "drona",
+        "pose": "idle",
+        "background": "bg_battlefield",
+        "eyebrow": "DRONACHARYA",
+        "headline": "CALLED DWIJOTTAMA",
+        "glow": "cool"
+      },
+      "music": "low"
+    },
+    {
+      "type": "verse_plaque",
+      "cue": "Commentators hear a warning",
+      "from": 34.83,
+      "to": 43.23,
+      "props": {
+        "deva": [
+          "द्विजोत्तम"
+        ],
+        "latin": "dwijottama",
+        "highlighted_words": [
+          "BEST OF BRAHMINS"
+        ],
+        "caption": "A WARNING WRAPPED AS PRAISE"
+      },
+      "music": "drop"
+    },
+    {
+      "type": "reflection",
+      "cue": "The compliment is placed",
+      "from": 43.23,
+      "to": 55.07,
+      "props": {
+        "glyph_svg": "lotus",
+        "left": {
+          "char": "duryodhana",
+          "pose": "idle"
+        },
+        "right": {
+          "char": "drona",
+          "pose": "idle"
+        },
+        "dividing_line": false
+      },
+      "music": "low"
+    },
+    {
+      "type": "emphasis",
+      "cue": "Sometimes a compliment",
+      "from": 55.07,
+      "to": 57.13,
+      "props": {
+        "big_text": "A COMPLIMENT",
+        "sub_text": "CAN BE A LEASH",
+        "halo_color": "hot"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "outro",
+      "cue": "is a leash",
+      "from": 57.13,
+      "to": 59.68,
+      "props": {
+        "left_char": "krishna",
+        "right_char": "arjuna",
+        "halo_svg": "lotus",
+        "headline": "WHAT COMPLIMENT HAS LEASHED YOU?",
+        "chips": [
+          "NEXT · VERSE 1.8"
+        ]
+      },
+      "music": "swell"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "cue": "He does not say teacher",
+      "kind": "bell_soft",
+      "db": -9,
+      "offset": 0.1
+    },
+    {
+      "cue": "Sometimes a compliment",
+      "kind": "heartbeat",
+      "db": -9
+    }
+  ],
+  "caption_keywords": {
+    "hot": [
+      "dig",
+      "warning",
+      "leash",
+      "compliment",
+      "priest",
+      "best"
+    ],
+    "cool": [
+      "dwijottama",
+      "brahmin",
+      "teacher",
+      "dronacharya",
+      "field",
+      "kitchen"
+    ]
+  },
+  "recitation": {
+    "end": 18.62,
+    "lines": [
+      [
+        0.0,
+        1.06
+      ],
+      [
+        1.12,
+        1.74
+      ],
+      [
+        1.74,
+        3.22
+      ],
+      [
+        3.22,
+        3.86
+      ]
+    ]
+  }
+}

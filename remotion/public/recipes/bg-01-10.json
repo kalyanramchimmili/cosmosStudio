@@ -1,0 +1,167 @@
+{
+  "verse_id": "bg-01-10",
+  "channel_bug": "G",
+  "audio": "bg-01-10/voice.wav",
+  "timings": "bg-01-10/timings.json",
+  "scenes": [
+    {
+      "type": "hook",
+      "cue": "He compares his grandfather",
+      "from": 9.5,
+      "to": 15.0,
+      "props": {
+        "eyebrow": "VERSE 1.10",
+        "headline": "GRANDFATHER VS COUSIN",
+        "chip": "THE FAMILY IS THE ENEMY"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "title",
+      "from": 0.0,
+      "to": 9.5,
+      "props": {
+        "book_chip": "BHAGAVAD GITA \u00b7 1.10",
+        "deva": [
+          "\u0905\u092a\u0930\u094d\u092f\u093e\u092a\u094d\u0924\u0902 \u0924\u0926\u0938\u094d\u092e\u093e\u0915\u0902",
+          "\u092c\u0932\u0902 \u092d\u0940\u0937\u094d\u092e\u093e\u092d\u093f\u0930\u0915\u094d\u0937\u093f\u0924\u092e\u094d \u0964",
+          "\u092a\u0930\u094d\u092f\u093e\u092a\u094d\u0924\u0902 \u0924\u094d\u0935\u093f\u0926\u092e\u0947\u0924\u0947\u0937\u093e\u0902",
+          "\u092c\u0932\u0902 \u092d\u0940\u092e\u093e\u092d\u093f\u0930\u0915\u094d\u0937\u093f\u0924\u092e\u094d \u0965\u0967\u0966\u0965"
+        ],
+        "latin": "Bhagavad Gita 1.10 \u00b7 the comparison, chanted"
+      }
+    },
+    {
+      "type": "dialogue",
+      "cue": "Then Duryodhana puts the armies",
+      "from": 15.0,
+      "to": 22.0,
+      "props": {
+        "left": {
+          "char": "bhishma",
+          "pose": "idle",
+          "label": "GRANDSIRE",
+          "chip_tint": "cool"
+        },
+        "right": {
+          "char": "bhima",
+          "pose": "idle",
+          "label": "COUSIN",
+          "chip_tint": "hot"
+        },
+        "background": "bg_battlefield"
+      },
+      "music": "low"
+    },
+    {
+      "type": "two_armies",
+      "cue": "Our army led by Bheeshma",
+      "from": 22.0,
+      "to": 32.0,
+      "props": {
+        "left_army": "army_kaurava",
+        "right_army": "army_pandava",
+        "keyword": "UNLIMITED VS LIMITED",
+        "background": "bg_battlefield_dusk"
+      },
+      "music": "drop"
+    },
+    {
+      "type": "verse_plaque",
+      "cue": "Commentators call this vipreet",
+      "from": 32.0,
+      "to": 40.0,
+      "props": {
+        "deva": [
+          "\u0935\u093f\u092a\u0930\u0940\u0924 \u092c\u0941\u0926\u094d\u0927\u093f"
+        ],
+        "latin": "vipar\u012bta buddhi",
+        "highlighted_words": [
+          "INVERTED THINKING"
+        ],
+        "caption": "COMES WHEN THE END IS NEAR"
+      },
+      "music": "low"
+    },
+    {
+      "type": "reflection",
+      "cue": "His own comparison",
+      "from": 40.0,
+      "to": 47.0,
+      "props": {
+        "glyph_svg": "celestial_halo",
+        "left": {
+          "char": "duryodhana",
+          "pose": "idle"
+        },
+        "right": {
+          "char": "bhishma",
+          "pose": "idle"
+        },
+        "dividing_line": true
+      },
+      "music": "low"
+    },
+    {
+      "type": "emphasis",
+      "cue": "Pride looks like certainty",
+      "from": 47.0,
+      "to": 53.0,
+      "props": {
+        "big_text": "PRIDE LOOKS LIKE CERTAINTY",
+        "sub_text": "UNTIL THE MIND INVERTS",
+        "halo_color": "hot"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "outro",
+      "cue": "the mind inverts",
+      "from": 53.0,
+      "to": 60.0,
+      "props": {
+        "left_char": "krishna",
+        "right_char": "arjuna",
+        "halo_svg": "lotus",
+        "headline": "WHAT CERTAINTY ARE YOU DEFENDING?",
+        "chips": [
+          "NEXT \u00b7 VERSE 1.11"
+        ]
+      },
+      "music": "swell"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "cue": "Our army led by Bheeshma",
+      "kind": "conch",
+      "db": -8,
+      "offset": 0.1
+    },
+    {
+      "cue": "Pride looks like certainty",
+      "kind": "heartbeat",
+      "db": -9
+    }
+  ],
+  "caption_keywords": {
+    "hot": [
+      "unlimited",
+      "limited",
+      "inverted",
+      "pride",
+      "certainty",
+      "shrinking",
+      "destroy",
+      "enemy"
+    ],
+    "cool": [
+      "bheeshma",
+      "bheema",
+      "grandsire",
+      "cousin",
+      "army",
+      "vipreet"
+    ]
+  }
+}

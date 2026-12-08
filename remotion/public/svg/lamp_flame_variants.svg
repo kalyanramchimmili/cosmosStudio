@@ -1,0 +1,42 @@
+<svg width="1200" height="400" viewBox="0 0 1200 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration" clip-path="url(#clip0_0_1)">
+<g id="flame_steady" data-pivot="120 330">
+<circle id="Vector_2" fill="url(#paint0_radial_0_1)" cx="120" cy="280" r="70"/>
+<path id="Vector_3" fill="#F28C28" stroke-width="2" stroke-linejoin="round" stroke="#B66921" d="M120 330C94 306 102 260 120 220C138 260 146 306 120 330C120 330 120 330 120 330Z"/>
+<path id="Vector_4" fill="#F6D45C" d="M120 328C106 316 112 280 120 254C130 280 134 316 120 328Z"/>
+<path id="Vector_5" fill="#FFF4C0" d="M120 328C114 322 116 302 120 290C126 302 127 322 120 328Z"/>
+</g>
+<g id="flame_small" data-pivot="360 330">
+<circle id="Vector_6" fill="url(#paint1_radial_0_1)" cx="360" cy="290" r="56"/>
+<path id="Vector_7" fill="#F28C28" stroke-width="2" stroke-linejoin="round" stroke="#B66921" d="M360 330C339.2 310.8 345.6 274 360 242C374.4 274 380.8 310.8 360 330C360 330 360 330 360 330Z"/>
+<path id="Vector_8" fill="#F6D45C" d="M360 328C348.8 318.8 353.6 290 360 269.2C368 290 371.2 318.8 360 328Z"/>
+<path id="Vector_9" fill="#FFF4C0" d="M360 328C355.2 323.6 356.8 307.6 360 298C364.8 307.6 365.6 323.6 360 328Z"/>
+</g>
+<g id="flame_tall" data-pivot="600 330">
+<circle id="Vector_10" fill="url(#paint2_radial_0_1)" cx="600" cy="265" r="91"/>
+<path id="Vector_11" fill="#F28C28" stroke-width="2" stroke-linejoin="round" stroke="#B66921" d="M600 330C566.2 298.8 576.6 239 600 187C623.4 239 633.8 298.8 600 330C600 330 600 330 600 330Z"/>
+<path id="Vector_12" fill="#F6D45C" d="M600 328C581.8 311.8 589.6 265 600 231.2C613 265 618.2 311.8 600 328Z"/>
+<path id="Vector_13" fill="#FFF4C0" d="M600 328C592.2 319.6 594.8 293.6 600 278C607.8 293.6 609.1 319.6 600 328Z"/>
+</g>
+<g id="flame_lean_right" data-pivot="840 330">
+<circle id="Vector_14" fill="url(#paint3_radial_0_1)" cx="840" cy="280" r="70"/>
+<path id="Vector_15" fill="#F28C28" stroke-width="2" stroke-linejoin="round" stroke="#B66921" d="M840 330C814 306 829.8 260 866 220C865.8 260 866 306 840 330C840 330 840 330 840 330Z"/>
+<path id="Vector_16" fill="#F6D45C" d="M840 328C826 316 837.2 280 858.2 254C855.2 280 854 316 840 328Z"/>
+<path id="Vector_17" fill="#FFF4C0" d="M840 328C834 322 836 302 847.8 290C846 302 847 322 840 328Z"/>
+</g>
+<g id="flame_lean_left" data-pivot="1080 330">
+<circle id="Vector_18" fill="url(#paint4_radial_0_1)" cx="1080" cy="280" r="70"/>
+<path id="Vector_19" fill="#F28C28" stroke-width="2" stroke-linejoin="round" stroke="#B66921" d="M1080 330C1054 306 1054.2 260 1054 220C1090.2 260 1106 306 1080 330C1080 330 1080 330 1080 330Z"/>
+<path id="Vector_20" fill="#F6D45C" d="M1080 328C1066 316 1066.8 280 1061.8 254C1084.8 280 1094 316 1080 328Z"/>
+<path id="Vector_21" fill="#FFF4C0" d="M1080 328C1074 322 1076 302 1072.2 290C1086 302 1087 322 1080 328Z"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(120 280) scale(70 70)"><stop stop-color="#FFE9A0" stop-opacity="0.5"/><stop offset="1" stop-color="#F28C28" stop-opacity="0"/></radialGradient>
+<radialGradient id="paint1_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(360 290) scale(56 56)"><stop stop-color="#FFE9A0" stop-opacity="0.5"/><stop offset="1" stop-color="#F28C28" stop-opacity="0"/></radialGradient>
+<radialGradient id="paint2_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 265) scale(91 91)"><stop stop-color="#FFE9A0" stop-opacity="0.5"/><stop offset="1" stop-color="#F28C28" stop-opacity="0"/></radialGradient>
+<radialGradient id="paint3_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(840 280) scale(70 70)"><stop stop-color="#FFE9A0" stop-opacity="0.5"/><stop offset="1" stop-color="#F28C28" stop-opacity="0"/></radialGradient>
+<radialGradient id="paint4_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1080 280) scale(70 70)"><stop stop-color="#FFE9A0" stop-opacity="0.5"/><stop offset="1" stop-color="#F28C28" stop-opacity="0"/></radialGradient>
+<clipPath id="clip0_0_1"><rect width="1200" height="400" fill="white"/></clipPath>
+</defs>
+</svg>

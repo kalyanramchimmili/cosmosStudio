@@ -1,0 +1,27 @@
+<svg width="1200" height="500" viewBox="0 0 1200 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration" clip-path="url(#clip0_0_1)">
+<g id="flame_1" data-pivot="150 430">
+<path id="Vector_2" fill="#E8821E" stroke-width="2" stroke-linejoin="round" stroke="#AF621A" d="M150 430C105 403 106.8 331 142.8 259C159 304 177 313 180.6 349C204 385 182.4 424.6 150 430Z"/>
+<path id="Vector_3" fill="#F6D45C" d="M150 430C123 412 124.8 367 146.4 322C157.2 349 168 354.4 169.8 379.6C182.4 403 169.8 426.4 150 430Z"/>
+<path id="Vector_4" fill="#FFF4C0" d="M150 430C137.4 417.4 139.2 390.4 150 367C160.8 390.4 164.4 417.4 150 430Z"/>
+</g>
+<g id="flame_2" data-pivot="450 430">
+<path id="Vector_5" fill="#D9531E" stroke-width="2" stroke-linejoin="round" stroke="#A4411A" d="M450 430C385 391 387.6 287 439.6 183C463 248 489 261 494.2 313C528 365 496.8 422.2 450 430Z"/>
+<path id="Vector_6" fill="#F28C28" d="M450 430C411 404 413.6 339 444.8 274C460.4 313 476 320.8 478.6 357.2C496.8 391 478.6 424.8 450 430Z"/>
+<path id="Vector_7" fill="#FFE9A0" d="M450 430C431.8 411.8 434.4 372.8 450 339C465.6 372.8 470.8 411.8 450 430Z"/>
+</g>
+<g id="flame_3" data-pivot="750 430">
+<path id="Vector_8" fill="#B01E2A" stroke-width="2" stroke-linejoin="round" stroke="#881C22" d="M750 430C700 400 702 320 742 240C760 290 780 300 784 340C810 380 786 424 750 430Z"/>
+<path id="Vector_9" fill="#E8821E" d="M750 430C720 410 722 360 746 310C758 340 770 346 772 374C786 400 772 426 750 430Z"/>
+<path id="Vector_10" fill="#F6D45C" d="M750 430C736 416 738 386 750 360C762 386 766 416 750 430Z"/>
+</g>
+<g id="flame_4" data-pivot="1050 430">
+<path id="Vector_11" fill="#2A6FA8" stroke-width="2" stroke-linejoin="round" stroke="#2A557A" d="M1050 430C990 394 992.4 298 1040.4 202C1062 262 1086 274 1090.8 322C1122 370 1093.2 422.8 1050 430Z"/>
+<path id="Vector_12" fill="#6AB0E0" d="M1050 430C1014 406 1016.4 346 1045.2 286C1059.6 322 1074 329.2 1076.4 362.8C1093.2 394 1076.4 425.2 1050 430Z"/>
+<path id="Vector_13" fill="#E0F4FF" d="M1050 430C1033.2 413.2 1035.6 377.2 1050 346C1064.4 377.2 1069.2 413.2 1050 430Z"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_1"><rect width="1200" height="500" fill="white"/></clipPath>
+</defs>
+</svg>

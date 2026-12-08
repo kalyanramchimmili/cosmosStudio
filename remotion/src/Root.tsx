@@ -1,6 +1,7 @@
 import { Composition, staticFile } from "remotion";
 import { GitaShort } from "./GitaShort";
 import { SubscribeCTA } from "./SubscribeCTA";
+import { NextTeaser } from "./NextTeaser";
 import type { Recipe } from "./recipe";
 
 // One import block per verse. New verse = drop files, add a block here.
@@ -11,6 +12,10 @@ import timings0102 from "../public/bg-01-02/timings.json";
 
 import recipe0103  from "../public/recipes/bg-01-03.json";
 import timings0103 from "../public/bg-01-03/timings.json";
+import recipe010406  from "../public/recipes/bg-01-04-06.json";
+import timings010406 from "../public/bg-01-04-06/timings.json";
+import recipe0107  from "../public/recipes/bg-01-07.json";
+import timings0107 from "../public/bg-01-07/timings.json";
 const FPS = 30;
 
 type Entry = {
@@ -24,6 +29,10 @@ const verses: Entry[] = [
   { id: "Bg0101", recipe: recipe0101 as unknown as Recipe, timings: timings0101, audio: "bg-01-01/voice.wav" },
   { id: "Bg0102", recipe: recipe0102 as unknown as Recipe, timings: timings0102, audio: "bg-01-02/voice.wav" },
   { id: "Bg0103", recipe: recipe0103 as unknown as Recipe, timings: timings0103, audio: "bg-01-03/voice.wav" },
+
+  { id: "Bg010406", recipe: recipe010406 as unknown as Recipe, timings: timings010406, audio: "bg-01-04-06/voice.wav" },
+
+  { id: "Bg0107", recipe: recipe0107 as unknown as Recipe, timings: timings0107, audio: "bg-01-07/voice.wav" },
 
 ];
 
@@ -52,6 +61,20 @@ export const Root = () => (
       fps={FPS}
       width={720}
       height={1280}
+    />
+    <Composition
+      id="NextTeaser"
+      component={NextTeaser}
+      durationInFrames={300}
+      fps={FPS}
+      width={720}
+      height={1280}
+      defaultProps={{
+        platform: "yt" as const,
+        nextLabel: "VERSE 1.X",
+        headline: "The next verse hook goes here.",
+        characterSrc: "svg/arjuna.svg",
+      }}
     />
   </>
 );

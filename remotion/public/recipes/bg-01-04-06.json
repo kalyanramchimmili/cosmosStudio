@@ -5,9 +5,20 @@
   "timings": "bg-01-04/timings.json",
   "scenes": [
     {
-      "type": "title",
+      "type": "hook",
+      "cue": "The prince reads the",
       "from": 0.0,
-      "to": 9.2,
+      "to": 9.21,
+      "props": {
+        "eyebrow": "VERSES 1.4 – 1.6",
+        "headline": "FEAR HAS A VOLUME",
+        "chip": "A ROLL CALL IS A CONFESSION"
+      }
+    },
+    {
+      "type": "title",
+      "from": 9.21,
+      "to": 17.68,
       "props": {
         "book_chip": "BHAGAVAD GITA · 1.4–6",
         "deva": [
@@ -20,25 +31,14 @@
       }
     },
     {
-      "type": "hook",
-      "cue": "The prince reads the enemy",
-      "from": 9.2,
-      "to": 14.0,
-      "props": {
-        "eyebrow": "VERSES 1.4 – 1.6",
-        "headline": "FEAR HAS A VOLUME",
-        "chip": "A ROLL CALL IS A CONFESSION"
-      }
-    },
-    {
       "type": "spotlight",
       "cue": "Duryodhana keeps speaking",
-      "from": 14.0,
-      "to": 20.0,
+      "from": 17.98,
+      "to": 29.16,
       "props": {
         "char": "duryodhana",
         "pose": "idle",
-        "background": "bg_battlefield",
+        "background": "bg_celestial",
         "eyebrow": "THE PRINCE",
         "headline": "COUNTS THE ENEMY OUT LOUD",
         "glow": "hot"
@@ -48,8 +48,8 @@
     {
       "type": "two_armies",
       "cue": "Yuyudhana",
-      "from": 20.0,
-      "to": 32.0,
+      "from": 29.16,
+      "to": 48.01,
       "props": {
         "left_army": "army_kaurava",
         "right_army": "army_pandava",
@@ -61,12 +61,16 @@
     {
       "type": "verse_plaque",
       "cue": "Each one the text",
-      "from": 32.0,
-      "to": 37.0,
+      "from": 48.01,
+      "to": 60.59,
       "props": {
-        "deva": ["महारथी"],
+        "deva": [
+          "महारथी"
+        ],
         "latin": "mahārathī",
-        "highlighted_words": ["1 WARRIOR = 10,000 MEN"],
+        "highlighted_words": [
+          "1 WARRIOR = 10,000 MEN"
+        ],
         "caption": "EQUAL TO TEN THOUSAND"
       },
       "music": "drop"
@@ -74,12 +78,18 @@
     {
       "type": "reflection",
       "cue": "The army grows in his",
-      "from": 37.0,
-      "to": 44.0,
+      "from": 60.59,
+      "to": 63.79,
       "props": {
-        "glyph_svg": "inverted_tree",
-        "left":  { "char": "duryodhana", "pose": "idle" },
-        "right": { "char": "drona",      "pose": "idle" },
+        "glyph_svg": "oil_lamp",
+        "left": {
+          "char": "duryodhana",
+          "pose": "idle"
+        },
+        "right": {
+          "char": "drona",
+          "pose": "idle"
+        },
         "dividing_line": false
       },
       "music": "low"
@@ -87,8 +97,8 @@
     {
       "type": "emphasis",
       "cue": "Fear counts",
-      "from": 44.0,
-      "to": 50.0,
+      "from": 63.79,
+      "to": 64.31,
       "props": {
         "big_text": "FEAR COUNTS",
         "sub_text": "COURAGE GOES QUIET",
@@ -98,15 +108,17 @@
     },
     {
       "type": "outro",
-      "cue": "What names do you",
-      "from": 50.0,
-      "to": 57.0,
+      "cue": "Courage goes quiet",
+      "from": 64.31,
+      "to": 68.43,
       "props": {
         "left_char": "krishna",
         "right_char": "arjuna",
         "halo_svg": "lotus",
         "headline": "WHAT NAMES DO YOU LIST WHEN YOU'RE AFRAID?",
-        "chips": ["TELL ME IN THE COMMENTS", "NEXT · VERSE 1.7"]
+        "chips": [
+          "NEXT · VERSE 1.7"
+        ]
       },
       "music": "swell"
     }
@@ -125,7 +137,46 @@
     }
   ],
   "caption_keywords": {
-    "hot": ["fear", "shrinking", "roll", "call", "confession", "quiet", "afraid", "shaking"],
-    "cool": ["pandava", "duryodhana", "maharathi", "yuyudhana", "virata", "drupad", "abhimanyu", "draupadi"]
+    "hot": [
+      "fear",
+      "shrinking",
+      "roll",
+      "call",
+      "confession",
+      "quiet",
+      "afraid",
+      "shaking"
+    ],
+    "cool": [
+      "pandava",
+      "duryodhana",
+      "maharathi",
+      "yuyudhana",
+      "virata",
+      "drupad",
+      "abhimanyu",
+      "draupadi"
+    ]
+  },
+  "recitation": {
+    "end": 17.68,
+    "lines": [
+      [
+        0.0,
+        0.8
+      ],
+      [
+        0.8,
+        1.6
+      ],
+      [
+        1.6,
+        2.74
+      ],
+      [
+        2.74,
+        3.26
+      ]
+    ]
   }
 }
