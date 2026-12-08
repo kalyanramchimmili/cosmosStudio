@@ -7,6 +7,7 @@
 #   ./run.sh list [--channel]      list episodes under content/ (all channels by default, or --gita to scope)
 #   ./run.sh web                   launch the web dashboard at http://localhost:3000
 #   ./run.sh tests                 run pytest + ruff + tsc + shellcheck (skips missing tools)
+#   ./run.sh audition <respell>... audition one or more Parler respellings (~30 s model load + ~5 s/word)
 #   ./run.sh --help                this message
 #
 # Examples:
@@ -38,6 +39,23 @@ case "$cmd" in
       uv pip install -e ".[web]"
     fi
     PORT="${PORT:-3000}" exec "$REPO/.venv/bin/python" -m web.app
+    ;;
+
+  audition)
+    shift
+    if [ $# -eq 0 ]; then
+      echo "usage: ./run.sh audition <respell> [more respells ...]" >&2
+      echo "  e.g.  ./run.sh audition Dhuryodhanaa Duryodhan Dhur-yoh-dhan" >&2
+      exit 2
+    fi
+    PY="$("$REPO/.venv/bin/python" -c "import yaml; print(yaml.safe_load(open('$REPO/config/providers.yaml'))['tts']['free']['python'])")"
+    PY="${PY/#\~/$HOME}"
+    if [ ! -x "$PY" ]; then
+      echo "Parler venv python not found at: $PY" >&2
+      echo "  (configured in config/providers.yaml → tts.free.python)" >&2
+      exit 1
+    fi
+    exec "$PY" "$REPO/bin/audition-name.py" "$@"
     ;;
 
   tests|test)
