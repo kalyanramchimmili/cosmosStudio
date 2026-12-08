@@ -1,6 +1,20 @@
 # CLAUDE.md
 
-Guidance for agents working in this repo.
+Guidance for agents working in this repo. This file stays lean and only covers repo-wide layout + conventions. Specifics live in the docs linked below — go read them before starting work that touches that area.
+
+## Docs index — read this first
+
+| When you're about to… | Read |
+|---|---|
+| Write or edit a Gita verse (authored.yaml, recipe.json) | **[`content/gita/AGENT.md`](content/gita/AGENT.md)** — short, hard rules for script fields, cues, respellings, teaser chain, re-render discipline. Read this before touching any verse. |
+| Need channel-level context (assets, voices, pipeline flow, recitation shape) | [`docs/gita/README.md`](docs/gita/README.md) |
+| Run or understand `./run.sh` and its subcommands | [`run.md`](run.md) — render, `--keep-voice`, `new`, `list`, `web`, `audition`, `tests`, + common flows |
+| Set up the machine first time (venvs, voice reference, model downloads) | [`setup.md`](setup.md) |
+| Write a new episode end-to-end (generic flow, not channel-specific) | [`development.md`](development.md) |
+| Understand the pitch / high-level pipeline | [`README.md`](README.md) |
+| Add a whole new channel (not gita) | [`README.md`](README.md) "Adding a new channel" + follow `docs/gita/` as the template |
+
+Everything else (big picture, layout, scaffolding rules) is in this file.
 
 ## Where to write what
 
@@ -9,6 +23,7 @@ The top-level docs stay **generic** (cosmosStudio is channel-agnostic). Channel-
 | File | What goes in it |
 |---|---|
 | `README.md` | Pitch, quick start, generic pipeline, scene type list, add-a-channel |
+| `run.md` | `./run.sh` subcommand reference: what each command does, examples, outputs, common flows |
 | `development.md` | Generic authoring flow, scene shape, troubleshooting |
 | `setup.md` | One-time machine setup (Python/Node/TTS venvs/voice reference) |
 | `CLAUDE.md` *(this file)* | Agent-facing: layout, conventions, composition-id rules, when to edit what |
@@ -47,7 +62,7 @@ cd remotion && npx remotion render src/index.tsx <CompId> out/<episode>.mp4 --co
 ./run.sh tests               # pytest + ruff + tsc + shellcheck
 ```
 
-Auto-installs `[dev,web]` extras on first run. Skips tsc if `remotion/node_modules` is missing, and shellcheck if the binary isn't installed (`brew install shellcheck`).
+Requires `.venv` (see `setup.md`); errors out if missing. Auto-installs `[dev,web]` extras if the venv exists but pytest/ruff are missing. Skips tsc if `remotion/node_modules` is missing, and shellcheck if the binary isn't installed (`brew install shellcheck`).
 
 Debug a single piece:
 
@@ -150,9 +165,8 @@ Word timings for the narration are offset by the recitation duration so captions
 
 - Characters (`.svg`): 600×1066, named joint groups (`head`, `torso`, `upper_arm_R`, etc.), pivots in `style/<channel>/svg/pivots.json`.
 - Backgrounds: 1080×1920.
-- Pronunciations lexicon: one token per entry (`Kurukshetra: "Kuruk-shetra"`). Multi-word respellings break timing alignment.
+- Pronunciations lexicon shape (one token per entry, hyphens for syllables) and per-channel authoring rules live in `docs/<channel>/README.md`. For Gita that includes: Parler respell policy, cue pitfalls (apostrophes / em-dashes / duplicate cues), `{pause N}` for dense lists, plain-ASCII rule for spoken Sanskrit. Read that doc before touching any `authored.yaml` or `recipe.json`.
 - `content/`, `remotion/public/<episode>/`, `remotion/out/`, `remotion/node_modules/`, `.venv/` — all gitignored.
-- Recipe `cue` strings must match actual words in the narration (lowercase-alphanumeric normalisation). If a cue isn't found, `mix-audio.py` exits with `cue not found` — fix by picking different words from your script.
 
 ## Composition id convention
 

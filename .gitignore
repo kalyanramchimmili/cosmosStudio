@@ -20,3 +20,7 @@ content/
 remotion/out/
 remotion/public/bg-*/
 remotion/node_modules/
+
+# ad-hoc openai-whisper dumps at repo root
+/final.*
+/final-*.*
