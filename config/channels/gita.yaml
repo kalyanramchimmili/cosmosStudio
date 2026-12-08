@@ -31,8 +31,12 @@ voice:
     cast: {}                   # [[speaker: ...]] -> a tone; empty = the narrator reads quoted lines in his own voice
     recitation: "Aman recites slowly and reverently in a deep, steady voice with a low pitch, like a temple chant. The recording is of very high quality, with very clear audio and the voice sounding close up."
     recitation_text: deva      # deva = Devanagari | say = romanised per pada; recitation: narrator = narrator's voice
-    respell:                   # one token each; Parler says most names well unaided
-      Sanjaya: "Sanjayaa"      # plain "Sanjaya" sometimes comes out as "Sanjay"
+    respell:                   # one token each; Parler says most names well unaided — only list names it actually stumbles on
+      Sanjaya: "Sanjayaa"            # plain "Sanjaya" comes out as "Sanjay"
+      Duryodhana: "Dhuryodhanaa"        # bg-01-02: dragged the 'u' into "Dhooooryodhana"; Hindi-form (drop trailing 'a') lands clean
+      Dronacharya: "Drohnacharya"    # raw "Dronacharya" slurred the first 'o'; audition if still off
+      Drupada: "Droopadha"              # plain "Drupad" came out garbled on bg-01-03
+      Dhrishtadyumna: "Dhrishtadyumna"  # drop the 'h' Parler keeps swallowing; audition if still off
   kokoro_voice: hm_omega     # narrator (Sanjaya) — Kokoro Hindi-English male; used when tts adapter = kokoro
   cast:                      # [[speaker: ...]] lines in authored.yaml; recitation.speaker
     dhritarashtra: {kokoro_voice: "hm_psi", speed: 1.0}    # the old blind king
@@ -57,7 +61,7 @@ voice:
   sample_text: "faced each other at dawn, Arjuna stood in his chariot, drawn by white horses, holding the great Bhagandiv beside him sat Krishna, his friend and charioteer."
   pronunciations: # paste under voice: in channel profile, replacing the old block
     # places
-    Kurukshetra: "Kuruk-shetra"       # kept from the old block, Whisper heard it correctly
+    Kurukshetra: "Kuruk-shetra"
     Hastinapura: "Hasti-naapoora"
     Dwaraka: "Dwaa-raka"
     # Kuru elders
