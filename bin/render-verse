@@ -61,6 +61,9 @@ echo "[2/7] copy mix + timings → remotion public …"
 mkdir -p "$PUBLIC"
 cp "$JOB/mix.wav"      "$PUBLIC/voice.wav"   # the composition plays the finished mix
 cp "$JOB/timings.json" "$PUBLIC/timings.json"
+for plat in yt ig; do
+  [ -f "$JOB/teaser_voice_${plat}.wav" ] && cp "$JOB/teaser_voice_${plat}.wav" "$PUBLIC/teaser_voice_${plat}.wav"
+done
 
 echo "[3/7] patch Root.tsx (idempotent) …"
 ROOT="$RP/src/Root.tsx"
@@ -105,26 +108,107 @@ done
 echo "[4/7] render Remotion → $RP/out/$VERSE_ID.mp4 (1080x1920) …"
 ( cd "$RP" && npx remotion render src/index.tsx "$COMP_ID" "out/$VERSE_ID.mp4" --concurrency=4 --scale=1.5 )
 
-echo "[5/7] faststart remux → $JOB/remotion.mp4 …"
+echo "[5/7] faststart remux → $JOB/remotion-${VERSE_ID}.mp4 …"
 ffmpeg -y -hide_banner -loglevel error \
-  -i "$RP/out/$VERSE_ID.mp4" -c copy -movflags +faststart "$JOB/remotion.mp4"
+  -i "$RP/out/$VERSE_ID.mp4" -c copy -movflags +faststart "$JOB/remotion-${VERSE_ID}.mp4"
 
-echo "[6/7] stitch subscribe outro → $JOB/final.mp4 …"
-OUTRO="$REPO/content/gita/_outro/subscribe_cta.mp4"
-if [ ! -f "$OUTRO" ]; then
-  echo "    (missing $OUTRO — skipping stitch, final = remotion.mp4)"
-  cp "$JOB/remotion.mp4" "$JOB/final.mp4"
-else
-  # concat filter re-encodes; safe against minor timebase/codec drift between the two inputs.
+echo "[5b/7] thumbnail → $JOB/thumb-${VERSE_ID}.jpg …"
+# Hook-first flow: capture the midpoint of the hook scene (visible headline + char).
+# Fallback to english_offset + 4 s for older voice_parts without pre_hook.
+TS=$("$REPO/.venv/bin/python" -c "
+import json
+try:
+    d = json.load(open('$JOB/voice_parts.json'))
+    pre = d.get('pre_hook')
+    if pre:
+        print(f\"{(pre[0] + pre[1]) / 2:.3f}\")
+    else:
+        print(f\"{d.get('english_offset', 0.0) + 4.0:.3f}\")
+except Exception:
+    print('2.0')
+")
+ffmpeg -y -hide_banner -loglevel error \
+  -i "$JOB/remotion-${VERSE_ID}.mp4" -ss "$TS" -vframes 1 -q:v 2 "$JOB/thumb-${VERSE_ID}.jpg"
+echo "    ✅ $JOB/thumb-${VERSE_ID}.jpg (@ ${TS}s)"
+
+echo "[6/7] stitch outro → final MP4s …"
+# If the next verse's authored.yaml exists, build a per-platform teaser from its
+# hook_variants[0].text and the first keyword with a matching SVG. Otherwise
+# fall back to the static subscribe CTA.
+NEXT_TEASER_JSON="$("$REPO/.venv/bin/python" - <<PY
+import json, re, sys, yaml
+from pathlib import Path
+
+vid = "$VERSE_ID"
+repo = Path("$REPO")
+# Handle both single-verse ids (bg-01-03) and range-verse ids (bg-01-04-06).
+m = re.match(r"^(bg-\d+)-(\d+)(?:-(\d+))?$", vid)
+if not m: sys.exit(0)
+prefix, start, end = m.group(1), int(m.group(2)), int(m.group(3) or 0)
+last = end if end else start
+# Find the next existing episode dir (handles bg-01-NN or bg-01-NN-MM).
+content = repo / "content/gita"
+nxt = next((d.name for d in sorted(content.iterdir())
+            if d.is_dir() and d.name.startswith(f"{prefix}-{last + 1:02d}")
+            and (d / "authored.yaml").exists()), None)
+if not nxt: sys.exit(0)
+na = yaml.safe_load((content / nxt / "authored.yaml").read_text())
+hooks = (na.get("script") or {}).get("hook_variants") or []
+if not hooks: sys.exit(0)
+svgs = {p.stem.lower() for p in (repo / "remotion/public/svg").glob("*.svg")}
+kw = next((k for k in (na["script"].get("keywords") or []) if k.lower() in svgs), "arjuna")
+_, ch, vs = nxt.split("-")[:3]
+print(json.dumps({
+    "nextLabel": f"VERSE {int(ch)}.{int(vs)}",
+    "headline": hooks[0]["text"],
+    "characterSrc": f"svg/{kw.lower()}.svg",
+}))
+PY
+)"
+
+concat() {
+  # concat $1 (main) + $2 (outro) → $3 (final)
   ffmpeg -y -hide_banner -loglevel error \
-    -i "$JOB/remotion.mp4" -i "$OUTRO" \
+    -i "$1" -i "$2" \
     -filter_complex "[0:v:0][0:a:0][1:v:0][1:a:0]concat=n=2:v=1:a=1[v][a]" \
     -map "[v]" -map "[a]" -c:v libx264 -preset veryfast -crf 20 -c:a aac -b:a 192k \
-    -movflags +faststart "$JOB/final.mp4"
+    -movflags +faststart "$3"
+}
+
+if [ -n "$NEXT_TEASER_JSON" ]; then
+  for PLATFORM in yt ig; do
+    PROPS="$(PLATFORM="$PLATFORM" VID="$VERSE_ID" printf '%s' "$NEXT_TEASER_JSON" | PLATFORM="$PLATFORM" VID="$VERSE_ID" python3 -c "
+import json, os, sys
+from pathlib import Path
+d = json.load(sys.stdin)
+d['platform'] = os.environ['PLATFORM']
+# audio from the main voice regen step; omit prop if the wav is missing (Remotion falls silent)
+aud = Path('$PUBLIC') / f\"teaser_voice_{os.environ['PLATFORM']}.wav\"
+if aud.is_file():
+    d['audioSrc'] = f\"{os.environ['VID']}/teaser_voice_{os.environ['PLATFORM']}.wav\"
+print(json.dumps(d))
+")"
+    TEASER="$RP/out/${VERSE_ID}-teaser-${PLATFORM}.mp4"
+    ( cd "$RP" && npx remotion render src/index.tsx NextTeaser "$TEASER" \
+        --props="$PROPS" --concurrency=4 --scale=1.5 )
+    concat "$JOB/remotion-${VERSE_ID}.mp4" "$TEASER" "$JOB/final-${VERSE_ID}-${PLATFORM}.mp4"
+    echo "    ✅ $JOB/final-${VERSE_ID}-${PLATFORM}.mp4"
+  done
+else
+  OUTRO="$REPO/content/gita/_outro/subscribe_cta.mp4"
+  if [ ! -f "$OUTRO" ]; then
+    echo "    (missing $OUTRO — skipping stitch, final = remotion.mp4)"
+    cp "$JOB/remotion-${VERSE_ID}.mp4" "$JOB/final-${VERSE_ID}.mp4"
+  else
+    concat "$JOB/remotion-${VERSE_ID}.mp4" "$OUTRO" "$JOB/final-${VERSE_ID}.mp4"
+  fi
 fi
 
 echo "[7/7] done"
-ffprobe -v error -show_entries format=duration:stream=width,height,codec_name \
-  -of default=noprint_wrappers=1 "$JOB/final.mp4"
-echo ""
-echo "✅ $JOB/final.mp4"
+for MP4 in "$JOB/final-${VERSE_ID}.mp4" "$JOB/final-${VERSE_ID}-yt.mp4" "$JOB/final-${VERSE_ID}-ig.mp4"; do
+  [ -f "$MP4" ] || continue
+  echo "── $(basename "$MP4") ──"
+  ffprobe -v error -show_entries format=duration:stream=width,height,codec_name \
+    -of default=noprint_wrappers=1 "$MP4"
+  echo "✅ $MP4"
+done

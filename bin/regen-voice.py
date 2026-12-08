@@ -164,9 +164,13 @@ adapter = tts_free.get("adapter", "kokoro")
 
 authored = yaml.safe_load((JOB / "authored.yaml").read_text())
 s = authored["script"]
+# Hook plays FIRST (before the Sanskrit recitation) so the reel has a reason to stay
+# in the first 2 seconds. See the recitation-handling block below for the splice.
+_hook = s["hook_variants"][0]["text"]
+_opener = authored.get("opener", "")
 parts = [
-    authored.get("opener", ""),
-    s["hook_variants"][0]["text"],
+    _hook,
+    _opener,
     s["setup"],
     *s["beats"],
     s["payoff"],
@@ -188,6 +192,7 @@ pcfg = voice_cfg.get("parler") or {}
 if adapter == "parler":
     # voice = a text description; [[speaker:]] lines use parler.cast[speaker] or the narrator
     # voice = a tone name; describe(tone) builds the Parler description for the named speaker
+    # Parler-only respell: the shared voice.pronunciations is Kokoro-shaped and hurts Parler
     lex = pcfg.get("respell") or {}
     narrator = (pcfg.get("default_tone", "calm"), speed)
     cast = {
@@ -309,17 +314,51 @@ if rec:  # recited verse first, over the title card that shows it in Devanagari
         rvoice = (voice_cfg.get("cast") or {}).get(who, {}).get("kokoro_voice") if who else None
         ra, rwords = recite(tts, rec, rvoice or narrator[0], JOB / "rec.tmp.wav")
     gap = np.zeros(int(0.45 * SR), np.float32)
-    off = round((len(ra) + len(gap)) / SR, 3)
+    gap_dur = 0.45
     en = read_pcm(english)
-    write_wav(np.concatenate([ra, gap, en]), JOB / "voice.wav")
-    timings.words = [WordTiming(**w) for w in rwords] + [
-        w.model_copy(update={"start": round(w.start + off, 3), "end": round(w.end + off, 3)})
-        for w in timings.words
+    # Hook plays BEFORE the recitation. Split the Parler-generated English at the
+    # end of the hook+opener (first K words) and splice:
+    #   pre (hook + opener) + gap + recitation + gap + main (setup + beats + ...)
+    K = len(untag(_hook).split()) + len(untag(_opener).split())
+    if 0 < K < len(timings.words):
+        split_t = timings.words[K - 1].end
+        split_i = int(split_t * SR)
+        pre_audio = en[:split_i]
+        main_audio = en[split_i:]
+        main_old_start = timings.words[K].start
+    else:
+        pre_audio = np.zeros(0, np.float32)
+        main_audio = en
+        main_old_start = 0.0
+    pre_dur = len(pre_audio) / SR
+    rec_dur = len(ra) / SR
+    rec_offset = pre_dur + gap_dur
+    main_new_start = rec_offset + rec_dur + gap_dur
+    shift_main = main_new_start - main_old_start
+    final_audio = np.concatenate([pre_audio, gap, ra, gap, main_audio])
+    write_wav(final_audio, JOB / "voice.wav")
+    pre_words = list(timings.words[:K])
+    rec_words = [
+        WordTiming(**{
+            **w,
+            "start": round(w["start"] + rec_offset, 3),
+            "end": round(w["end"] + rec_offset, 3),
+        })
+        for w in rwords
     ]
-    timings.duration = round(off + len(en) / SR, 3)
+    main_words = [
+        w.model_copy(update={
+            "start": round(w.start + shift_main, 3),
+            "end": round(w.end + shift_main, 3),
+        })
+        for w in timings.words[K:]
+    ]
+    timings.words = pre_words + rec_words + main_words
+    timings.duration = round(len(final_audio) / SR, 3)
     voice_parts = {
-        "recitation": [0.0, round(len(ra) / SR, 3)],
-        "english_offset": off,
+        "pre_hook": [0.0, round(pre_dur, 3)],
+        "recitation": [round(rec_offset, 3), round(rec_offset + rec_dur, 3)],
+        "english_offset": round(main_new_start, 3),
         "recitation_words": len(rwords),
     }
     print(
@@ -328,6 +367,69 @@ if rec:  # recited verse first, over the title card that shows it in Devanagari
     )
 else:
     shutil.copy(english, JOB / "voice.wav")
+
+# Teaser outro: one-shot Parler clip per platform (YT / IG) that speaks the next
+# verse's title and the platform-specific CTA. render-verse plays this under
+# NextTeaser instead of a bell SFX.
+if adapter == "parler":
+    # Handle both single-verse ids (bg-01-03) and range-verse ids (bg-01-04-06).
+    m = re.match(r"^(bg-\d+)-(\d+)(?:-(\d+))?$", verse_id)
+    if m:
+        prefix = m.group(1)
+        last = int(m.group(3)) if m.group(3) else int(m.group(2))
+        content_dir = REPO / "content/gita"
+        next_vid = next((d.name for d in sorted(content_dir.iterdir())
+                         if d.is_dir() and d.name.startswith(f"{prefix}-{last + 1:02d}")
+                         and (d / "authored.yaml").exists()), None)
+        nyaml = (content_dir / next_vid / "authored.yaml") if next_vid else None
+        if nyaml and nyaml.exists():
+            na = yaml.safe_load(nyaml.read_text())
+            title = (((na.get("metadata") or {}).get("youtube") or {}).get("title") or "")
+            if not title:
+                hooks = (na.get("script") or {}).get("hook_variants") or []
+                title = hooks[0]["text"] if hooks else ""
+            if title:
+                # Strip "Gita X.Y[-Z]:" prefix — teaser already implies "next verse"
+                tts_title = re.sub(
+                    r"^Gita\s+\d+\.\d+(?:[–\-]\d+)?\s*[:,]?\s*",
+                    "", title, flags=re.IGNORECASE,
+                )
+                # Parler reads ":" as "colon" and stumbles on em-dashes — normalise both
+                tts_title = tts_title.replace(":", ",").replace("—", ",").replace("–", ",")
+                tts_title = tts_title.rstrip(".") + "."
+                lines_raw = {
+                    "yt": f"In the next verse we will see how {tts_title} "
+                          "Subscribe for next verse.",
+                    "ig": f"In the next verse we will see how {tts_title} "
+                          "Follow for next verse.",
+                }
+                # Apply the same Parler respell lexicon the main narration uses so hard
+                # names (Duryodhana, Dronacharya, …) sound identical in the teaser.
+                lines = {k: respell(v, lex) for k, v in lines_raw.items()}
+                tdesc = describe(narrator[0])
+                tclips = tts.render(
+                    [(lines["yt"], tdesc), (lines["ig"], tdesc)], [0, 1],
+                )
+                # Match teaser spectrum + loudness to the main narration so the
+                # concat sounds continuous.
+                from providers.indic_parler import (
+                    match_eq,
+                    rms_voiced,
+                    trim,
+                    voice_print,
+                )
+                en_main = read_pcm(english)
+                _, ref_lt = voice_print(en_main)
+                target_rms = rms_voiced(en_main)
+                for (plat, _line), clip in zip(lines.items(), tclips):
+                    c = trim(clip)
+                    c = match_eq(c, ref_lt)
+                    c = c * (target_rms / max(rms_voiced(c), 1e-6))
+                    write_wav(c, JOB / f"teaser_voice_{plat}.wav")
+                print(
+                    f"    [teaser] 2 voices generated from {next_vid}, "
+                    "EQ+loudness matched to main"
+                )
 
 write_json(JOB / "timings.json", timings)
 write_json(JOB / "voice_parts.json", voice_parts)

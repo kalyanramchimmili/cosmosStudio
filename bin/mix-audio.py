@@ -87,6 +87,22 @@ def main() -> None:
     a = ch["audio"]
 
     changed = resolve_cues(recipe, timings["words"], timings["duration"])
+    # Hook-first flow (voice.wav starts with the hook, then recitation, then rest).
+    # If the recipe has hook at idx 0 and title at idx 1, pin them to the actual
+    # pre_hook + recitation spans so the author doesn't eyeball static times.
+    pre = parts.get("pre_hook")
+    rec = parts.get("recitation")
+    scenes = recipe.get("scenes", [])
+    if pre and rec and len(scenes) >= 2 and scenes[0].get("type") == "hook" \
+            and scenes[1].get("type") == "title":
+        hook_end = round(pre[1], 2)
+        rec_end = round(rec[1], 2)
+        if scenes[0]["to"] != hook_end:
+            scenes[0]["to"], changed = hook_end, True
+        if scenes[1]["from"] != hook_end:
+            scenes[1]["from"], changed = hook_end, True
+        if scenes[1]["to"] != rec_end:
+            scenes[1]["to"], changed = rec_end, True
     # chanted verse: its end and each pada's span, for the title plaque + Sanskrit captions
     auth = yaml.safe_load((job / "authored.yaml").read_text()) or {}
     padas = (auth.get("recitation") or {}).get("padas") or []
