@@ -108,7 +108,9 @@ def main() -> None:
     padas = (auth.get("recitation") or {}).get("padas") or []
     if parts.get("recitation"):
         if padas and isinstance(padas[0], dict):
-            lines, k, w = [], 0, timings["words"]
+            # the chant may follow a spoken hook: start at its first word, not at word 0
+            w, r0 = timings["words"], parts["recitation"][0]
+            lines, k = [], next((i for i, x in enumerate(w) if x["start"] >= r0 - 0.01), 0)
             for pd in padas:
                 n = len(pd["words"])
                 lines.append([round(w[k]["start"], 2), round(w[k + n - 1]["end"], 2)])
@@ -116,6 +118,8 @@ def main() -> None:
         else:
             lines = []  # pre-rendered sloka: no per-pada word splits
         rec_info = {"end": round(parts["recitation"][1], 2), "lines": lines}
+        if parts["recitation"][0] > 0:  # chant after a spoken hook (recitation.after_hook)
+            rec_info = {"start": round(parts["recitation"][0], 2), **rec_info}
         if recipe.get("recitation") != rec_info:
             recipe["recitation"], changed = rec_info, True
     if changed:
@@ -148,6 +152,11 @@ def main() -> None:
             cues.append(
                 (sc["from"] - 0.35, "whoosh", float(a.get("sfx_db", {}).get("whoosh", -16)))
             )
+
+        # Quiz countdown: one tick per second over the scene's last `countdown` seconds.
+        n = int((sc.get("props") or {}).get("countdown") or 0) if sc["type"] == "quiz" else 0
+        for j in range(n):
+            cues.append((sc["to"] - n + j, "tick", float(a.get("sfx_db", {}).get("tick", -10))))
 
     for c in recipe.get("sfx_cues", []):
         i = find(timings["words"], c["cue"])

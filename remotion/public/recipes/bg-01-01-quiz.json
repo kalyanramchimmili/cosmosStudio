@@ -1,0 +1,236 @@
+{
+  "verse_id": "bg-01-01-quiz",
+  "channel_bug": "G",
+  "audio": "voice.wav",
+  "timings": "timings.json",
+  "scenes": [
+    {
+      "type": "title",
+      "from": 0.0,
+      "to": 9.18,
+      "props": {
+        "book_chip": "BHAGAVAD GITA · 1.1",
+        "deva": [
+          "धर्मक्षेत्रे कुरुक्षेत्रे",
+          "समवेता युयुत्सवः ।",
+          "मामकाः पाण्डवाश्चैव",
+          "किमकुर्वत सञ्जय ॥१॥"
+        ],
+        "latin": "Bhagavad Gita 1.1 · the verse, chanted"
+      }
+    },
+    {
+      "type": "hook",
+      "cue": "One word in",
+      "from": 9.18,
+      "to": 15.49,
+      "props": {
+        "eyebrow": "GUESS THE",
+        "headline": "ONE WORD",
+        "chip": "THAT REVEALS A FATHER'S HEART"
+      }
+    },
+    {
+      "type": "two_armies",
+      "cue": "Two armies of",
+      "from": 15.49,
+      "to": 19.81,
+      "props": {
+        "left_army": "army_kaurava",
+        "right_army": "army_pandava",
+        "keyword": "KURUKSHETRA",
+        "background": "bg_battlefield_dusk"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "dialogue",
+      "cue": "The blind king",
+      "from": 19.81,
+      "to": 28.56,
+      "props": {
+        "left": {
+          "char": "dhritarashtra",
+          "pose": "dhrit_listening",
+          "label": "BLIND KING",
+          "chip_tint": "maroon"
+        },
+        "right": {
+          "char": "sanjaya",
+          "pose": "idle",
+          "label": "DIVINE SIGHT",
+          "chip_tint": "cool",
+          "icon": "👁"
+        },
+        "background": "bg_palace"
+      },
+      "music": "low"
+    },
+    {
+      "type": "quiz",
+      "cue": "Here is the word",
+      "from": 28.56,
+      "to": 38.71,
+      "props": {
+        "eyebrow": "GUESS THE WORD",
+        "word": "मामकाः",
+        "latin": "māmakāḥ",
+        "question": "WHAT DOES IT MEAN?",
+        "options": [
+          "A · OURS",
+          "B · MINE",
+          "C · ENEMIES"
+        ],
+        "answer": 1,
+        "countdown": 3
+      },
+      "music": "drop",
+      "sfx": "bell_soft"
+    },
+    {
+      "type": "quiz",
+      "cue": "It means mine",
+      "from": 38.71,
+      "to": 41.85,
+      "props": {
+        "eyebrow": "GUESS THE WORD",
+        "word": "मामकाः",
+        "latin": "māmakāḥ",
+        "question": "WHAT DOES IT MEAN?",
+        "options": [
+          "A · OURS",
+          "B · MINE",
+          "C · ENEMIES"
+        ],
+        "answer": 1,
+        "reveal": true,
+        "caption": "MINE — NOT OURS"
+      },
+      "music": "swell",
+      "sfx": "bell"
+    },
+    {
+      "type": "emphasis",
+      "cue": "His sons",
+      "from": 41.85,
+      "to": 45.79,
+      "props": {
+        "big_text": "HIS SONS",
+        "sub_text": "AND THE SONS OF PANDU",
+        "halo_color": "hot"
+      },
+      "music": "low"
+    },
+    {
+      "type": "reflection",
+      "cue": "The Pandavas grew",
+      "from": 45.79,
+      "to": 52.67,
+      "props": {
+        "glyph_svg": "inverted_tree",
+        "left": {
+          "char": "dhritarashtra",
+          "pose": "dhrit_grieving"
+        },
+        "right": {
+          "char": "sanjaya",
+          "pose": "idle"
+        },
+        "dividing_line": true
+      },
+      "music": "low"
+    },
+    {
+      "type": "spotlight",
+      "cue": "But the war",
+      "from": 52.67,
+      "to": 57.53,
+      "props": {
+        "char": "dhritarashtra",
+        "pose": "dhrit_grieving",
+        "background": "bg_palace",
+        "eyebrow": "THE WAR HAS NOT BEGUN",
+        "headline": "BUT HE HAS CHOSEN A SIDE",
+        "glow": "hot"
+      },
+      "music": "low",
+      "sfx": "bell_soft"
+    },
+    {
+      "type": "outro",
+      "cue": "In the next verse",
+      "from": 57.53,
+      "to": 67.24,
+      "props": {
+        "left_char": "duryodhana",
+        "right_char": "drona",
+        "halo_svg": "lotus",
+        "headline": "NEXT: THE FIRST MOVE",
+        "chips": [
+          "FOLLOW FOR VERSE 1.2",
+          "VERSE 1 OF 700"
+        ]
+      },
+      "music": "swell"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "cue": "Two armies of",
+      "kind": "wind",
+      "db": -14,
+      "offset": 0.2
+    },
+    {
+      "cue": "The blind king",
+      "kind": "heartbeat",
+      "db": -10
+    }
+  ],
+  "caption_keywords": {
+    "hot": [
+      "mine",
+      "sons",
+      "his",
+      "heart",
+      "split",
+      "side",
+      "chosen",
+      "word",
+      "arrow",
+      "conversation",
+      "follow"
+    ],
+    "cool": [
+      "kurukshetra",
+      "pandu",
+      "pandavas",
+      "dhritarashtra",
+      "sanjaya",
+      "duryodhana",
+      "drona",
+      "bhishma"
+    ]
+  },
+  "recitation": {
+    "end": 8.88,
+    "lines": [
+      [
+        0.3,
+        2.36
+      ],
+      [
+        2.66,
+        4.28
+      ],
+      [
+        4.83,
+        6.64
+      ],
+      [
+        6.94,
+        8.28
+      ]
+    ]
+  }
+}

@@ -30,11 +30,13 @@ import type {
   ReflectionProps,
   OutroProps,
   SpotlightProps,
+  QuizProps,
 } from "./recipe";
 
 // Recipe-wide data scenes may need (e.g. the recitation's pada timing), plus the scene's
 // absolute start so a scene can follow the voice-over.
-const RecipeCtx = React.createContext<{ recipe: Recipe | null; sceneFrom: number }>({ recipe: null, sceneFrom: 0 });
+const RecipeCtx = React.createContext<{ recipe: Recipe | null; sceneFrom: number; sceneTo: number }>(
+  { recipe: null, sceneFrom: 0, sceneTo: 0 });
 
 const FPS = 30;
 
@@ -267,12 +269,13 @@ const SceneHook: React.FC<{ props: HookProps }> = ({ props }) => {
       }}>{props.eyebrow}</div>
       <div style={{
         position: "absolute", top: 540, left: 20, right: 20, textAlign: "center",
-        fontFamily: "Georgia, serif", fontWeight: 900, fontSize: 100,
+        // long headlines shrink so they stay on two lines, clear of the chip below
+        fontFamily: "Georgia, serif", fontWeight: 900, fontSize: props.headline.length > 20 ? 70 : props.headline.length > 12 ? 82 : 100,
         color: ACCENT, letterSpacing: 4, lineHeight: 1.05,
         textShadow: "0 0 50px rgba(255,213,74,.75)",
         transform: `scale(${(0.5 + 0.5 * wordIn) * pulse})`, opacity: wordIn,
       }}>{props.headline}</div>
-      <Chip y={900} bg={HOT} fg="#fff" shown={chipIn} label={props.chip} />
+      <Chip y={800} bg={HOT} fg="#fff" shown={chipIn} label={props.chip} />
     </AbsoluteFill>
   );
 };
@@ -310,7 +313,7 @@ const SceneTwoArmies: React.FC<{ props: ArmiesProps }> = ({ props }) => {
         borderLeft: `3px dashed ${CREAM}`, opacity: 0.55, transform: "translateX(-50%)",
       }} />
       <div style={{
-        position: "absolute", top: 900, left: "50%",
+        position: "absolute", top: 800, left: "50%",
         transform: `translateX(-50%) scale(${chipIn * chipPulse})`,
         padding: "14px 36px", background: ACCENT, color: MAROON,
         fontFamily: "Georgia, serif", fontWeight: 900, fontSize: 32, letterSpacing: 3,
@@ -393,7 +396,7 @@ const SceneVersePlaque: React.FC<{ props: VersePlaqueProps }> = ({ props }) => {
         </div>
       )}
       {props.caption && (
-        <div style={{ position: "absolute", top: 880, left: 0, right: 0, textAlign: "center",
+        <div style={{ position: "absolute", top: 800, left: 0, right: 0, textAlign: "center",
                       color: CREAM, fontFamily: "Georgia, serif", fontWeight: 800, fontSize: 34,
                       opacity: capIn, transform: `translateY(${20 * (1 - capIn)}px)` }}>
           "{props.caption}"
@@ -527,6 +530,146 @@ const SceneSpotlight: React.FC<{ props: SpotlightProps }> = ({ props }) => {
   );
 };
 
+// ---------- SCENE: Quiz — "guess the word" card, options, 3-2-1 countdown, reveal ----------
+const SceneQuiz: React.FC<{ props: QuizProps }> = ({ props }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { sceneFrom, sceneTo } = React.useContext(RecipeCtx);
+  const t = frame / fps;
+  const reveal = !!props.reveal;
+  const opts = props.options.map((o) => (typeof o === "string" ? { label: o } : o));
+  const withChars = opts.some((o) => o.char);
+  // On the reveal scene everything is already on screen; only the answer animates.
+  const st = (d: number) => (reveal ? 1 : spring({ frame: frame - d, fps, config: { damping: 13 } }));
+  const eyeIn = st(0);
+  const wordIn = st(6);
+  const qIn = st(16);
+  const optIn = opts.map((_, i) => st(24 + i * 7));
+  const rv = reveal ? spring({ frame: frame - 2, fps, config: { damping: 9, stiffness: 140 } }) : 0;
+  const capIn = reveal ? spring({ frame: frame - 14, fps, config: { damping: 12 } }) : 0;
+  const chipIn = (props.chips || []).map((_, i) => spring({ frame: frame - 40 - i * 18, fps, config: { damping: 12 } }));
+  // countdown over the scene's last N seconds
+  const n = props.countdown || 0;
+  const remain = sceneTo - (sceneFrom + t);
+  const counting = n > 0 && remain <= n && remain > 0;
+  const num = Math.ceil(remain);
+  const inSec = counting ? 1 - (remain - Math.floor(remain)) : 0; // 0→1 within each second
+  const pulse = counting ? 1 + 0.25 * Math.exp(-inSec * 6) : 1;
+  const ring = counting ? remain / n : 0;
+  const wobble = reveal ? 0 : Math.sin(t * 2.2) * 1.2;
+  const topWord = props.word ? 170 : 150;
+  const qTop = props.word ? 430 : props.char ? 615 : 260;
+  const optTop = qTop + 80;
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", inset: 0,
+        background: "radial-gradient(ellipse 70% 50% at 50% 35%, rgba(255,213,74,.16) 0%, rgba(0,0,0,0) 70%)" }} />
+      {props.eyebrow && (
+        <div style={{ position: "absolute", top: 96, left: 0, right: 0, display: "flex", justifyContent: "center",
+                      opacity: eyeIn, transform: `scale(${0.8 + 0.2 * eyeIn})` }}>
+          <div style={{ padding: "8px 22px", borderRadius: 22, background: HOT, color: "#fff",
+                        fontFamily: "Georgia, serif", fontWeight: 900, fontSize: 22, letterSpacing: 5,
+                        boxShadow: "0 6px 18px rgba(0,0,0,.4)" }}>{props.eyebrow}</div>
+        </div>
+      )}
+      {props.char && !props.word && (
+        <div style={{ position: "absolute", left: 360 - 130, top: 140, opacity: wordIn,
+                      transform: `translateY(${50 * (1 - wordIn)}px)`,
+                      filter: "drop-shadow(0 16px 30px rgba(0,0,0,.6))" }}>
+          <RiggedChar src={staticFile(`svg/${props.char}.svg`)} width={260} pose={idlePose(frame, fps, 0.5)} />
+        </div>
+      )}
+      {props.word && (
+        <div style={{ position: "absolute", top: topWord, left: 110, width: 500, opacity: wordIn,
+                      transform: `translateY(${40 * (1 - wordIn)}px) rotate(${wobble}deg)`,
+                      padding: "26px 20px 20px", textAlign: "center", borderRadius: 10,
+                      background: "linear-gradient(180deg, #f8e9c4 0%, #ead7a4 100%)",
+                      border: "3px solid #c3a65a", boxShadow: "0 18px 40px rgba(0,0,0,.5)" }}>
+          <div style={{ fontFamily: "Noto Sans Devanagari, FreeSerif, serif", fontSize: 88, fontWeight: 800,
+                        color: "#4a1018", lineHeight: 1.15,
+                        textShadow: reveal ? `0 0 ${24 * rv}px rgba(242,140,40,.7)` : "none" }}>{props.word}</div>
+          {props.latin && (
+            <div style={{ marginTop: 6, fontFamily: "Georgia, serif", fontStyle: "italic", fontSize: 30,
+                          color: "#7a4a1a" }}>{props.latin}</div>
+          )}
+        </div>
+      )}
+      <div style={{ position: "absolute", top: qTop, left: 30, right: 30, textAlign: "center",
+                    fontFamily: "Georgia, serif", fontWeight: 900, fontSize: props.question.length > 22 ? 38 : 46,
+                    color: CREAM, letterSpacing: 2, opacity: qIn, transform: `scale(${0.85 + 0.15 * qIn})`,
+                    textShadow: "0 4px 18px rgba(0,0,0,.6)" }}>{props.question}</div>
+      {withChars ? (
+        opts.map((o, i) => {
+          const w = Math.min(300, (660 - (opts.length - 1) * 20) / opts.length);
+          const x = 360 - (opts.length * w + (opts.length - 1) * 20) / 2 + i * (w + 20);
+          return (
+            <div key={i} style={{ position: "absolute", top: optTop, left: x, width: w, height: 400,
+                                  borderRadius: 18, overflow: "hidden", opacity: optIn[i],
+                                  transform: `translateY(${60 * (1 - optIn[i])}px) rotate(${(i ? 1 : -1) * 1.5}deg)`,
+                                  background: "linear-gradient(180deg, rgba(30,58,138,.55) 0%, rgba(10,4,22,.85) 100%)",
+                                  border: `3px solid ${i ? HOT : COOL}`, boxShadow: "0 14px 30px rgba(0,0,0,.45)" }}>
+              {o.char && (
+                <div style={{ position: "absolute", left: (w - 230) / 2, top: 14 }}>
+                  <RiggedChar src={staticFile(`svg/${o.char}.svg`)} width={230}
+                              pose={idlePose(frame, fps, 0.7 * i)} />
+                </div>
+              )}
+              <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "14px 6px",
+                            background: i ? HOT : INDIGO, color: "#fff", textAlign: "center",
+                            fontFamily: "Georgia, serif", fontWeight: 900, fontSize: 26, letterSpacing: 2 }}>
+                {o.label}
+              </div>
+            </div>
+          );
+        })
+      ) : (
+        opts.map((o, i) => {
+          const right = reveal && i === props.answer;
+          const wrong = reveal && i !== props.answer;
+          return (
+            <div key={i} style={{ position: "absolute", top: optTop + i * 100, left: 90, width: 540, height: 80,
+                                  borderRadius: 40, display: "flex", alignItems: "center", justifyContent: "center",
+                                  fontFamily: "Georgia, serif", fontWeight: 900, fontSize: 32, letterSpacing: 3,
+                                  background: right ? ACCENT : "rgba(245,236,212,.10)",
+                                  color: right ? MAROON : CREAM,
+                                  border: `3px solid ${right ? "#fff3b0" : "rgba(245,236,212,.45)"}`,
+                                  opacity: optIn[i] * (wrong ? 1 - 0.6 * rv : 1),
+                                  transform: `translateX(${(i % 2 ? 1 : -1) * 120 * (1 - optIn[i])}px) ` +
+                                             `scale(${right ? 1 + 0.1 * rv : 1 - 0.04 * (wrong ? rv : 0)})`,
+                                  boxShadow: right ? `0 0 ${40 * rv}px rgba(255,213,74,.8)` : "0 6px 18px rgba(0,0,0,.35)" }}>
+              {o.label}{right ? "  ✓" : ""}
+            </div>
+          );
+        })
+      )}
+      {counting && (
+        <div style={{ position: "absolute", top: optTop + opts.length * 100 + 30, left: 360 - 75, width: 150, height: 150,
+                      transform: `scale(${pulse})` }}>
+          <svg width="150" height="150" style={{ position: "absolute", inset: 0 }}>
+            <circle cx="75" cy="75" r="64" fill="rgba(10,4,22,.85)" stroke="rgba(255,255,255,.15)" strokeWidth="10" />
+            <circle cx="75" cy="75" r="64" fill="none" stroke={num <= 1 ? HOT : ACCENT} strokeWidth="10"
+                    strokeLinecap="round" strokeDasharray={`${2 * Math.PI * 64}`}
+                    strokeDashoffset={`${2 * Math.PI * 64 * (1 - ring)}`} transform="rotate(-90 75 75)" />
+          </svg>
+          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center",
+                        fontFamily: "Georgia, serif", fontWeight: 900, fontSize: 76,
+                        color: num <= 1 ? HOT : ACCENT }}>{num}</div>
+        </div>
+      )}
+      {reveal && props.caption && (
+        <div style={{ position: "absolute", top: optTop + opts.length * 100 + 40, left: 0, right: 0,
+                      textAlign: "center", fontFamily: "Georgia, serif", fontWeight: 900, fontSize: 40,
+                      letterSpacing: 3, color: ACCENT, opacity: capIn, transform: `scale(${0.7 + 0.3 * capIn})`,
+                      textShadow: "0 0 30px rgba(255,213,74,.6)" }}>{props.caption}</div>
+      )}
+      {(props.chips || []).map((lbl, i) => (
+        <Chip key={i} y={(withChars ? optTop + 430 : optTop + opts.length * 100 + 10) + i * 60} bg={i === 0 ? CREAM : HOT} fg={i === 0 ? MAROON : "#fff"}
+              shown={chipIn[i]} label={lbl} />
+      ))}
+    </AbsoluteFill>
+  );
+};
+
 // ---------- SCENE 8: Outro — two characters rise, halo, headline, chips ----------
 const SceneOutro: React.FC<{ props: OutroProps }> = ({ props }) => {
   const frame = useCurrentFrame();
@@ -574,7 +717,7 @@ const SceneOutro: React.FC<{ props: OutroProps }> = ({ props }) => {
         transform: `scale(${headIn})`, opacity: headIn,
       }}>{props.headline}</div>
       {(props.chips || []).map((lbl, i) => (
-        <Chip key={i} y={890 + i * 70}
+        <Chip key={i} y={760 + i * 64}
               bg={i === 0 ? CREAM : HOT}
               fg={i === 0 ? MAROON : "#fff"}
               shown={chipSprings[i]} label={lbl} />
@@ -595,6 +738,7 @@ const SceneDispatch: React.FC<{ scene: Scene }> = ({ scene }) => {
     case "emphasis":     return <SceneEmphasis     props={scene.props} />;
     case "reflection":   return <SceneReflection   props={scene.props} />;
     case "spotlight":    return <SceneSpotlight    props={scene.props} />;
+    case "quiz":         return <SceneQuiz         props={scene.props} />;
     case "outro":        return <SceneOutro        props={scene.props} />;
   }
 };
@@ -634,14 +778,15 @@ export const GitaShort: React.FC<{
           from={Math.round(sc.from * FPS)}
           durationInFrames={Math.round((sc.to - sc.from) * FPS) + (i < recipe.scenes.length - 1 ? 6 : 0)}
         >
-          <RecipeCtx.Provider value={{ recipe, sceneFrom: sc.from }}>
+          <RecipeCtx.Provider value={{ recipe, sceneFrom: sc.from, sceneTo: sc.to }}>
             <SceneFrame first={i === 0} last={i === recipe.scenes.length - 1}>
               <SceneDispatch scene={sc} />
             </SceneFrame>
           </RecipeCtx.Provider>
         </Sequence>
       ))}
-      <Captions words={timings.words} recitationEnd={recipe.recitation?.end ?? 0}
+      <Captions words={timings.words} recitationStart={recipe.recitation?.start ?? 0}
+                recitationEnd={recipe.recitation?.end ?? 0}
                 keywords={recipe.caption_keywords} />
       <ChannelBug label={recipe.channel_bug} />
     </AbsoluteFill>

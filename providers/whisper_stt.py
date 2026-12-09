@@ -24,8 +24,29 @@ def norm(w: str) -> str:
     return re.sub(r"[^a-z0-9']", "", w)
 
 
+DIGITS = "zero one two three four five six seven eight nine".split()
+
+
+def spell_digits(heard: list[WordTiming]) -> list[WordTiming]:
+    """Whisper writes "verse one point three" as "1 .3" / "1.3": split such tokens into
+    spoken words ("one", "point", "three"), sharing the token's time, so they align."""
+    out = []
+    for h in heard:
+        core = h.word.strip(",;:!?\"'")
+        if not re.fullmatch(r"\d*(\.\d+)?\.?", core) or not re.search(r"\d", core):
+            out.append(h)
+            continue
+        whole, _, frac = core.rstrip(".").partition(".")
+        toks = [DIGITS[int(d)] for d in whole] + (["point"] + [DIGITS[int(d)] for d in frac] if frac else [])
+        d = (h.end - h.start) / len(toks)
+        out += [WordTiming(word=t, start=round(h.start + k * d, 3), end=round(h.start + (k + 1) * d, 3))
+                for k, t in enumerate(toks)]
+    return out
+
+
 def align(script_words: list[str], heard: list[WordTiming]) -> tuple[list[WordTiming], float]:
     """Map heard (whisper) word timings onto script words. Returns (timings, match_ratio)."""
+    heard = spell_digits(heard)
     a = [norm(w) for w in script_words]
     b = [norm(h.word) for h in heard]
     out: list[WordTiming | None] = [None] * len(a)
@@ -114,15 +135,28 @@ class WhisperSTT:
                              capture_output=True, check=True).stdout
         return np.frombuffer(raw, dtype=np.float32).copy()
 
-    def transcribe(self, audio: Path, prompt: str | None = None) -> list[WordTiming]:
+    def _words(self, pcm: np.ndarray, offset: float, prompt: str | None) -> list[WordTiming]:
         segments, _ = self._load().transcribe(
-            self._pcm16k(audio), language=self.language, word_timestamps=True, initial_prompt=prompt,
+            pcm, language=self.language, word_timestamps=True, initial_prompt=prompt,
             beam_size=5, vad_filter=False, condition_on_previous_text=False)
-        words = []
-        for seg in segments:
-            for w in seg.words or []:
-                if w.word.strip():
-                    words.append(WordTiming(word=w.word.strip(), start=round(w.start, 3), end=round(w.end, 3)))
+        return [WordTiming(word=w.word.strip(), start=round(offset + w.start, 3), end=round(offset + w.end, 3))
+                for seg in segments for w in (seg.words or []) if w.word.strip()]
+
+    def transcribe(self, audio: Path, prompt: str | None = None) -> list[WordTiming]:
+        pcm = self._pcm16k(audio)
+        total = len(pcm) / 16000
+        words = self._words(pcm, 0.0, prompt)
+        # Whisper sometimes stops early and drops the last segment(s) (seen after a repeated
+        # phrase at the end). If the transcript ends > 1 s before the audio, transcribe the rest.
+        for _ in range(3):
+            last = words[-1].end if words else 0.0
+            if total - last < 1.0:
+                break
+            more = self._words(pcm[int(last * 16000):], last, None)
+            if not more:
+                break
+            log.info("whisper: transcript stopped at %.1fs of %.1fs; resumed, +%d words", last, total, len(more))
+            words += more
         return words
 
     def word_timings(self, audio: Path, text: str) -> tuple[Timings, float]:

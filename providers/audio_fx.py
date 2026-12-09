@@ -101,7 +101,17 @@ def wind(sec: float = 5.5) -> np.ndarray:
     return _norm(x * gust * np.clip(t / 1.2, 0, 1) * np.clip((sec - t) / 1.5, 0, 1))
 
 
-SFX = {"bell": bell, "heartbeat": heartbeat, "wind": wind, "bell_soft": lambda: bell(392.0, 2.6), "conch": conch, "whoosh": whoosh, "boom": boom}
+def tick(sec: float = 0.12) -> np.ndarray:
+    """Woody clock tick for quiz countdowns: a 1.6 kHz knock plus a short noise click."""
+    t = _t(sec)
+    env = np.exp(-t * 60)
+    knock = np.sin(2 * np.pi * 1600 * t) * env + 0.5 * np.sin(2 * np.pi * 2400 * t) * env
+    rng = np.random.default_rng(7)
+    click = rng.standard_normal(len(t)) * np.exp(-t * 300) * 0.6
+    return _norm((knock + click).astype(np.float32), 0.8)
+
+
+SFX = {"tick": tick, "bell": bell, "heartbeat": heartbeat, "wind": wind, "bell_soft": lambda: bell(392.0, 2.6), "conch": conch, "whoosh": whoosh, "boom": boom}
 
 
 # ---------------- music bed ----------------

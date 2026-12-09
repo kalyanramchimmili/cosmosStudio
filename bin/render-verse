@@ -84,7 +84,7 @@ s = re.sub(
     r'((?:import recipe\d+\s+from "../public/recipes/[^"]+";\s*\nimport timings\d+ from "../public/[^"]+/timings\.json";\s*\n)+)',
     lambda m: m.group(1) + imp, s, count=1,
 )
-# Insert verse entry inside the verses[] array (before the closing `];`).
+# Insert verse entry inside the verses[] array (before the closing "];").
 entry = f'  {{ id: "{comp}", recipe: recipe{suffix} as unknown as Recipe, timings: timings{suffix}, audio: "{vid}/voice.wav" }},\n'
 s = re.sub(r'(const verses: Entry\[\] = \[\n(?:[^\]]|\n)*?)(\n\];)', lambda m: m.group(1) + "\n" + entry + m.group(2), s)
 p.write_text(s)
@@ -142,8 +142,14 @@ from pathlib import Path
 vid = "$VERSE_ID"
 repo = Path("$REPO")
 # Handle both single-verse ids (bg-01-03) and range-verse ids (bg-01-04-06).
-m = re.match(r"^(bg-\d+)-(\d+)(?:-(\d+))?$", vid)
+m = re.match(r"^(bg-\d+)-(\d+)(?:-(\d+))?(?:-[a-z]\w*)?$", vid)  # variant suffix allowed
 if not m: sys.exit(0)
+# authored.yaml next_teaser: {label, title, character} wins (next verse not on this machine)
+own = (yaml.safe_load((repo / "content/gita" / vid / "authored.yaml").read_text()) or {}).get("next_teaser")
+if own and own.get("title"):
+    print(json.dumps({"nextLabel": own.get("label", "NEXT VERSE"), "headline": own["title"],
+                      "characterSrc": f"svg/{own.get('character', 'arjuna')}.svg"}))
+    sys.exit(0)
 prefix, start, end = m.group(1), int(m.group(2)), int(m.group(3) or 0)
 last = end if end else start
 # Find the next existing episode dir (handles bg-01-NN or bg-01-NN-MM).
@@ -166,11 +172,13 @@ print(json.dumps({
 PY
 )"
 
+# end card audio is levelled to the channel loudness (it has no music bed; it came out ~4 LU quiet)
+TARGET_LUFS="$("$REPO/.venv/bin/python" -c "import yaml;print(yaml.safe_load(open('$REPO/config/channels/gita.yaml'))['audio']['target_lufs'])")"
 concat() {
   # concat $1 (main) + $2 (outro) → $3 (final)
   ffmpeg -y -hide_banner -loglevel error \
     -i "$1" -i "$2" \
-    -filter_complex "[0:v:0][0:a:0][1:v:0][1:a:0]concat=n=2:v=1:a=1[v][a]" \
+    -filter_complex "[1:a:0]loudnorm=I=${TARGET_LUFS:--14}:TP=-1.5,aresample=48000[ta];[0:v:0][0:a:0][1:v:0][ta]concat=n=2:v=1:a=1[v][a]" \
     -map "[v]" -map "[a]" -c:v libx264 -preset veryfast -crf 20 -c:a aac -b:a 192k \
     -movflags +faststart "$3"
 }
@@ -186,6 +194,9 @@ d['platform'] = os.environ['PLATFORM']
 aud = Path('$PUBLIC') / f\"teaser_voice_{os.environ['PLATFORM']}.wav\"
 if aud.is_file():
     d['audioSrc'] = f\"{os.environ['VID']}/teaser_voice_{os.environ['PLATFORM']}.wav\"
+    import wave
+    with wave.open(str(aud)) as w:  # end card lasts as long as its voice + 1 s
+        d['seconds'] = round(w.getnframes() / w.getframerate() + 0.5, 2)
 print(json.dumps(d))
 ")"
     TEASER="$RP/out/${VERSE_ID}-teaser-${PLATFORM}.mp4"

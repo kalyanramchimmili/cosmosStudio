@@ -16,6 +16,16 @@ import recipe010406  from "../public/recipes/bg-01-04-06.json";
 import timings010406 from "../public/bg-01-04-06/timings.json";
 import recipe0107  from "../public/recipes/bg-01-07.json";
 import timings0107 from "../public/bg-01-07/timings.json";
+import recipe0103combo  from "../public/recipes/bg-01-03-combo.json";
+import timings0103combo from "../public/bg-01-03-combo/timings.json";
+import recipe0103story  from "../public/recipes/bg-01-03-story.json";
+import timings0103story from "../public/bg-01-03-story/timings.json";
+import recipe0102hookfirst  from "../public/recipes/bg-01-02-hookfirst.json";
+import timings0102hookfirst from "../public/bg-01-02-hookfirst/timings.json";
+import recipe0101hook  from "../public/recipes/bg-01-01-hook.json";
+import timings0101hook from "../public/bg-01-01-hook/timings.json";
+import recipe0101quiz  from "../public/recipes/bg-01-01-quiz.json";
+import timings0101quiz from "../public/bg-01-01-quiz/timings.json";
 const FPS = 30;
 
 type Entry = {
@@ -33,6 +43,15 @@ const verses: Entry[] = [
   { id: "Bg010406", recipe: recipe010406 as unknown as Recipe, timings: timings010406, audio: "bg-01-04-06/voice.wav" },
 
   { id: "Bg0107", recipe: recipe0107 as unknown as Recipe, timings: timings0107, audio: "bg-01-07/voice.wav" },
+  { id: "Bg0101quiz", recipe: recipe0101quiz as unknown as Recipe, timings: timings0101quiz, audio: "bg-01-01-quiz/voice.wav" },
+
+  { id: "Bg0101hook", recipe: recipe0101hook as unknown as Recipe, timings: timings0101hook, audio: "bg-01-01-hook/voice.wav" },
+
+  { id: "Bg0102hookfirst", recipe: recipe0102hookfirst as unknown as Recipe, timings: timings0102hookfirst, audio: "bg-01-02-hookfirst/voice.wav" },
+
+  { id: "Bg0103story", recipe: recipe0103story as unknown as Recipe, timings: timings0103story, audio: "bg-01-03-story/voice.wav" },
+
+  { id: "Bg0103combo", recipe: recipe0103combo as unknown as Recipe, timings: timings0103combo, audio: "bg-01-03-combo/voice.wav" },
 
 ];
 
@@ -66,6 +85,10 @@ export const Root = () => (
       id="NextTeaser"
       component={NextTeaser}
       durationInFrames={300}
+      // props.seconds (set by render-verse from the teaser voice) sizes the card; else 10 s
+      calculateMetadata={({ props }) => ({
+        durationInFrames: Math.round(((props as { seconds?: number }).seconds ?? 10) * FPS),
+      })}
       fps={FPS}
       width={720}
       height={1280}

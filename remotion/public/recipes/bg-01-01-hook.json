@@ -1,0 +1,224 @@
+{
+  "verse_id": "bg-01-01-hook",
+  "channel_bug": "G",
+  "audio": "voice.wav",
+  "timings": "timings.json",
+  "scenes": [
+    {
+      "type": "title",
+      "from": 0.0,
+      "to": 9.18,
+      "props": {
+        "book_chip": "BHAGAVAD GITA · 1.1",
+        "deva": [
+          "धर्मक्षेत्रे कुरुक्षेत्रे",
+          "समवेता युयुत्सवः ।",
+          "मामकाः पाण्डवाश्चैव",
+          "किमकुर्वत सञ्जय ॥१॥"
+        ],
+        "latin": "Bhagavad Gita 1.1 · the verse, chanted"
+      }
+    },
+    {
+      "type": "hook",
+      "cue": "The Gitas first verse",
+      "from": 9.18,
+      "to": 14.61,
+      "props": {
+        "eyebrow": "HIDDEN IN",
+        "headline": "ONE WORD",
+        "chip": "A FATHER'S CONFESSION"
+      }
+    },
+    {
+      "type": "two_armies",
+      "cue": "Two armies of",
+      "from": 14.61,
+      "to": 18.97,
+      "props": {
+        "left_army": "army_kaurava",
+        "right_army": "army_pandava",
+        "keyword": "KURUKSHETRA",
+        "background": "bg_battlefield_dusk"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "dialogue",
+      "cue": "In a silent palace",
+      "from": 18.97,
+      "to": 29.25,
+      "props": {
+        "left": {
+          "char": "dhritarashtra",
+          "pose": "dhrit_listening",
+          "label": "BLIND KING",
+          "chip_tint": "maroon"
+        },
+        "right": {
+          "char": "sanjaya",
+          "pose": "idle",
+          "label": "DIVINE SIGHT",
+          "chip_tint": "cool",
+          "icon": "👁"
+        },
+        "background": "bg_palace"
+      },
+      "music": "low"
+    },
+    {
+      "type": "spotlight",
+      "cue": "His question is simple",
+      "from": 29.25,
+      "to": 36.99,
+      "props": {
+        "char": "dhritarashtra",
+        "pose": "dhrit_listening",
+        "background": "bg_palace",
+        "eyebrow": "HE ASKS SANJAYA",
+        "headline": "WHAT DID MY SONS AND PANDU'S SONS DO?",
+        "glow": "gold"
+      },
+      "music": "low"
+    },
+    {
+      "type": "verse_plaque",
+      "cue": "Notice the words",
+      "from": 36.99,
+      "to": 40.07,
+      "props": {
+        "deva": [
+          "मामकाः",
+          "पाण्डवाश्चैव"
+        ],
+        "latin": "māmakāḥ · “mine” — not “ours”",
+        "highlighted_words": [
+          "मामकाः · MY SONS",
+          "पाण्डवाः · PANDU'S SONS"
+        ],
+        "caption": "NOT OUR CHILDREN"
+      },
+      "music": "drop"
+    },
+    {
+      "type": "emphasis",
+      "cue": "His sons And the sons",
+      "from": 40.07,
+      "to": 43.95,
+      "props": {
+        "big_text": "HIS SONS",
+        "sub_text": "AND THE SONS OF PANDU",
+        "halo_color": "hot"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "reflection",
+      "cue": "The Pandavas grew",
+      "from": 43.95,
+      "to": 51.51,
+      "props": {
+        "glyph_svg": "inverted_tree",
+        "left": {
+          "char": "dhritarashtra",
+          "pose": "dhrit_grieving"
+        },
+        "right": {
+          "char": "sanjaya",
+          "pose": "idle"
+        },
+        "dividing_line": true
+      },
+      "music": "low"
+    },
+    {
+      "type": "spotlight",
+      "cue": "The war has",
+      "from": 51.51,
+      "to": 58.41,
+      "props": {
+        "char": "dhritarashtra",
+        "pose": "dhrit_grieving",
+        "background": "bg_palace",
+        "eyebrow": "THE WAR HAS NOT BEGUN",
+        "headline": "BUT HE HAS CHOSEN A SIDE",
+        "glow": "hot"
+      },
+      "music": "low",
+      "sfx": "bell_soft"
+    },
+    {
+      "type": "outro",
+      "cue": "In the next verse",
+      "from": 58.41,
+      "to": 65.55,
+      "props": {
+        "left_char": "duryodhana",
+        "right_char": "drona",
+        "halo_svg": "lotus",
+        "headline": "NEXT: THE FIRST MOVE",
+        "chips": [
+          "FOLLOW FOR VERSE 1.2",
+          "VERSE 1 OF 700"
+        ]
+      },
+      "music": "swell"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "cue": "Two armies of",
+      "kind": "wind",
+      "db": -14,
+      "offset": 0.2
+    },
+    {
+      "cue": "His question is simple",
+      "kind": "heartbeat",
+      "db": -9
+    }
+  ],
+  "caption_keywords": {
+    "hot": [
+      "confession",
+      "sons",
+      "his",
+      "dharma",
+      "split",
+      "side",
+      "chosen",
+      "arrow",
+      "follow"
+    ],
+    "cool": [
+      "kurukshetra",
+      "pandu",
+      "pandavas",
+      "dhritarashtra",
+      "sanjaya",
+      "duryodhana",
+      "drona"
+    ]
+  },
+  "recitation": {
+    "end": 8.88,
+    "lines": [
+      [
+        0.3,
+        2.36
+      ],
+      [
+        2.66,
+        4.28
+      ],
+      [
+        4.83,
+        6.64
+      ],
+      [
+        6.94,
+        8.28
+      ]
+    ]
+  }
+}

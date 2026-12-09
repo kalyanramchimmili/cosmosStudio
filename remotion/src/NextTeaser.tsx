@@ -24,6 +24,7 @@ export type NextTeaserProps = {
   headline: string;         // one-liner hook for the next verse
   characterSrc: string;     // e.g. "svg/arjuna.svg"
   audioSrc?: string;        // staticFile-relative path, e.g. "bg-01-01/teaser_voice_yt.wav"
+  seconds?: number;         // card length (Root calculateMetadata); render-verse sets voice + 1.4 s
 };
 
 export const NextTeaser: React.FC<NextTeaserProps> = ({

@@ -116,6 +116,107 @@ def read_pcm(path: Path) -> np.ndarray:
     return np.frombuffer(raw, np.float32).copy()
 
 
+def snap_to_voice(words: list, x: np.ndarray, min_gap: float = 0.3) -> int:
+    """Whisper stretches a word over a long silence next to it (a {pause 3} countdown made "It"
+    last 4 s, so the reveal scene cued 3.5 s early). If a word's span holds a silence of
+    min_gap s or more, keep the side the word is on: after the silence when the previous word
+    ends a phrase (the pause sits before this word), before it when this word ends one, else
+    the side with more voice. Returns words fixed."""
+    hop = int(0.02 * SR)
+    n = len(x) // hop
+    rms = np.sqrt((x[: n * hop].reshape(n, hop) ** 2).mean(axis=1) + 1e-12)
+    voiced = 20 * np.log10(rms / (rms.max() + 1e-12)) > -40
+    fixed = 0
+    for i, w in enumerate(words):
+        a, b = int(w.start / 0.02), min(int(w.end / 0.02), n)
+        if b - a < min_gap / 0.02:
+            continue
+        v = voiced[a:b]
+        best, run, k0 = (0, 0), 0, 0  # longest silent run (start, length) in frames
+        for k, on in enumerate(v):
+            run = 0 if on else run + 1
+            if run == 1:
+                k0 = k
+            if run > best[1]:
+                best = (k0, run)
+        if best[1] * 0.02 < min_gap:
+            continue
+        s0, s1 = a + best[0], a + best[0] + best[1]
+        prev_ends = i > 0 and words[i - 1].word.rstrip("\"')")[-1:] in ".?!,;:"
+        this_ends = w.word.rstrip("\"')")[-1:] in ".?!,;:"
+        after = prev_ends or (not this_ends and voiced[s1:b].sum() >= voiced[a:s0].sum())
+        if after:
+            w.start = round(s1 * 0.02 - 0.03, 3)
+        else:
+            w.end = round(s0 * 0.02 + 0.05, 3)
+        fixed += 1
+    return fixed
+
+
+def cut_unscripted(words: list, x: np.ndarray, min_len: float = 0.8) -> tuple[np.ndarray, list]:
+    """Parler sometimes says a line twice or babbles at a passage's end ("Here, the king goes
+    to them." came out twice). Whisper's alignment leaves that speech with no script word, so
+    it plays uncaptioned. Cut any voiced stretch of min_len s or more that lies wholly in a
+    gap between two script words (or after the last), and shift the later words back.
+    Returns the new audio and the cuts [(start, end), ...]."""
+    hop = int(0.02 * SR)
+    n = len(x) // hop
+    rms = np.sqrt((x[: n * hop].reshape(n, hop) ** 2).mean(axis=1) + 1e-12)
+    voiced = 20 * np.log10(rms / (rms.max() + 1e-12)) > -40
+    cuts = []
+    ends = [w.end for w in words]
+    starts = [w.start for w in words[1:]] + [n * 0.02]
+    for k, (gap_a, gap_b) in enumerate(zip(ends, starts)):
+        a, b = int((gap_a + 0.1) / 0.02), int((gap_b - 0.1) / 0.02)
+        on = np.nonzero(voiced[a:b])[0]
+        tail = (
+            k == len(ends) - 1
+        )  # after the last script word nothing is wanted: cut short bits too
+        if b - a <= 0 or len(on) * 0.02 < (0.3 if tail else min_len):
+            continue
+        r0, r1 = (a + on[0]) * 0.02 - 0.02, (a + on[-1] + 1) * 0.02 + 0.05
+        cuts.append((round(r0, 3), round(r1, 3)))
+    for r0, r1 in reversed(cuts):
+        x = np.concatenate([x[: int(r0 * SR)], x[int(r1 * SR) :]])
+        d = r1 - r0
+        for w in words:
+            if w.start >= r1:
+                w.start, w.end = round(w.start - d, 3), round(w.end - d, 3)
+    return x, cuts
+
+
+def tighten_gaps(
+    words: list, x: np.ndarray, max_gap: float, keep: list[float] | None = None
+) -> tuple[np.ndarray, float]:
+    """Parler sometimes stretches the silence between sentences past a second, which drags the
+    story and pushes a Short over 60 s. Shorten any silent gap between two script words to
+    max_gap s, plus keep[i] s before word i (the authored {pause}, so beats still breathe).
+    Cuts come from the gap's middle and are skipped if they would touch voice.
+    Returns the new audio and the seconds removed."""
+    hop = int(0.02 * SR)
+    n = len(x) // hop
+    rms = np.sqrt((x[: n * hop].reshape(n, hop) ** 2).mean(axis=1) + 1e-12)
+    voiced = 20 * np.log10(rms / (rms.max() + 1e-12)) > -40
+    cuts = []
+    for i, (a, b) in enumerate(zip(words, words[1:]), 1):
+        cap = max_gap + (keep[i] if keep and i < len(keep) else 0.0)
+        excess = b.start - a.end - cap
+        if excess < 0.04:
+            continue
+        r0 = a.end + cap / 2
+        r1 = r0 + excess
+        if voiced[int(r0 / 0.02) : int(r1 / 0.02) + 1].any():
+            continue
+        cuts.append((r0, r1))
+    for r0, r1 in reversed(cuts):
+        x = np.concatenate([x[: int(r0 * SR)], x[int(r1 * SR) :]])
+        d = r1 - r0
+        for w in words:
+            if w.start >= r1:
+                w.start, w.end = round(w.start - d, 3), round(w.end - d, 3)
+    return x, sum(r1 - r0 for r0, r1 in cuts)
+
+
 def trim(x: np.ndarray, rel_db: float = -40.0) -> np.ndarray:
     thr = np.abs(x).max() * 10 ** (rel_db / 20)
     idx = np.nonzero(np.abs(x) > thr)[0]
@@ -248,7 +349,7 @@ elif adapter == "parler":
         cache=JOB / "parler_cache",
     )
     print(f"    [tts] Indic Parler-TTS: {len(segs)} segments")
-    from providers.whisper_stt import align
+    from providers.whisper_stt import align, spell_digits
 
     judge = WhisperSTT(model="small.en", compute_type="int8")
     lexr = {v.lower(): k for k, v in lex.items()}  # respelled token -> real name
@@ -256,16 +357,26 @@ elif adapter == "parler":
     def scorer(text: str, clip) -> float:
         tmp = JOB / "take.tmp.wav"
         write_wav(clip, tmp)
-        heard = judge.transcribe(tmp)
+        heard = spell_digits(judge.transcribe(tmp))  # count words as spoken, for the penalty
         tmp.unlink()
         words = [lexr.get(re.sub(r"\W", "", w).lower(), w) for w in text.split()]
         timed, ratio = align(words, heard)
-        score = (
-            2 * ratio * len(words) / (len(words) + len(heard))
-        )  # penalises skipped AND extra words
+        # matched / the longer of script and heard: a skipped word costs as much as an extra
+        # one (the old 2n/(n+h) form went easy on skips: 2 dropped words of 43 still scored 98%)
+        score = ratio * len(words) / max(len(words), len(heard))
+        # questions: Whisper writes "?" only when the pitch rises, so prefer takes heard that way
+        asks = [i for i, w in enumerate(words) if w.endswith("?")]
+        if asks and len(timed) == len(words):
+            ends = {round(h.end, 2) for h in heard if h.word.endswith("?")}
+            rising = sum(round(timed[i].end, 2) in ends for i in asks)
+            score += 0.03 * rising / len(asks)
         return score, [(w.start, w.end) for w in timed] if len(timed) == len(words) else None
 
-    write_wav(tts.narrate([(v, t) for v, _, t in segs], describe, scorer=scorer), english)
+    passage_words = int(pcfg.get("max_words", 65))
+    write_wav(
+        tts.narrate([(v, t) for v, _, t in segs], describe, scorer=scorer, max_words=passage_words),
+        english,
+    )
 else:
     from providers.f5_tts import F5TTS
 
@@ -283,10 +394,59 @@ else:
         speed=speed,
     ).synthesize(spoken, english)
 
+# authored.yaml `narration_tempo: 1.06`: speed the narration up (pitch kept) to fit a length
+tempo = float(authored.get("narration_tempo") or 1.0)
+if tempo != 1.0:
+    sped = english.with_suffix(".tempo.wav")
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-nostdin",
+            "-y",
+            "-loglevel",
+            "error",
+            "-i",
+            str(english),
+            "-filter:a",
+            f"atempo={tempo}",
+            str(sped),
+        ],
+        check=True,
+    )
+    sped.replace(english)
+    print(f"    [tempo] narration x{tempo} (pitch kept)")
+
 print("    [stt] Whisper small.en int8")
 stt = WhisperSTT(model="small.en", compute_type="int8", min_match=0.70)
 timings, _ = stt.word_timings(english, spoken)
 print(f"    [stt] {len(timings.words)} word timings, {timings.duration:.3f}s")
+if n_snap := snap_to_voice(timings.words, read_pcm(english)):
+    print(f"    [stt] {n_snap} word edge(s) moved off a silence onto the voice")
+en_x, cuts = cut_unscripted(timings.words, read_pcm(english))
+if cuts:
+    write_wav(en_x, english)
+    timings.duration = round(len(en_x) / SR, 3)
+    spans = ", ".join(f"{a:.1f}-{b:.1f}s" for a, b in cuts)
+    print(f"    [stt] cut {len(cuts)} unscripted stretch(es) (repeat/babble): {spans}")
+if max_gap := authored.get("max_gap"):  # opt-in per verse: cap silences between words
+    # authored {pause N} before each word, so a beat break keeps max_gap + N
+    keep, acc = [], 0.0
+    for tok in re.findall(
+        r"\{\w+(?:\s+[\d.]+)?\}|\S+", SPEAKER_TAG.sub(lambda m: m.group(2), marked)
+    ):
+        if tok.startswith("{"):
+            acc += float(m[1]) if (m := re.match(r"\{pause\s+([\d.]+)\}", tok)) else 0.0
+        else:
+            keep.append(acc)
+            acc = 0.0
+    if len(keep) != len(timings.words):
+        keep = None  # word counts differ (Whisper merged/split a word): no beat-aware caps
+    en_x, saved = tighten_gaps(timings.words, read_pcm(english), float(max_gap), keep)
+    if saved:
+        write_wav(en_x, english)
+        timings.duration = round(len(en_x) / SR, 3)
+        print(f"    [stt] gaps capped at {max_gap}s: {saved:.2f}s of silence removed")
 original_words = original.split()
 if len(timings.words) == len(original_words):
     timings.words = [
@@ -324,8 +484,11 @@ if rec:  # recited verse first, over the title card that shows it in Devanagari
         split_t = timings.words[K - 1].end
         split_i = int(split_t * SR)
         pre_audio = en[:split_i]
-        main_audio = en[split_i:]
-        main_old_start = timings.words[K].start
+        # Start the main part just before its first word, and shift timings from that same
+        # point: splitting at the hook's end left the silence before the first word in the
+        # audio but not in the timings, so captions and cuts ran ~0.6 s ahead of the voice.
+        main_old_start = max(split_t, timings.words[K].start - 0.05)
+        main_audio = en[int(main_old_start * SR) :]
     else:
         pre_audio = np.zeros(0, np.float32)
         main_audio = en
@@ -339,18 +502,22 @@ if rec:  # recited verse first, over the title card that shows it in Devanagari
     write_wav(final_audio, JOB / "voice.wav")
     pre_words = list(timings.words[:K])
     rec_words = [
-        WordTiming(**{
-            **w,
-            "start": round(w["start"] + rec_offset, 3),
-            "end": round(w["end"] + rec_offset, 3),
-        })
+        WordTiming(
+            **{
+                **w,
+                "start": round(w["start"] + rec_offset, 3),
+                "end": round(w["end"] + rec_offset, 3),
+            }
+        )
         for w in rwords
     ]
     main_words = [
-        w.model_copy(update={
-            "start": round(w.start + shift_main, 3),
-            "end": round(w.end + shift_main, 3),
-        })
+        w.model_copy(
+            update={
+                "start": round(w.start + shift_main, 3),
+                "end": round(w.end + shift_main, 3),
+            }
+        )
         for w in timings.words[K:]
     ]
     timings.words = pre_words + rec_words + main_words
@@ -373,63 +540,81 @@ else:
 # NextTeaser instead of a bell SFX.
 if adapter == "parler":
     # Handle both single-verse ids (bg-01-03) and range-verse ids (bg-01-04-06).
-    m = re.match(r"^(bg-\d+)-(\d+)(?:-(\d+))?$", verse_id)
+    # a variant suffix (bg-01-03-story) is allowed; authored.yaml `next_teaser: {title: ...}`
+    # names the next verse when its folder is not on this machine
+    m = re.match(r"^(bg-\d+)-(\d+)(?:-(\d+))?(?:-[a-z]\w*)?$", verse_id)
+    own_title = (authored.get("next_teaser") or {}).get("title") or ""
     if m:
         prefix = m.group(1)
         last = int(m.group(3)) if m.group(3) else int(m.group(2))
         content_dir = REPO / "content/gita"
-        next_vid = next((d.name for d in sorted(content_dir.iterdir())
-                         if d.is_dir() and d.name.startswith(f"{prefix}-{last + 1:02d}")
-                         and (d / "authored.yaml").exists()), None)
+        next_vid = next(
+            (
+                d.name
+                for d in sorted(content_dir.iterdir())
+                if d.is_dir()
+                and d.name.startswith(f"{prefix}-{last + 1:02d}")
+                and (d / "authored.yaml").exists()
+            ),
+            None,
+        )
         nyaml = (content_dir / next_vid / "authored.yaml") if next_vid else None
-        if nyaml and nyaml.exists():
+        title, next_vid = own_title, (next_vid if not own_title else "next_teaser")
+        if not title and nyaml and nyaml.exists():
             na = yaml.safe_load(nyaml.read_text())
-            title = (((na.get("metadata") or {}).get("youtube") or {}).get("title") or "")
+            title = ((na.get("metadata") or {}).get("youtube") or {}).get("title") or ""
             if not title:
                 hooks = (na.get("script") or {}).get("hook_variants") or []
                 title = hooks[0]["text"] if hooks else ""
-            if title:
-                # Strip "Gita X.Y[-Z]:" prefix — teaser already implies "next verse"
-                tts_title = re.sub(
-                    r"^Gita\s+\d+\.\d+(?:[–\-]\d+)?\s*[:,]?\s*",
-                    "", title, flags=re.IGNORECASE,
-                )
-                # Parler reads ":" as "colon" and stumbles on em-dashes — normalise both
-                tts_title = tts_title.replace(":", ",").replace("—", ",").replace("–", ",")
-                tts_title = tts_title.rstrip(".") + "."
+        if title:
+            # Strip "Gita X.Y[-Z]:" prefix — teaser already implies "next verse"
+            tts_title = re.sub(
+                r"^Gita\s+\d+\.\d+(?:[–\-]\d+)?\s*[:,]?\s*",
+                "",
+                title,
+                flags=re.IGNORECASE,
+            )
+            # Parler reads ":" as "colon" and stumbles on em-dashes — normalise both
+            tts_title = tts_title.replace(":", ",").replace("—", ",").replace("–", ",")
+            tts_title = tts_title.rstrip(".") + "."
+            own_say = ((authored.get("next_teaser") or {}).get("say") or "").strip()
+            if own_say:  # the script's own end line, then the platform's call to action
                 lines_raw = {
-                    "yt": f"In the next verse we will see how {tts_title} "
-                          "Subscribe for next verse.",
-                    "ig": f"In the next verse we will see how {tts_title} "
-                          "Follow for next verse.",
+                    "yt": f"{own_say} Subscribe so you don't miss it.",
+                    "ig": f"{own_say} Follow so you don't miss it.",
                 }
-                # Apply the same Parler respell lexicon the main narration uses so hard
-                # names (Duryodhana, Dronacharya, …) sound identical in the teaser.
-                lines = {k: respell(v, lex) for k, v in lines_raw.items()}
-                tdesc = describe(narrator[0])
-                tclips = tts.render(
-                    [(lines["yt"], tdesc), (lines["ig"], tdesc)], [0, 1],
-                )
-                # Match teaser spectrum + loudness to the main narration so the
-                # concat sounds continuous.
-                from providers.indic_parler import (
-                    match_eq,
-                    rms_voiced,
-                    trim,
-                    voice_print,
-                )
-                en_main = read_pcm(english)
-                _, ref_lt = voice_print(en_main)
-                target_rms = rms_voiced(en_main)
-                for (plat, _line), clip in zip(lines.items(), tclips):
-                    c = trim(clip)
-                    c = match_eq(c, ref_lt)
-                    c = c * (target_rms / max(rms_voiced(c), 1e-6))
-                    write_wav(c, JOB / f"teaser_voice_{plat}.wav")
-                print(
-                    f"    [teaser] 2 voices generated from {next_vid}, "
-                    "EQ+loudness matched to main"
-                )
+            else:
+                lead_in = f"In the next verse we will see how {tts_title}"
+                lines_raw = {
+                    "yt": f"{lead_in} Subscribe for next verse.",
+                    "ig": f"{lead_in} Follow for next verse.",
+                }
+            # Apply the same Parler respell lexicon the main narration uses so hard
+            # names (Duryodhana, Dronacharya, …) sound identical in the teaser.
+            lines = {k: respell(v, lex) for k, v in lines_raw.items()}
+            tdesc = describe(narrator[0])
+            tclips = tts.render(
+                [(lines["yt"], tdesc), (lines["ig"], tdesc)],
+                [0, 1],
+            )
+            # Match teaser spectrum + loudness to the main narration so the
+            # concat sounds continuous.
+            from providers.indic_parler import (
+                match_eq,
+                rms_voiced,
+                trim,
+                voice_print,
+            )
+
+            en_main = read_pcm(english)
+            _, ref_lt = voice_print(en_main)
+            target_rms = rms_voiced(en_main)
+            for (plat, _line), clip in zip(lines.items(), tclips):
+                c = trim(clip)
+                c = match_eq(c, ref_lt)
+                c = c * (target_rms / max(rms_voiced(c), 1e-6))
+                write_wav(c, JOB / f"teaser_voice_{plat}.wav")
+            print(f"    [teaser] 2 voices generated from {next_vid}, EQ+loudness matched to main")
 
 write_json(JOB / "timings.json", timings)
 write_json(JOB / "voice_parts.json", voice_parts)

@@ -20,6 +20,7 @@ voice:
   parler:                    # tts adapter = parler; description = "<speaker> speaks <tone>. <base>"
     speaker: Raghav            # Indic Parler-TTS named voice (Indian English)
     base: "He has an Indian English accent and a deep, warm voice with a low pitch. The recording is of very high quality, with very clear audio and the voice sounding close up."
+    max_words: 45              # words per generated passage; ~55+ (27 s+) drifts: repeats, stretched words
     default_tone: calm         # one steady narrator: scripts use {pause N} only, no tone switches
     tones:                     # {tone} before a sentence switches delivery (off for the Gita channel)
       calm: "calmly, like a storyteller, slightly expressive, at a slightly slow, unhurried pace"
@@ -37,6 +38,7 @@ voice:
       Dronacharya: "Drohnacharya"    # raw "Dronacharya" slurred the first 'o'; audition if still off
       Drupada: "Droopadha"              # plain "Drupad" came out garbled on bg-01-03
       Dhrishtadyumna: "Dhrishtadyumna"  # drop the 'h' Parler keeps swallowing; audition if still off
+      Mamakah: "Maamakaa"              # the quiz word (māmakāḥ) said by the English narrator
   kokoro_voice: hm_omega     # narrator (Sanjaya) — Kokoro Hindi-English male; used when tts adapter = kokoro
   cast:                      # [[speaker: ...]] lines in authored.yaml; recitation.speaker
     dhritarashtra: {kokoro_voice: "hm_psi", speed: 1.0}    # the old blind king
@@ -197,7 +199,7 @@ audio:
   true_peak_db: -1.5
   music_under_voice_db: -20  # bed loudness vs the voice, before ducking
   sfx_master_db: -8
-  sfx_db: {bell: -9, bell_soft: -8, conch: -6, boom: -4, whoosh: -16, heartbeat: -8, wind: -14}
+  sfx_db: {tick: -12, bell: -9, bell_soft: -8, conch: -6, boom: -4, whoosh: -16, heartbeat: -8, wind: -14}
   whoosh_on_cut: true
   music_moves: {drop: -18, low: -6, swell: 4}   # recipe scene "music": drop | low | swell
 

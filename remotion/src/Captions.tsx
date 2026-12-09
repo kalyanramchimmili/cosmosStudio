@@ -12,14 +12,15 @@ const norm = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 // Phrase-by-phrase captions: a phrase ends at punctuation (once it has 3+ words), at 6 words,
 // at a pause in the voice, or where the chanted verse hands over to the narration. Between
 // phrases (pauses) the caption box is hidden, so silences read as silences.
-function phrases(words: Word[], recitationEnd: number): Phrase[] {
+function phrases(words: Word[], recStart: number, recitationEnd: number): Phrase[] {
+  const inRec = (t: number) => t >= recStart && t < recitationEnd;
   const out: Phrase[] = [];
   let cur: Word[] = [];
   let first = 0;
   const flush = () => {
     if (cur.length) {
       out.push({ words: cur, first, start: cur[0].start, end: cur[cur.length - 1].end,
-                 sanskrit: cur[0].start < recitationEnd });
+                 sanskrit: inRec(cur[0].start) });
     }
     cur = [];
   };
@@ -27,8 +28,8 @@ function phrases(words: Word[], recitationEnd: number): Phrase[] {
     const prev = words[i - 1];
     if (cur.length && prev) {
       const gap = w.start - prev.end;
-      const sk = prev.start < recitationEnd;
-      const crosses = sk !== (w.start < recitationEnd);
+      const sk = inRec(prev.start);
+      const crosses = sk !== inRec(w.start);
       const punct = /[.?!,;:]$/.test(prev.word) && cur.length >= 3;
       const strong = /[.?!]$/.test(prev.word);
       if (crosses || cur.length >= 6 || gap > (sk ? 0.2 : 0.45) || punct || strong) flush();
@@ -42,16 +43,17 @@ function phrases(words: Word[], recitationEnd: number): Phrase[] {
 
 export const Captions: React.FC<{
   words: Word[];
+  recitationStart?: number;  // > 0 when a spoken hook comes before the chant
   recitationEnd?: number;
   keywords?: { hot?: string[]; cool?: string[] };
-}> = ({ words, recitationEnd = 0, keywords }) => {
+}> = ({ words, recitationStart = 0, recitationEnd = 0, keywords }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const hotSet = new Set((keywords?.hot ?? DEFAULT_HOT).map(norm));
   const coolSet = new Set((keywords?.cool ?? DEFAULT_COOL).map(norm));
 
-  const ph = phrases(words, recitationEnd).find((p) => t >= p.start - 0.12 && t < p.end + 0.3);
+  const ph = phrases(words, recitationStart, recitationEnd).find((p) => t >= p.start - 0.12 && t < p.end + 0.3);
   if (!ph) return null;
   const appear = Math.min(1, (t - (ph.start - 0.12)) / 0.12);
 
@@ -59,7 +61,7 @@ export const Captions: React.FC<{
     <div
       style={{
         position: "absolute",
-        bottom: 160,
+        bottom: 280,             // above the Reels/Shorts caption + buttons overlay
         left: 36,
         right: 36,
         background: "rgba(10,4,22,0.82)",

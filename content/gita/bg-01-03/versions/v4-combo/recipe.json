@@ -1,0 +1,212 @@
+{
+  "verse_id": "bg-01-03-combo",
+  "channel_bug": "G",
+  "audio": "bg-01-03-combo/voice.wav",
+  "timings": "bg-01-03-combo/timings.json",
+  "scenes": [
+    {
+      "type": "hook",
+      "from": 0.0,
+      "to": 2.91,
+      "props": {
+        "eyebrow": "BHAGAVAD GITA · 1.3",
+        "headline": "A STUDENT TRAINED TO KILL",
+        "chip": "KINDNESS WEAPONISED"
+      },
+      "music": "low"
+    },
+    {
+      "type": "title",
+      "cue": "paśyaitāṁ",
+      "from": 2.91,
+      "to": 11.45,
+      "props": {
+        "book_chip": "BHAGAVAD GITA · 1.3",
+        "deva": [
+          "पश्यैतां पाण्डुपुत्राणाम्",
+          "आचार्य महतीं चमूम् ।",
+          "व्यूढां द्रुपदपुत्रेण",
+          "तव शिष्येण धीमता ॥३॥"
+        ],
+        "latin": "Bhagavad Gita 1.3 · the verse, chanted"
+      }
+    },
+    {
+      "type": "dialogue",
+      "cue": "Duryodhana tells Drona",
+      "from": 11.8,
+      "to": 14.17,
+      "props": {
+        "left": {
+          "char": "duryodhana",
+          "pose": "idle",
+          "label": "DURYODHANA",
+          "chip_tint": "maroon"
+        },
+        "right": {
+          "char": "drona",
+          "pose": "idle",
+          "label": "TEACHER DRONA",
+          "chip_tint": "cool"
+        },
+        "background": "bg_battlefield"
+      },
+      "music": "low"
+    },
+    {
+      "type": "two_armies",
+      "cue": "Look, teacher",
+      "from": 14.17,
+      "to": 21.32,
+      "props": {
+        "left_army": "army_kaurava",
+        "right_army": "army_pandava",
+        "keyword": "YOUR OWN STUDENT",
+        "background": "bg_battlefield_dusk"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "emphasis",
+      "cue": "Sounds polite",
+      "from": 21.32,
+      "to": 25.1,
+      "props": {
+        "big_text": "POLITE?",
+        "sub_text": "HERE IS THE STING",
+        "halo_color": "hot"
+      },
+      "music": "low"
+    },
+    {
+      "type": "spotlight",
+      "cue": "Years ago",
+      "from": 25.1,
+      "to": 28.44,
+      "props": {
+        "char": "drona",
+        "pose": "idle",
+        "background": "bg_palace",
+        "eyebrow": "YEARS AGO",
+        "headline": "DRONA HUMILIATED DRUPADA",
+        "glow": "hot"
+      },
+      "music": "low"
+    },
+    {
+      "type": "emphasis",
+      "cue": "So Drupada asked",
+      "from": 28.44,
+      "to": 34.38,
+      "props": {
+        "big_text": "A SON",
+        "sub_text": "BORN TO KILL DRONA",
+        "halo_color": "hot"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "spotlight",
+      "cue": "That son grew up",
+      "from": 34.38,
+      "to": 39.26,
+      "props": {
+        "char": "drona",
+        "pose": "idle",
+        "background": "bg_battlefield",
+        "eyebrow": "DHRISHTADYUMNA",
+        "headline": "DRONA TRAINED HIM",
+        "glow": "gold"
+      },
+      "music": "low"
+    },
+    {
+      "type": "two_armies",
+      "cue": "Now that student leads",
+      "from": 39.26,
+      "to": 42.55,
+      "props": {
+        "left_army": "army_kaurava",
+        "right_army": "army_pandava",
+        "keyword": "HE LEADS THE ENEMY",
+        "background": "bg_battlefield"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "reflection",
+      "cue": "So he is really",
+      "from": 42.55,
+      "to": 47.98,
+      "props": {
+        "glyph_svg": "fire_torch",
+        "left": {
+          "char": "duryodhana",
+          "pose": "idle"
+        },
+        "right": {
+          "char": "drona",
+          "pose": "idle"
+        },
+        "dividing_line": true
+      },
+      "music": "low"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "cue": "Look, teacher",
+      "kind": "wind",
+      "db": -14,
+      "offset": 0.2
+    },
+    {
+      "cue": "So Drupada asked",
+      "kind": "heartbeat",
+      "db": -9
+    }
+  ],
+  "caption_keywords": {
+    "hot": [
+      "insult",
+      "sting",
+      "humiliated",
+      "kill",
+      "fix",
+      "kindness",
+      "compliment"
+    ],
+    "cool": [
+      "pandava",
+      "duryodhana",
+      "drona",
+      "drupada",
+      "drupadas",
+      "teacher",
+      "student",
+      "son"
+    ]
+  },
+  "recitation": {
+    "start": 3.36,
+    "end": 11.45,
+    "lines": [
+      [
+        3.66,
+        5.26
+      ],
+      [
+        5.56,
+        6.95
+      ],
+      [
+        7.5,
+        9.15
+      ],
+      [
+        9.45,
+        10.85
+      ]
+    ]
+  }
+}

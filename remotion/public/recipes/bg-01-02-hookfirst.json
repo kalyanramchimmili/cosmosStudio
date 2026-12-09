@@ -1,0 +1,189 @@
+{
+  "verse_id": "bg-01-02-hookfirst",
+  "channel_bug": "G",
+  "audio": "bg-01-02-hookfirst/voice.wav",
+  "timings": "bg-01-02-hookfirst/timings.json",
+  "scenes": [
+    {
+      "type": "hook",
+      "from": 0.0,
+      "to": 5.23,
+      "props": {
+        "eyebrow": "BHAGAVAD GITA · 1.2",
+        "headline": "THE BULLY IS SCARED",
+        "chip": "WHAT DID HE SEE?"
+      },
+      "music": "low"
+    },
+    {
+      "type": "title",
+      "cue": "dṛṣṭvā",
+      "from": 5.23,
+      "to": 14.21,
+      "props": {
+        "book_chip": "BHAGAVAD GITA · 1.2",
+        "deva": [
+          "दृष्ट्वा तु पाण्डवानीकं",
+          "व्यूढं दुर्योधनस्तदा ।",
+          "आचार्यमुपसङ्गम्य",
+          "राजा वचनमब्रवीत् ॥२॥"
+        ],
+        "latin": "Bhagavad Gita 1.2 · the verse, chanted"
+      }
+    },
+    {
+      "type": "two_armies",
+      "cue": "Here is what Sanjaya saw",
+      "from": 14.21,
+      "to": 25.46,
+      "props": {
+        "left_army": "army_kaurava",
+        "right_army": "army_pandava",
+        "keyword": "READY FOR WAR",
+        "background": "bg_battlefield_dusk"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "spotlight",
+      "cue": "He has the bigger army",
+      "from": 25.46,
+      "to": 29.14,
+      "props": {
+        "char": "duryodhana",
+        "pose": "idle",
+        "background": "bg_battlefield",
+        "eyebrow": "BIGGER ARMY, YET…",
+        "headline": "HE LOOKS WORRIED",
+        "glow": "hot"
+      },
+      "music": "low"
+    },
+    {
+      "type": "dialogue",
+      "cue": "So where does he go",
+      "from": 29.14,
+      "to": 37.72,
+      "props": {
+        "left": {
+          "char": "duryodhana",
+          "pose": "idle",
+          "label": "DURYODHANA",
+          "chip_tint": "maroon"
+        },
+        "right": {
+          "char": "drona",
+          "pose": "idle",
+          "label": "TEACHER DRONA",
+          "chip_tint": "cool"
+        },
+        "background": "bg_battlefield"
+      },
+      "music": "low"
+    },
+    {
+      "type": "emphasis",
+      "cue": "A king who feels safe",
+      "from": 37.72,
+      "to": 44.4,
+      "props": {
+        "big_text": "SCARED",
+        "sub_text": "SAFE KINGS GIVE ORDERS",
+        "halo_color": "hot"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "reflection",
+      "cue": "The war has not started",
+      "from": 44.4,
+      "to": 49.16,
+      "props": {
+        "glyph_svg": "inverted_tree",
+        "left": {
+          "char": "duryodhana",
+          "pose": "idle"
+        },
+        "right": {
+          "char": "drona",
+          "pose": "idle"
+        },
+        "dividing_line": true
+      },
+      "music": "low"
+    },
+    {
+      "type": "outro",
+      "cue": "Next, he takes",
+      "from": 49.16,
+      "to": 55.69,
+      "props": {
+        "left_char": "duryodhana",
+        "right_char": "drona",
+        "halo_svg": "lotus",
+        "headline": "NEXT: A SLY JAB AT HIS TEACHER",
+        "chips": [
+          "VERSE 1.3 · NEXT",
+          "FOLLOW FOR THE SERIES"
+        ]
+      },
+      "music": "swell"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "cue": "Here is what Sanjaya saw",
+      "kind": "wind",
+      "db": -14,
+      "offset": 0.2
+    },
+    {
+      "cue": "He walks straight",
+      "kind": "heartbeat",
+      "db": -9
+    }
+  ],
+  "caption_keywords": {
+    "hot": [
+      "scared",
+      "worried",
+      "afraid",
+      "bully",
+      "bigger",
+      "sly",
+      "support",
+      "orders"
+    ],
+    "cool": [
+      "pandava",
+      "duryodhana",
+      "drona",
+      "sanjaya",
+      "teacher",
+      "kaurava",
+      "generals"
+    ]
+  },
+  "recitation": {
+    "start": 5.08,
+    "end": 13.5,
+    "lines": [
+      [
+        5.38,
+        6.9
+      ],
+      [
+        7.2,
+        9.03
+      ],
+      [
+        9.58,
+        11.06
+      ],
+      [
+        11.36,
+        12.9
+      ]
+    ]
+  }
+}

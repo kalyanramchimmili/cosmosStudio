@@ -69,6 +69,25 @@ export type OutroProps = {
   chips: string[];             // ["700 VERSES BEGIN HERE", "BHAGAVAD GITA · CH 1"]
 };
 
+// "Guess the word" quiz card. Two recipe scenes make one quiz: the ask (options + a 3-2-1
+// countdown over the scene's last `countdown` seconds, timed to a {pause} in the voice-over)
+// and the reveal (same props + reveal: true lights the answer). Options may carry a character
+// thumbnail ({label, char}) for an A/B comment-quiz ending.
+export type QuizOption = string | { label: string; char?: string };
+export type QuizProps = {
+  eyebrow?: string;            // "GUESS THE WORD"
+  char?: string;               // character pictured above the question (when no word) — "duryodhana"
+  word?: string;               // "मामकाः" — big Sanskrit word on a parchment card
+  latin?: string;              // "māmakāḥ"
+  question: string;            // "WHAT DOES IT MEAN?"
+  options: QuizOption[];       // ["A · OURS", "B · MINE", "C · ENEMIES"]
+  answer?: number;             // index of the correct option (used when reveal)
+  reveal?: boolean;
+  countdown?: number;          // seconds; ticks are added by bin/mix-audio.py
+  caption?: string;            // shown under the options on reveal — "MINE — NOT OURS"
+  chips?: string[];            // call-to-action chips — ["COMMENT A OR B", "NEXT · VERSE 1.2"]
+};
+
 export type PoseKey =
   | "idle"
   | "sanjaya_reporting"
@@ -84,6 +103,7 @@ export type Scene =
   | { type: "emphasis";    from: number; to: number; props: EmphasisProps }
   | { type: "reflection";  from: number; to: number; props: ReflectionProps }
   | { type: "spotlight";   from: number; to: number; props: SpotlightProps }
+  | { type: "quiz";        from: number; to: number; props: QuizProps }
   | { type: "outro";       from: number; to: number; props: OutroProps };
 
 export type Recipe = {
@@ -94,6 +114,6 @@ export type Recipe = {
   scenes: Scene[];
   // Filled by bin/mix-audio.py from the voice: where the chanted verse is and each pada's span,
   // so the title plaque can light the pada being chanted and captions can style Sanskrit.
-  recitation?: { end: number; lines: [number, number][] };
+  recitation?: { start?: number; end: number; lines: [number, number][] };  // start > 0: chant follows a spoken hook
   caption_keywords?: { hot?: string[]; cool?: string[] };
 };

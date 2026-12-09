@@ -89,6 +89,11 @@ class SpotlightScene(_SceneBase):
     props: dict[str, Any]  # char, pose, background, eyebrow, headline, glow
 
 
+class QuizScene(_SceneBase):
+    type: Literal["quiz"]
+    props: dict[str, Any]  # eyebrow, word, question, options, answer, reveal, countdown
+
+
 Scene = Union[
     TitleScene,
     HookScene,
@@ -99,6 +104,7 @@ Scene = Union[
     ReflectionScene,
     OutroScene,
     SpotlightScene,
+    QuizScene,
 ]
 
 
