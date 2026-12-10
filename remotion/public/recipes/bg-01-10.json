@@ -6,47 +6,47 @@
   "scenes": [
     {
       "type": "hook",
-      "cue": "He compares his grandfather",
-      "from": 9.5,
-      "to": 15.0,
+      "from": 0.0,
+      "to": 4.45,
       "props": {
-        "eyebrow": "VERSE 1.10",
+        "eyebrow": "BHAGAVAD GITA · 1.10",
         "headline": "GRANDFATHER VS COUSIN",
-        "chip": "THE FAMILY IS THE ENEMY"
+        "chip": "THE FAMILY IS ALREADY THE ENEMY"
       },
-      "music": "swell"
+      "music": "low"
     },
     {
       "type": "title",
-      "from": 0.0,
-      "to": 9.5,
+      "cue": "aparyāptaṁ",
+      "from": 4.45,
+      "to": 13.43,
       "props": {
-        "book_chip": "BHAGAVAD GITA \u00b7 1.10",
+        "book_chip": "BHAGAVAD GITA · 1.10",
         "deva": [
-          "\u0905\u092a\u0930\u094d\u092f\u093e\u092a\u094d\u0924\u0902 \u0924\u0926\u0938\u094d\u092e\u093e\u0915\u0902",
-          "\u092c\u0932\u0902 \u092d\u0940\u0937\u094d\u092e\u093e\u092d\u093f\u0930\u0915\u094d\u0937\u093f\u0924\u092e\u094d \u0964",
-          "\u092a\u0930\u094d\u092f\u093e\u092a\u094d\u0924\u0902 \u0924\u094d\u0935\u093f\u0926\u092e\u0947\u0924\u0947\u0937\u093e\u0902",
-          "\u092c\u0932\u0902 \u092d\u0940\u092e\u093e\u092d\u093f\u0930\u0915\u094d\u0937\u093f\u0924\u092e\u094d \u0965\u0967\u0966\u0965"
+          "अपर्याप्तं तदस्माकं",
+          "बलं भीष्माभिरक्षितम् ।",
+          "पर्याप्तं त्विदमेतेषां",
+          "बलं भीमाभिरक्षितम् ॥"
         ],
-        "latin": "Bhagavad Gita 1.10 \u00b7 the comparison, chanted"
+        "latin": "Bhagavad Gita 1.10 · the comparison, chanted"
       }
     },
     {
       "type": "dialogue",
-      "cue": "Then Duryodhana puts the armies",
-      "from": 15.0,
-      "to": 22.0,
+      "cue": "Duryodhana puts the two",
+      "from": 13.78,
+      "to": 17.11,
       "props": {
         "left": {
           "char": "bhishma",
           "pose": "idle",
-          "label": "GRANDSIRE",
+          "label": "GRANDSIRE BHISHMA",
           "chip_tint": "cool"
         },
         "right": {
           "char": "bhima",
           "pose": "idle",
-          "label": "COUSIN",
+          "label": "COUSIN BHIMA",
           "chip_tint": "hot"
         },
         "background": "bg_battlefield"
@@ -54,40 +54,82 @@
       "music": "low"
     },
     {
+      "type": "spotlight",
+      "cue": "his own mouth",
+      "from": 17.11,
+      "to": 19.63,
+      "props": {
+        "char": "duryodhana",
+        "pose": "idle",
+        "background": "bg_battlefield_dusk",
+        "eyebrow": "THE TELL",
+        "headline": "HIS OWN MOUTH",
+        "glow": "hot"
+      },
+      "music": "low"
+    },
+    {
       "type": "two_armies",
-      "cue": "Our army led by Bheeshma",
-      "from": 22.0,
-      "to": 32.0,
+      "cue": "Our army is unlimited",
+      "from": 19.63,
+      "to": 24.67,
       "props": {
         "left_army": "army_kaurava",
         "right_army": "army_pandava",
         "keyword": "UNLIMITED VS LIMITED",
         "background": "bg_battlefield_dusk"
       },
-      "music": "drop"
+      "music": "swell"
+    },
+    {
+      "type": "emphasis",
+      "cue": "Theirs is limited",
+      "from": 24.67,
+      "to": 31.23,
+      "props": {
+        "big_text": "AND HIS, LIMITED",
+        "sub_text": "BUT THE KAURAVA ARMY WAS BIGGER",
+        "halo_color": "hot"
+      },
+      "music": "low"
     },
     {
       "type": "verse_plaque",
-      "cue": "Commentators call this vipreet",
-      "from": 32.0,
-      "to": 40.0,
+      "cue": "Commentators call this",
+      "from": 31.23,
+      "to": 36.86,
       "props": {
         "deva": [
-          "\u0935\u093f\u092a\u0930\u0940\u0924 \u092c\u0941\u0926\u094d\u0927\u093f"
+          "विपरीत बुद्धि"
         ],
-        "latin": "vipar\u012bta buddhi",
+        "latin": "vipreet buddhi",
         "highlighted_words": [
           "INVERTED THINKING"
         ],
-        "caption": "COMES WHEN THE END IS NEAR"
+        "caption": "ARRIVES WHEN THE END IS NEAR"
+      },
+      "music": "drop"
+    },
+    {
+      "type": "spotlight",
+      "cue": "when the end is near",
+      "from": 36.86,
+      "to": 39.11,
+      "props": {
+        "char": "duryodhana",
+        "pose": "idle",
+        "background": "bg_battlefield_dusk",
+        "eyebrow": "THE MIND INVERTS",
+        "headline": "WHEN THE END IS NEAR",
+        "glow": "hot"
       },
       "music": "low"
     },
     {
       "type": "reflection",
       "cue": "His own comparison",
-      "from": 40.0,
-      "to": 47.0,
+      "from": 39.11,
+      "to": 43.24,
       "props": {
         "glyph_svg": "celestial_halo",
         "left": {
@@ -101,45 +143,17 @@
         "dividing_line": true
       },
       "music": "low"
-    },
-    {
-      "type": "emphasis",
-      "cue": "Pride looks like certainty",
-      "from": 47.0,
-      "to": 53.0,
-      "props": {
-        "big_text": "PRIDE LOOKS LIKE CERTAINTY",
-        "sub_text": "UNTIL THE MIND INVERTS",
-        "halo_color": "hot"
-      },
-      "music": "swell"
-    },
-    {
-      "type": "outro",
-      "cue": "the mind inverts",
-      "from": 53.0,
-      "to": 60.0,
-      "props": {
-        "left_char": "krishna",
-        "right_char": "arjuna",
-        "halo_svg": "lotus",
-        "headline": "WHAT CERTAINTY ARE YOU DEFENDING?",
-        "chips": [
-          "NEXT \u00b7 VERSE 1.11"
-        ]
-      },
-      "music": "swell"
     }
   ],
   "sfx_cues": [
     {
-      "cue": "Our army led by Bheeshma",
-      "kind": "conch",
-      "db": -8,
-      "offset": 0.1
+      "cue": "Our army is unlimited",
+      "kind": "wind",
+      "db": -14,
+      "offset": 0.2
     },
     {
-      "cue": "Pride looks like certainty",
+      "cue": "when the end is near",
       "kind": "heartbeat",
       "db": -9
     }
@@ -149,19 +163,39 @@
       "unlimited",
       "limited",
       "inverted",
-      "pride",
-      "certainty",
-      "shrinking",
       "destroy",
-      "enemy"
+      "enemy",
+      "family"
     ],
     "cool": [
+      "duryodhana",
       "bheeshma",
       "bheema",
       "grandsire",
       "cousin",
-      "army",
       "vipreet"
+    ]
+  },
+  "recitation": {
+    "start": 4.9,
+    "end": 13.43,
+    "lines": [
+      [
+        5.2,
+        6.72
+      ],
+      [
+        7.02,
+        8.81
+      ],
+      [
+        9.36,
+        10.88
+      ],
+      [
+        11.18,
+        12.83
+      ]
     ]
   }
 }

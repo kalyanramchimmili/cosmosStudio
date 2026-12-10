@@ -6,79 +6,125 @@
   "scenes": [
     {
       "type": "hook",
-      "cue": "Six names in one breath",
-      "from": 9.5,
-      "to": 14.5,
+      "from": 0.0,
+      "to": 4.29,
       "props": {
-        "eyebrow": "VERSE 1.8",
+        "eyebrow": "BHAGAVAD GITA · 1.8",
         "headline": "SIX NAMES IN ONE BREATH",
         "chip": "A ROLL CALL OF REASSURANCE"
       },
-      "music": "swell"
+      "music": "low"
     },
     {
       "type": "title",
-      "from": 0.0,
-      "to": 9.5,
+      "cue": "bhavān",
+      "from": 4.29,
+      "to": 13.34,
       "props": {
-        "book_chip": "BHAGAVAD GITA \u00b7 1.8",
+        "book_chip": "BHAGAVAD GITA · 1.8",
         "deva": [
-          "\u092d\u0935\u093e\u0928\u094d\u092d\u0940\u0937\u094d\u092e\u0936\u094d\u091a \u0915\u0930\u094d\u0923\u0936\u094d\u091a",
-          "\u0915\u0943\u092a\u0936\u094d\u091a \u0938\u092e\u093f\u0924\u093f\u091e\u094d\u091c\u092f\u0903 \u0964",
-          "\u0905\u0936\u094d\u0935\u0924\u094d\u0925\u093e\u092e\u093e \u0935\u093f\u0915\u0930\u094d\u0923\u0936\u094d\u091a",
-          "\u0938\u094c\u092e\u0926\u0924\u094d\u0924\u093f\u0938\u094d\u0924\u0925\u0948\u0935 \u091a \u0965\u096e\u0965"
+          "भवान्भीष्मश्च कर्णश्च",
+          "कृपश्च समितिञ्जयः ।",
+          "अश्वत्थामा विकर्णश्च",
+          "सौमदत्तिस्तथैव च ॥"
         ],
-        "latin": "Bhagavad Gita 1.8 \u00b7 the roll call, chanted"
+        "latin": "Bhagavad Gita 1.8 · the roll call, chanted"
       }
     },
     {
       "type": "spotlight",
-      "cue": "Bheeshma",
-      "from": 14.5,
-      "to": 22.0,
+      "cue": "Now Duryodhana names",
+      "from": 13.69,
+      "to": 16.8,
       "props": {
-        "char": "bhishma",
-        "pose": "idle",
-        "background": "bg_celestial",
-        "eyebrow": "THE GRANDSIRE",
-        "headline": "VICTORIOUS IN BATTLE",
-        "glow": "cool"
-      },
-      "music": "swell"
-    },
-    {
-      "type": "spotlight",
-      "cue": "Karna",
-      "from": 22.0,
-      "to": 30.0,
-      "props": {
-        "char": "karna",
+        "char": "duryodhana",
         "pose": "idle",
         "background": "bg_battlefield",
-        "eyebrow": "THE COMPLICATED LOYALTY",
-        "headline": "KARNA",
+        "eyebrow": "DURYODHANA",
+        "headline": "COUNTS HIS OWN SIDE",
         "glow": "hot"
       },
       "music": "low"
     },
     {
+      "type": "emphasis",
+      "cue": "One warrior at a time",
+      "from": 16.8,
+      "to": 21.87,
+      "props": {
+        "big_text": "ONE AT A TIME",
+        "sub_text": "LIKE A PRAYER TO HIMSELF",
+        "halo_color": "cool"
+      },
+      "music": "low"
+    },
+    {
+      "type": "dialogue",
+      "cue": "First, you, he says",
+      "from": 21.87,
+      "to": 26.3,
+      "props": {
+        "left": {
+          "char": "duryodhana",
+          "pose": "idle",
+          "label": "DURYODHANA",
+          "chip_tint": "maroon"
+        },
+        "right": {
+          "char": "bhishma",
+          "pose": "idle",
+          "label": "GRANDSIRE BHISHMA",
+          "chip_tint": "cool"
+        },
+        "background": "bg_battlefield"
+      },
+      "music": "low"
+    },
+    {
       "type": "two_armies",
-      "cue": "Every name a reassurance",
-      "from": 30.0,
-      "to": 40.0,
+      "cue": "Kripa, always victorious",
+      "from": 26.3,
+      "to": 32.29,
       "props": {
         "left_army": "army_kaurava",
         "right_army": "army_pandava",
         "keyword": "SIX ON HIS SIDE",
         "background": "bg_battlefield_dusk"
       },
-      "music": "drop"
+      "music": "swell"
+    },
+    {
+      "type": "emphasis",
+      "cue": "Every name a shield",
+      "from": 32.29,
+      "to": 35.89,
+      "props": {
+        "big_text": "EVERY NAME A SHIELD",
+        "sub_text": "EVERY SHIELD AN ADMISSION",
+        "halo_color": "hot"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "spotlight",
+      "cue": "A man who feels safe",
+      "from": 35.89,
+      "to": 39.86,
+      "props": {
+        "char": "duryodhana",
+        "pose": "idle",
+        "background": "bg_battlefield_dusk",
+        "eyebrow": "THE TELL",
+        "headline": "NEVER COUNTS HIS OWN ARMY",
+        "glow": "hot"
+      },
+      "music": "low"
     },
     {
       "type": "reflection",
-      "cue": "Every reassurance a quiet",
-      "from": 40.0,
-      "to": 47.0,
+      "cue": "Naming is boasting",
+      "from": 39.86,
+      "to": 44.43,
       "props": {
         "glyph_svg": "gada_mace",
         "left": {
@@ -89,53 +135,20 @@
           "char": "bhishma",
           "pose": "idle"
         },
-        "dividing_line": false
+        "dividing_line": true
       },
       "music": "low"
-    },
-    {
-      "type": "emphasis",
-      "cue": "Naming is boasting",
-      "from": 47.0,
-      "to": 53.0,
-      "props": {
-        "big_text": "NAMING IS BOASTING",
-        "sub_text": "BOASTING IS FEAR",
-        "halo_color": "hot"
-      },
-      "music": "swell"
-    },
-    {
-      "type": "outro",
-      "cue": "Who do you list",
-      "from": 53.0,
-      "to": 60.0,
-      "props": {
-        "left_char": "krishna",
-        "right_char": "arjuna",
-        "halo_svg": "lotus",
-        "headline": "WHO DO YOU LIST WHEN YOU NEED TO FEEL BIG?",
-        "chips": [
-          "NEXT \u00b7 VERSE 1.9"
-        ]
-      },
-      "music": "swell"
     }
   ],
   "sfx_cues": [
     {
-      "cue": "Bheeshma",
-      "kind": "conch",
-      "db": -8,
-      "offset": 0.1
-    },
-    {
-      "cue": "Every name a reassurance",
+      "cue": "One warrior at a time",
       "kind": "wind",
-      "db": -14
+      "db": -14,
+      "offset": 0.2
     },
     {
-      "cue": "Naming is boasting",
+      "cue": "Every name a shield",
       "kind": "heartbeat",
       "db": -9
     }
@@ -144,19 +157,40 @@
     "hot": [
       "boasting",
       "fear",
-      "reassurance",
-      "needs",
-      "big",
+      "shield",
+      "admission",
+      "safe",
       "jacket"
     ],
     "cool": [
+      "duryodhana",
       "bheeshma",
       "karna",
       "kripa",
       "ashwatthama",
-      "vikarna",
-      "bhurishrava",
-      "grandsire"
+      "vikarna"
+    ]
+  },
+  "recitation": {
+    "start": 4.74,
+    "end": 13.34,
+    "lines": [
+      [
+        5.04,
+        6.87
+      ],
+      [
+        7.17,
+        8.66
+      ],
+      [
+        9.21,
+        10.82
+      ],
+      [
+        11.12,
+        12.74
+      ]
     ]
   }
 }

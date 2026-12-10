@@ -1,85 +1,143 @@
 {
-  "verse_id": "bg-01-04",
+  "verse_id": "bg-01-04-06",
   "channel_bug": "G",
-  "audio": "bg-01-04/voice.wav",
-  "timings": "bg-01-04/timings.json",
+  "audio": "bg-01-04-06/voice.wav",
+  "timings": "bg-01-04-06/timings.json",
   "scenes": [
     {
       "type": "hook",
-      "cue": "The prince reads the",
       "from": 0.0,
-      "to": 9.21,
+      "to": 4.37,
       "props": {
-        "eyebrow": "VERSES 1.4 – 1.6",
-        "headline": "FEAR HAS A VOLUME",
-        "chip": "A ROLL CALL IS A CONFESSION"
-      }
+        "eyebrow": "BHAGAVAD GITA · 1.4-1.6",
+        "headline": "THE PRINCE READS THE ROSTER",
+        "chip": "EVERY NAME A CONFESSION"
+      },
+      "music": "low"
     },
     {
       "type": "title",
-      "from": 9.21,
-      "to": 17.68,
+      "cue": "atra",
+      "from": 4.37,
+      "to": 12.99,
       "props": {
-        "book_chip": "BHAGAVAD GITA · 1.4–6",
+        "book_chip": "BHAGAVAD GITA · 1.4-1.6",
         "deva": [
           "अत्र शूरा महेष्वासा",
           "भीमार्जुनसमा युधि ।",
           "युयुधानो विराटश्च",
-          "द्रुपदश्च महारथः ॥४॥"
+          "द्रुपदश्च महारथः ॥"
         ],
-        "latin": "Bhagavad Gita 1.4–6 · the roll call, chanted"
+        "latin": "Bhagavad Gita 1.4-1.6 · the roll call, chanted"
       }
     },
     {
       "type": "spotlight",
-      "cue": "Duryodhana keeps speaking",
-      "from": 17.98,
-      "to": 29.16,
+      "cue": "Duryodhana keeps talking",
+      "from": 13.34,
+      "to": 15.82,
       "props": {
         "char": "duryodhana",
         "pose": "idle",
-        "background": "bg_celestial",
-        "eyebrow": "THE PRINCE",
-        "headline": "COUNTS THE ENEMY OUT LOUD",
+        "background": "bg_battlefield",
+        "eyebrow": "DURYODHANA",
+        "headline": "KEEPS TALKING",
         "glow": "hot"
+      },
+      "music": "low"
+    },
+    {
+      "type": "dialogue",
+      "cue": "listing the warriors",
+      "from": 15.82,
+      "to": 19.31,
+      "props": {
+        "left": {
+          "char": "duryodhana",
+          "pose": "idle",
+          "label": "DURYODHANA",
+          "chip_tint": "maroon"
+        },
+        "right": {
+          "char": "drona",
+          "pose": "idle",
+          "label": "TEACHER DRONA",
+          "chip_tint": "cool"
+        },
+        "background": "bg_battlefield"
+      },
+      "music": "low"
+    },
+    {
+      "type": "emphasis",
+      "cue": "To himself",
+      "from": 19.31,
+      "to": 20.7,
+      "props": {
+        "big_text": "TO HIMSELF",
+        "sub_text": "NOT TO HIS TEACHER",
+        "halo_color": "hot"
       },
       "music": "low"
     },
     {
       "type": "two_armies",
       "cue": "Yuyudhana",
-      "from": 29.16,
-      "to": 48.01,
+      "from": 20.7,
+      "to": 30.82,
       "props": {
         "left_army": "army_kaurava",
         "right_army": "army_pandava",
-        "keyword": "FOURTEEN MAHĀRATHĪS",
+        "keyword": "FOURTEEN MAHARATHIS",
         "background": "bg_battlefield_dusk"
       },
       "music": "swell"
     },
     {
-      "type": "verse_plaque",
-      "cue": "Each one the text",
-      "from": 48.01,
-      "to": 60.59,
+      "type": "spotlight",
+      "cue": "Then Abhimanyu",
+      "from": 30.82,
+      "to": 35.39,
       "props": {
-        "deva": [
-          "महारथी"
-        ],
-        "latin": "mahārathī",
-        "highlighted_words": [
-          "1 WARRIOR = 10,000 MEN"
-        ],
-        "caption": "EQUAL TO TEN THOUSAND"
+        "char": "abhimanyu",
+        "pose": "idle",
+        "background": "bg_battlefield",
+        "eyebrow": "ABHIMANYU",
+        "headline": "AND THE SONS OF DRAUPADI",
+        "glow": "gold"
       },
-      "music": "drop"
+      "music": "low"
+    },
+    {
+      "type": "emphasis",
+      "cue": "A single warrior worth",
+      "from": 35.39,
+      "to": 38.34,
+      "props": {
+        "big_text": "1 WARRIOR",
+        "sub_text": "WORTH TEN THOUSAND MEN",
+        "halo_color": "hot"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "two_armies",
+      "cue": "He names fourteen",
+      "from": 38.34,
+      "to": 41.53,
+      "props": {
+        "left_army": "army_kaurava",
+        "right_army": "army_pandava",
+        "keyword": "THE LIST KEEPS GROWING",
+        "background": "bg_battlefield_dusk"
+      },
+      "music": "swell"
     },
     {
       "type": "reflection",
-      "cue": "The army grows in his",
-      "from": 60.59,
-      "to": 63.79,
+      "cue": "The army grows",
+      "from": 41.53,
+      "to": 44.0,
       "props": {
         "glyph_svg": "oil_lamp",
         "left": {
@@ -90,37 +148,9 @@
           "char": "drona",
           "pose": "idle"
         },
-        "dividing_line": false
+        "dividing_line": true
       },
       "music": "low"
-    },
-    {
-      "type": "emphasis",
-      "cue": "Fear counts",
-      "from": 63.79,
-      "to": 64.31,
-      "props": {
-        "big_text": "FEAR COUNTS",
-        "sub_text": "COURAGE GOES QUIET",
-        "halo_color": "hot"
-      },
-      "music": "swell"
-    },
-    {
-      "type": "outro",
-      "cue": "Courage goes quiet",
-      "from": 64.31,
-      "to": 68.43,
-      "props": {
-        "left_char": "krishna",
-        "right_char": "arjuna",
-        "halo_svg": "lotus",
-        "headline": "WHAT NAMES DO YOU LIST WHEN YOU'RE AFRAID?",
-        "chips": [
-          "NEXT · VERSE 1.7"
-        ]
-      },
-      "music": "swell"
     }
   ],
   "sfx_cues": [
@@ -131,51 +161,51 @@
       "offset": 0.2
     },
     {
-      "cue": "Fear counts",
+      "cue": "He names fourteen",
       "kind": "heartbeat",
       "db": -9
     }
   ],
   "caption_keywords": {
     "hot": [
-      "fear",
-      "shrinking",
-      "roll",
-      "call",
       "confession",
-      "quiet",
-      "afraid",
-      "shaking"
+      "shrinking",
+      "fear",
+      "worth",
+      "fourteen",
+      "growing",
+      "roster"
     ],
     "cool": [
-      "pandava",
       "duryodhana",
-      "maharathi",
+      "drona",
+      "abhimanyu",
+      "draupadi",
       "yuyudhana",
       "virata",
-      "drupad",
-      "abhimanyu",
-      "draupadi"
+      "drupada",
+      "maharathi"
     ]
   },
   "recitation": {
-    "end": 17.68,
+    "start": 4.82,
+    "end": 12.99,
     "lines": [
       [
-        0.0,
-        0.8
+        5.12,
+        6.59
       ],
       [
-        0.8,
-        1.6
+        6.89,
+        8.41
       ],
       [
-        1.6,
-        2.74
+        8.96,
+        10.44
       ],
       [
-        2.74,
-        3.26
+        10.74,
+        12.39
       ]
     ]
   }

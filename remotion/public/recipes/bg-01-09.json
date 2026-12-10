@@ -6,51 +6,85 @@
   "scenes": [
     {
       "type": "hook",
-      "cue": "He says many more",
-      "from": 9.5,
-      "to": 15.0,
+      "from": 0.0,
+      "to": 3.83,
       "props": {
-        "eyebrow": "VERSE 1.9",
-        "headline": "WHY DOES HE NEED TO SAY IT?",
-        "chip": "THE UNNAMED CROWD"
+        "eyebrow": "BHAGAVAD GITA · 1.9",
+        "headline": "THE CROWD HE CANNOT NAME",
+        "chip": "REASSURANCE IS ITS OWN CONFESSION"
       },
-      "music": "swell"
+      "music": "low"
     },
     {
       "type": "title",
-      "from": 0.0,
-      "to": 9.5,
+      "cue": "anye",
+      "from": 3.83,
+      "to": 12.45,
       "props": {
-        "book_chip": "BHAGAVAD GITA \u00b7 1.9",
+        "book_chip": "BHAGAVAD GITA · 1.9",
         "deva": [
-          "\u0905\u0928\u094d\u092f\u0947 \u091a \u092c\u0939\u0935\u0903 \u0936\u0942\u0930\u093e",
-          "\u092e\u0926\u0930\u094d\u0925\u0947 \u0924\u094d\u092f\u0915\u094d\u0924\u091c\u0940\u0935\u093f\u0924\u093e\u0903 \u0964",
-          "\u0928\u093e\u0928\u093e\u0936\u0938\u094d\u0924\u094d\u0930\u092a\u094d\u0930\u0939\u0930\u0923\u093e\u0903",
-          "\u0938\u0930\u094d\u0935\u0947 \u092f\u0941\u0926\u094d\u0927\u0935\u093f\u0936\u093e\u0930\u0926\u093e\u0903 \u0965\u096f\u0965"
+          "अन्ये च बहवः शूरा",
+          "मदर्थे त्यक्तजीविताः ।",
+          "नानाशस्त्रप्रहरणाः",
+          "सर्वे युद्धविशारदाः ॥"
         ],
-        "latin": "Bhagavad Gita 1.9 \u00b7 the unnamed many, chanted"
+        "latin": "Bhagavad Gita 1.9 · the unnamed many, chanted"
       }
     },
     {
       "type": "spotlight",
-      "cue": "After the famous names",
-      "from": 15.0,
-      "to": 22.0,
+      "cue": "The six names",
+      "from": 12.8,
+      "to": 16.97,
       "props": {
         "char": "duryodhana",
         "pose": "idle",
         "background": "bg_battlefield",
-        "eyebrow": "THE PRINCE",
-        "headline": "REACHES PAST THE NAMES",
+        "eyebrow": "DURYODHANA",
+        "headline": "KEEPS GOING",
         "glow": "hot"
       },
       "music": "low"
     },
     {
+      "type": "dialogue",
+      "cue": "Many more heroes",
+      "from": 16.97,
+      "to": 19.59,
+      "props": {
+        "left": {
+          "char": "duryodhana",
+          "pose": "idle",
+          "label": "DURYODHANA",
+          "chip_tint": "maroon"
+        },
+        "right": {
+          "char": "drona",
+          "pose": "idle",
+          "label": "TEACHER DRONA",
+          "chip_tint": "cool"
+        },
+        "background": "bg_battlefield"
+      },
+      "music": "low"
+    },
+    {
+      "type": "emphasis",
+      "cue": "ready to die for me",
+      "from": 19.59,
+      "to": 21.25,
+      "props": {
+        "big_text": "READY TO DIE",
+        "sub_text": "FOR ME",
+        "halo_color": "hot"
+      },
+      "music": "swell"
+    },
+    {
       "type": "two_armies",
-      "cue": "All skilled in the art",
-      "from": 22.0,
-      "to": 32.0,
+      "cue": "Skilled in the art",
+      "from": 21.25,
+      "to": 25.21,
       "props": {
         "left_army": "army_kaurava",
         "right_army": "army_pandava",
@@ -60,10 +94,37 @@
       "music": "swell"
     },
     {
+      "type": "spotlight",
+      "cue": "not one of them",
+      "from": 25.21,
+      "to": 31.97,
+      "props": {
+        "char": "duryodhana",
+        "pose": "idle",
+        "background": "bg_battlefield_dusk",
+        "eyebrow": "A CROWD",
+        "headline": "NO NAMES HE CAN SAY",
+        "glow": "hot"
+      },
+      "music": "low"
+    },
+    {
+      "type": "emphasis",
+      "cue": "when the prayer runs out",
+      "from": 31.97,
+      "to": 33.73,
+      "props": {
+        "big_text": "WHEN THE PRAYER",
+        "sub_text": "RUNS OUT",
+        "halo_color": "cool"
+      },
+      "music": "low"
+    },
+    {
       "type": "reflection",
-      "cue": "The named ones are not enough",
-      "from": 32.0,
-      "to": 40.0,
+      "cue": "The louder the roster",
+      "from": 33.73,
+      "to": 36.73,
       "props": {
         "glyph_svg": "inverted_tree",
         "left": {
@@ -77,45 +138,17 @@
         "dividing_line": true
       },
       "music": "low"
-    },
-    {
-      "type": "emphasis",
-      "cue": "Reassurance is its own",
-      "from": 40.0,
-      "to": 46.0,
-      "props": {
-        "big_text": "REASSURANCE",
-        "sub_text": "IS ITS OWN CONFESSION",
-        "halo_color": "hot"
-      },
-      "music": "swell"
-    },
-    {
-      "type": "outro",
-      "cue": "The louder the roster",
-      "from": 46.0,
-      "to": 53.0,
-      "props": {
-        "left_char": "krishna",
-        "right_char": "arjuna",
-        "halo_svg": "lotus",
-        "headline": "WHO DO YOU CALL WHEN YOU NEED NUMBERS?",
-        "chips": [
-          "NEXT \u00b7 VERSE 1.10"
-        ]
-      },
-      "music": "swell"
     }
   ],
   "sfx_cues": [
     {
-      "cue": "All skilled in the art",
+      "cue": "Skilled in the art",
       "kind": "wind",
       "db": -14,
       "offset": 0.2
     },
     {
-      "cue": "Reassurance is its own",
+      "cue": "when the prayer runs out",
       "kind": "heartbeat",
       "db": -9
     }
@@ -126,16 +159,38 @@
       "silence",
       "quieter",
       "reassurance",
-      "confession",
-      "roster"
+      "prayer",
+      "confession"
     ],
     "cool": [
+      "duryodhana",
       "heroes",
       "warriors",
       "weapons",
       "warfare",
-      "many",
-      "skilled"
+      "crowd"
+    ]
+  },
+  "recitation": {
+    "start": 4.28,
+    "end": 12.45,
+    "lines": [
+      [
+        4.58,
+        5.91
+      ],
+      [
+        6.21,
+        7.84
+      ],
+      [
+        8.39,
+        9.88
+      ],
+      [
+        10.18,
+        11.85
+      ]
     ]
   }
 }

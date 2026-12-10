@@ -16,6 +16,12 @@ import recipe010406  from "../public/recipes/bg-01-04-06.json";
 import timings010406 from "../public/bg-01-04-06/timings.json";
 import recipe0107  from "../public/recipes/bg-01-07.json";
 import timings0107 from "../public/bg-01-07/timings.json";
+import recipe0108  from "../public/recipes/bg-01-08.json";
+import timings0108 from "../public/bg-01-08/timings.json";
+import recipe0109  from "../public/recipes/bg-01-09.json";
+import timings0109 from "../public/bg-01-09/timings.json";
+import recipe0110  from "../public/recipes/bg-01-10.json";
+import timings0110 from "../public/bg-01-10/timings.json";
 import recipe0103combo  from "../public/recipes/bg-01-03-combo.json";
 import timings0103combo from "../public/bg-01-03-combo/timings.json";
 import recipe0103story  from "../public/recipes/bg-01-03-story.json";
@@ -52,6 +58,12 @@ const verses: Entry[] = [
   { id: "Bg0103story", recipe: recipe0103story as unknown as Recipe, timings: timings0103story, audio: "bg-01-03-story/voice.wav" },
 
   { id: "Bg0103combo", recipe: recipe0103combo as unknown as Recipe, timings: timings0103combo, audio: "bg-01-03-combo/voice.wav" },
+
+  { id: "Bg0108", recipe: recipe0108 as unknown as Recipe, timings: timings0108, audio: "bg-01-08/voice.wav" },
+
+  { id: "Bg0109", recipe: recipe0109 as unknown as Recipe, timings: timings0109, audio: "bg-01-09/voice.wav" },
+
+  { id: "Bg0110", recipe: recipe0110 as unknown as Recipe, timings: timings0110, audio: "bg-01-10/voice.wav" },
 
 ];
 

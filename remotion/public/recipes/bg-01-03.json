@@ -6,19 +6,20 @@
   "scenes": [
     {
       "type": "hook",
-      "cue": "The prince reminds his",
       "from": 0.0,
-      "to": 7.72,
+      "to": 2.59,
       "props": {
-        "eyebrow": "VERSE 1.3",
+        "eyebrow": "BHAGAVAD GITA · 1.3",
         "headline": "A STUDENT TRAINED TO KILL",
         "chip": "KINDNESS WEAPONISED"
-      }
+      },
+      "music": "low"
     },
     {
       "type": "title",
-      "from": 7.72,
-      "to": 16.3,
+      "cue": "paśyaitāṁ",
+      "from": 2.59,
+      "to": 11.13,
       "props": {
         "book_chip": "BHAGAVAD GITA · 1.3",
         "deva": [
@@ -31,34 +32,21 @@
       }
     },
     {
-      "type": "two_armies",
-      "cue": "Duryodhana speaks for the first",
-      "from": 16.6,
-      "to": 19.57,
-      "props": {
-        "left_army": "army_kaurava",
-        "right_army": "army_pandava",
-        "keyword": "PĀṆḌAVA ARRAY",
-        "background": "bg_battlefield_dusk"
-      },
-      "music": "swell"
-    },
-    {
       "type": "dialogue",
-      "cue": "He points across the field",
-      "from": 19.57,
-      "to": 24.79,
+      "cue": "Duryodhana tells Drona",
+      "from": 11.48,
+      "to": 13.73,
       "props": {
         "left": {
           "char": "duryodhana",
           "pose": "idle",
-          "label": "KING DURYODHANA",
+          "label": "DURYODHANA",
           "chip_tint": "maroon"
         },
         "right": {
           "char": "drona",
           "pose": "idle",
-          "label": "GURU DRONACHARYA",
+          "label": "TEACHER DRONA",
           "chip_tint": "cool"
         },
         "background": "bg_battlefield"
@@ -66,40 +54,92 @@
       "music": "low"
     },
     {
-      "type": "spotlight",
-      "cue": "Their commander is",
-      "from": 24.79,
-      "to": 40.07,
+      "type": "two_armies",
+      "cue": "Look, teacher",
+      "from": 13.73,
+      "to": 20.28,
       "props": {
-        "char": "drona",
-        "pose": "idle",
-        "background": "bg_celestial",
-        "eyebrow": "BORN FROM FIRE",
-        "headline": "ONCE TAUGHT BY DRONA",
-        "glow": "hot"
+        "left_army": "army_kaurava",
+        "right_army": "army_pandava",
+        "keyword": "YOUR OWN STUDENT",
+        "background": "bg_battlefield_dusk"
       },
-      "music": "low",
-      "sfx": "bell_soft"
+      "music": "swell"
     },
     {
       "type": "emphasis",
-      "cue": "That kindness now returns",
-      "from": 40.07,
-      "to": 46.63,
+      "cue": "Sounds polite",
+      "from": 20.28,
+      "to": 23.99,
       "props": {
-        "big_text": "KINDNESS",
-        "sub_text": "RETURNS AS A GENERAL",
+        "big_text": "POLITE?",
+        "sub_text": "HERE IS THE STING",
+        "halo_color": "hot"
+      },
+      "music": "low"
+    },
+    {
+      "type": "spotlight",
+      "cue": "Years ago",
+      "from": 23.99,
+      "to": 27.48,
+      "props": {
+        "char": "drona",
+        "pose": "idle",
+        "background": "bg_palace",
+        "eyebrow": "YEARS AGO",
+        "headline": "DRONA HUMILIATED DRUPADA",
+        "glow": "hot"
+      },
+      "music": "low"
+    },
+    {
+      "type": "emphasis",
+      "cue": "So Drupada asked",
+      "from": 27.48,
+      "to": 33.19,
+      "props": {
+        "big_text": "A SON",
+        "sub_text": "BORN TO KILL DRONA",
         "halo_color": "hot"
       },
       "music": "swell"
     },
     {
-      "type": "reflection",
-      "cue": "Do not be gentle",
-      "from": 46.63,
-      "to": 57.37,
+      "type": "spotlight",
+      "cue": "That son grew up",
+      "from": 33.19,
+      "to": 38.23,
       "props": {
-        "glyph_svg": "fire_flames",
+        "char": "drona",
+        "pose": "idle",
+        "background": "bg_battlefield",
+        "eyebrow": "WHEN ASKED",
+        "headline": "DRONA TAUGHT HIM ANYWAY",
+        "glow": "gold"
+      },
+      "music": "low"
+    },
+    {
+      "type": "two_armies",
+      "cue": "Now that student leads",
+      "from": 38.23,
+      "to": 41.92,
+      "props": {
+        "left_army": "army_kaurava",
+        "right_army": "army_pandava",
+        "keyword": "HE LEADS THE ENEMY",
+        "background": "bg_battlefield"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "reflection",
+      "cue": "So he is really",
+      "from": 41.92,
+      "to": 47.35,
+      "props": {
+        "glyph_svg": "fire_torch",
         "left": {
           "char": "duryodhana",
           "pose": "idle"
@@ -108,81 +148,67 @@
           "char": "drona",
           "pose": "idle"
         },
-        "dividing_line": false
+        "dividing_line": true
       },
       "music": "low"
-    },
-    {
-      "type": "outro",
-      "cue": "Every teacher meets",
-      "from": 57.37,
-      "to": 60.68,
-      "props": {
-        "left_char": "krishna",
-        "right_char": "arjuna",
-        "halo_svg": "lotus",
-        "headline": "WHEN HAS YOUR KINDNESS COME BACK AS A WEAPON?",
-        "chips": [
-          "NEXT · VERSE 1.4"
-        ]
-      },
-      "music": "swell"
     }
   ],
   "sfx_cues": [
     {
-      "cue": "He points across the field",
+      "cue": "Look, teacher",
       "kind": "wind",
       "db": -14,
       "offset": 0.2
     },
     {
-      "cue": "Their commander is",
+      "cue": "So Drupada asked",
       "kind": "heartbeat",
       "db": -9
     }
   ],
   "caption_keywords": {
     "hot": [
-      "kindness",
+      "insult",
+      "sting",
+      "humiliated",
       "kill",
-      "killer",
-      "weapon",
-      "fire",
-      "general",
-      "trusted",
-      "gentle"
+      "fix",
+      "kindness",
+      "compliment",
+      "asked",
+      "taught",
+      "anyway"
     ],
     "cool": [
-      "dhrishtadyumna",
-      "drona",
-      "drupad",
       "pandava",
-      "pupil",
-      "disciple",
+      "duryodhana",
+      "drona",
+      "drupada",
+      "drupadas",
       "teacher",
       "student",
-      "guru"
+      "son"
     ]
   },
   "recitation": {
-    "end": 16.3,
+    "start": 3.04,
+    "end": 11.13,
     "lines": [
       [
-        0.0,
-        0.4
+        3.34,
+        4.94
       ],
       [
-        0.4,
-        1.52
+        5.24,
+        6.63
       ],
       [
-        1.52,
-        2.26
+        7.18,
+        8.83
       ],
       [
-        2.26,
-        3.12
+        9.13,
+        10.53
       ]
     ]
   }

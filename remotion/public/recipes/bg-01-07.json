@@ -6,27 +6,27 @@
   "scenes": [
     {
       "type": "hook",
-      "cue": "The prince calls his teacher",
       "from": 0.0,
-      "to": 9.46,
+      "to": 3.64,
       "props": {
-        "eyebrow": "VERSE 1.7",
+        "eyebrow": "BHAGAVAD GITA · 1.7",
         "headline": "BEST OF BRAHMINS",
         "chip": "AND IT IS NOT A COMPLIMENT"
       },
-      "music": "swell"
+      "music": "low"
     },
     {
       "type": "title",
-      "from": 9.46,
-      "to": 18.62,
+      "cue": "asmākaṁ",
+      "from": 3.64,
+      "to": 13.38,
       "props": {
         "book_chip": "BHAGAVAD GITA · 1.7",
         "deva": [
           "अस्माकं तु विशिष्टा ये",
           "तान्निबोध द्विजोत्तम ।",
           "नायका मम सैन्यस्य",
-          "संज्ञार्थं तान्ब्रवीमि ते ॥७॥"
+          "संज्ञार्थं तान्ब्रवीमि ते ॥"
         ],
         "latin": "Bhagavad Gita 1.7 · the veiled dig, chanted"
       }
@@ -34,19 +34,19 @@
     {
       "type": "dialogue",
       "cue": "Duryodhana turns to his",
-      "from": 18.92,
-      "to": 29.15,
+      "from": 13.73,
+      "to": 20.2,
       "props": {
         "left": {
           "char": "duryodhana",
           "pose": "idle",
-          "label": "THE PRINCE",
-          "chip_tint": "hot"
+          "label": "DURYODHANA",
+          "chip_tint": "maroon"
         },
         "right": {
           "char": "drona",
           "pose": "idle",
-          "label": "THE TEACHER",
+          "label": "TEACHER DRONA",
           "chip_tint": "cool"
         },
         "background": "bg_battlefield"
@@ -54,10 +54,22 @@
       "music": "low"
     },
     {
+      "type": "emphasis",
+      "cue": "But first, a dig",
+      "from": 20.2,
+      "to": 21.75,
+      "props": {
+        "big_text": "BUT FIRST, A DIG",
+        "sub_text": "WRAPPED AS PRAISE",
+        "halo_color": "hot"
+      },
+      "music": "low"
+    },
+    {
       "type": "spotlight",
       "cue": "He does not say teacher",
-      "from": 29.15,
-      "to": 34.83,
+      "from": 21.75,
+      "to": 27.39,
       "props": {
         "char": "drona",
         "pose": "idle",
@@ -70,9 +82,9 @@
     },
     {
       "type": "verse_plaque",
-      "cue": "Commentators hear a warning",
-      "from": 34.83,
-      "to": 43.23,
+      "cue": "a priest by birth",
+      "from": 27.39,
+      "to": 34.32,
       "props": {
         "deva": [
           "द्विजोत्तम"
@@ -81,15 +93,40 @@
         "highlighted_words": [
           "BEST OF BRAHMINS"
         ],
-        "caption": "A WARNING WRAPPED AS PRAISE"
+        "caption": "PRIEST BY BIRTH. WARRIOR BY SKILL."
       },
       "music": "drop"
     },
     {
+      "type": "emphasis",
+      "cue": "Be a warrior today",
+      "from": 34.32,
+      "to": 39.02,
+      "props": {
+        "big_text": "BE A WARRIOR TODAY",
+        "sub_text": "NOT A MAN OF PRAYER",
+        "halo_color": "hot"
+      },
+      "music": "swell"
+    },
+    {
+      "type": "two_armies",
+      "cue": "a man who lives",
+      "from": 39.02,
+      "to": 41.89,
+      "props": {
+        "left_army": "army_kaurava",
+        "right_army": "army_pandava",
+        "keyword": "FIGHT, DO NOT PRAY",
+        "background": "bg_battlefield_dusk"
+      },
+      "music": "swell"
+    },
+    {
       "type": "reflection",
-      "cue": "The compliment is placed",
-      "from": 43.23,
-      "to": 55.07,
+      "cue": "The compliment lands first",
+      "from": 41.89,
+      "to": 45.76,
       "props": {
         "glyph_svg": "lotus",
         "left": {
@@ -103,45 +140,17 @@
         "dividing_line": false
       },
       "music": "low"
-    },
-    {
-      "type": "emphasis",
-      "cue": "Sometimes a compliment",
-      "from": 55.07,
-      "to": 57.13,
-      "props": {
-        "big_text": "A COMPLIMENT",
-        "sub_text": "CAN BE A LEASH",
-        "halo_color": "hot"
-      },
-      "music": "swell"
-    },
-    {
-      "type": "outro",
-      "cue": "is a leash",
-      "from": 57.13,
-      "to": 59.68,
-      "props": {
-        "left_char": "krishna",
-        "right_char": "arjuna",
-        "halo_svg": "lotus",
-        "headline": "WHAT COMPLIMENT HAS LEASHED YOU?",
-        "chips": [
-          "NEXT · VERSE 1.8"
-        ]
-      },
-      "music": "swell"
     }
   ],
   "sfx_cues": [
     {
       "cue": "He does not say teacher",
-      "kind": "bell_soft",
-      "db": -9,
-      "offset": 0.1
+      "kind": "wind",
+      "db": -14,
+      "offset": 0.2
     },
     {
-      "cue": "Sometimes a compliment",
+      "cue": "Be a warrior today",
       "kind": "heartbeat",
       "db": -9
     }
@@ -149,39 +158,39 @@
   "caption_keywords": {
     "hot": [
       "dig",
-      "warning",
       "leash",
       "compliment",
       "priest",
-      "best"
+      "warrior",
+      "order"
     ],
     "cool": [
+      "duryodhana",
+      "drona",
       "dwijottama",
       "brahmin",
-      "teacher",
-      "dronacharya",
-      "field",
-      "kitchen"
+      "teacher"
     ]
   },
   "recitation": {
-    "end": 18.62,
+    "start": 4.09,
+    "end": 13.38,
     "lines": [
       [
-        0.0,
-        1.06
+        4.39,
+        6.13
       ],
       [
-        1.12,
-        1.74
+        6.43,
+        8.07
       ],
       [
-        1.74,
-        3.22
+        8.62,
+        10.11
       ],
       [
-        3.22,
-        3.86
+        10.41,
+        12.78
       ]
     ]
   }
