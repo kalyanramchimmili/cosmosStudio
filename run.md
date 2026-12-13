@@ -6,155 +6,167 @@ One entry point. Every command below is `./run.sh <something>`.
 
 ## Render an episode
 
-```
-./run.sh <episode-id>
-```
-
-Full pipeline: Parler narration → Whisper timings → tanpura + SFX mix → Remotion render → faststart remux → auto thumbnail → concat per-platform teaser outro.
-
-```
-./run.sh bg-01-02
+```bash
+./run.sh [--channel <ch>] <episode-id>
 ```
 
-**Needs:** `content/gita/<id>/authored.yaml` + `remotion/public/recipes/<id>.json` (write these first — see `./run.sh new`).
+Full pipeline (channel auto-resolves from `recipe.json` or `content/*/<id>/` when `--channel` is omitted):
 
-**Produces** under `content/gita/<id>/`:
+1. TTS (`parler` / `kokoro` / `f5_tts`) + Whisper word timings
+2. Scene `"cue"` resolution + music bed + SFX + `-14 LUFS` loudnorm
+3. Sequential `ai_video` keyframes (`mflux`) and clips (`ltx-2-mlx`), if present
+4. Remotion `1080×1920` render + faststart remux + thumbnail capture
+5. Optional `next_teaser` / `_outro/subscribe_cta.mp4` concat + YT/IG description generation
+
+**Needs:** `content/<channel>/<id>/authored.yaml` + `remotion/public/recipes/<id>.json` (create both via `./run.sh new`).
+
+**Produces** under `content/<channel>/<id>/`:
 - `voice.wav`, `mix.wav`, `timings.json` — audio artefacts
-- `remotion.mp4` — main video, no outro
-- `final-yt.mp4` + `final-ig.mp4` — with the voiced next-verse teaser
-- `final.mp4` — fallback (only if the next verse's `authored.yaml` doesn't exist yet)
-- `thumb.jpg` — 1080×1920 frame from inside the hook scene, ready for YT upload
-
-Runtime: 5–8 min (depends on script length + first-run Parler model load).
+- `remotion-<id>.mp4` — main video, no outro
+- `final-<id>.mp4` (or `final-<id>-yt.mp4` + `final-<id>-ig.mp4` when `next_teaser` is set) — packaged final output
+- `thumb-<id>.jpg` — `1080×1920` thumbnail frame
+- `description-yt.txt` + `description-ig.txt` — ready-to-paste social descriptions + hashtags
 
 ---
 
 ## Re-render without re-doing the voice
 
-```
-./run.sh --keep-voice <episode-id>
+```bash
+./run.sh --keep-voice [--channel <ch>] <episode-id>
 ```
 
-Reuses existing `voice.wav` + `timings.json`, re-runs the mix and Remotion steps. Use after changing the recipe, scene code, or captions — never after editing `authored.yaml`'s script (the words), because the audio won't match.
-
-```
-./run.sh --keep-voice bg-01-02
-```
+Reuses existing `voice.wav` + `timings.json`, re-runs the mix, clip cache check, Remotion render, packaging, and descriptions. Use after editing visuals, scene cues, or music; do not use after changing spoken words in `authored.yaml`.
 
 ---
 
 ## Scaffold a new episode
 
-```
-./run.sh new <episode-id>
-```
-
-Writes empty-but-valid `authored.yaml` + `recipe.json` so you can edit without starting from scratch. Idempotent — safe to run twice.
-
-```
-./run.sh new bg-01-05
-# edit content/gita/bg-01-05/authored.yaml
-# edit remotion/public/recipes/bg-01-05.json
-./run.sh bg-01-05
+```bash
+./run.sh new [--channel <ch>] <episode-id>
 ```
 
-Currently hardcoded to the `gita` channel (TODO: becomes a flag once a second channel ships).
+Writes starter `authored.yaml` + `recipe.json` tailored to the channel's `visual_mode` (`ai_video`, `puppetry`, or `stills`). Idempotent — refuses to overwrite existing files.
+
+```bash
+./run.sh new --channel <ch> <episode-id>
+```
+
+---
+
+## Generate a keyframe image (`mflux`)
+
+```bash
+./run.sh image --prompt "..." --out style/<channel>/images/<episode-id>/scene_01.png [--model flux2-klein-4b]
+```
+
+Generates a vertical keyframe PNG via local `mflux` (cached by SHA-256 unless `--force` is passed).
+
+---
+
+## Pre-generate AI video clips (`ai_video`)
+
+```bash
+./run.sh clips [--channel <ch>] [--force] [--images-only] <episode-id>
+```
+
+Generates missing `mflux` keyframes and `ltx-2-mlx` `9:16` clips sequentially (`480×832`, `8k + 1` frames), cached by SHA-256.
+
+---
+
+## Generate upload descriptions
+
+```bash
+./run.sh describe [--channel <ch>] <episode-id> [--translation "<text>"]
+```
+
+Builds `content/<channel>/<id>/description-yt.txt` and `description-ig.txt` from `authored.yaml` and `config/channels/<channel>.yaml` (`publish:` handles and hashtags). Also runs automatically on every `./run.sh <episode-id>` render.
+
+---
+
+## Pre-generate preset voice samples
+
+```bash
+./run.sh voice-samples [--adapter all|parler|kokoro|f5_tts] [--all-kokoro] [--force]
+```
+
+Pre-renders standard sample WAVs under `content/tts_auditions/presets/<adapter>/` so the Studio UI plays every preset voice immediately.
+
+---
+
+## Check local toolchain (`doctor`)
+
+```bash
+./run.sh doctor
+```
+
+Verifies `ffmpeg`, `ffprobe`, `node`, `uv`, `.venv`, `remotion/node_modules`, Parler venv, `mflux`, `ltx-2-mlx`, and `shellcheck`.
 
 ---
 
 ## List episodes
 
-```
+```bash
 ./run.sh list [--<channel>]
 ```
 
-Shows every authored episode with status flags: `A` authored.yaml, `R` recipe.json, `voice` wav present, `mp4` rendered.
-
-```
-./run.sh list              # all channels
-./run.sh list --gita       # just gita
-```
+Lists episodes under `content/` with status flags: `A` (`authored.yaml`), `R` (`recipe.json`), `voice`, `mp4`.
 
 ---
 
 ## Web dashboard
 
-```
+```bash
 ./run.sh web
 ```
 
-FastAPI dashboard on `http://localhost:3000`. Browse episodes, scaffold new ones, click Render, tail the live log, play the finished MP4 inline. Spawns `./run.sh <id>` under the hood — same pipeline, just a UI.
-
-First launch auto-installs `fastapi + uvicorn` via `uv`.
+Launches the FastAPI studio at `http://localhost:3000`: manage/create channels, generate keyframes, audition/configure voices, edit episodes, and track live GitLab-style render pipeline stages. First launch auto-installs `fastapi + uvicorn` via `uv`.
 
 ---
 
-## Audition a Parler respelling
+## Audition a Parler pronunciation respelling
 
-```
+```bash
 ./run.sh audition <respell> [more respells ...]
 ```
 
-Fastest feedback loop for tuning `voice.parler.respell` in `config/channels/gita.yaml`. Renders each argument as one take of the same sample sentence so you can A/B them without burning a full 5–8 min episode render.
-
-```
-./run.sh audition Dhuryodhanaa Duryodhan Dhur-yoh-dhan
-```
-
-Writes:
-- `content/tts_auditions/names/<spelling>.wav` — one per spelling
-- `content/tts_auditions/names/all.wav` — concatenated reel
-
-Play with `afplay content/tts_auditions/names/all.wav`. Pick the winner → paste into `voice.parler.respell` → re-render the verse.
-
-Runtime: ~30 s model load (first call), ~5 s per spelling after.
+Renders one take per candidate spelling into `content/tts_auditions/names/` (concatenated as `all.wav`) so you can A/B pronunciation tweaks before adding them to `config/channels/<channel>.yaml` → `voice.parler.respell`.
 
 ---
 
 ## Tests + lint
 
-```
+```bash
 ./run.sh tests
 ```
 
-Runs pytest (schemas, web shapes, `new` idempotency) + ruff + tsc + shellcheck. Skips tsc if `remotion/node_modules` is missing, skips shellcheck if the binary isn't installed (`brew install shellcheck`).
-
-Requires `.venv` (one-time: `uv venv && uv pip install -e ".[dev,web]"`). Auto-installs missing `[dev,web]` extras if the venv exists but pytest/ruff aren't there.
+Runs `pytest` + `ruff` (E, F, W, I, B, C4, PIE, PT, SIM) + `bash -n` + `node --check` (Web UI inline JS) + `tsc --noEmit` + `shellcheck` (skips missing optional tools).
 
 ---
 
 ## Help
 
-```
+```bash
 ./run.sh --help
 ```
-
-Prints the same short usage block that sits at the top of `run.sh`.
 
 ---
 
 ## Common flows
 
-**First-time setup** — see `setup.md`.
-
-**Shipping a new verse end-to-end**:
-```
-./run.sh new bg-01-05            # scaffold
-# — edit authored.yaml + recipe.json —
-./run.sh audition <respell>      # tune any names Parler flakes on
-./run.sh bg-01-05                # render
-# upload content/gita/bg-01-05/final-yt.mp4 to YouTube + thumb.jpg
-# upload content/gita/bg-01-05/final-ig.mp4 to Instagram
+**Shipping a new episode end-to-end:**
+```bash
+./run.sh new --channel <ch> <episode-id>
+# edit content/<ch>/<episode-id>/authored.yaml + remotion/public/recipes/<episode-id>.json
+./run.sh <episode-id>
+# upload final-<episode-id>.mp4, thumb-<episode-id>.jpg, and description-{yt,ig}.txt
 ```
 
-**Visuals-only fix** (recipe tweak, scene code edit):
-```
-./run.sh --keep-voice bg-01-05
+**Visuals-only fix** (recipe, clip, or Remotion edit):
+```bash
+./run.sh --keep-voice <episode-id>
 ```
 
-**Caption says the wrong thing** (Whisper misheard a name):
-```
-./run.sh audition <better-respell>     # find a spelling Parler says cleanly
-# paste winner into config/channels/gita.yaml → voice.parler.respell
-./run.sh bg-01-05                      # full re-run (NOT --keep-voice)
+**Force AI clip regeneration:**
+```bash
+./run.sh --force-clips <episode-id>
 ```

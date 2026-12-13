@@ -98,7 +98,7 @@ Narration tones (`voice.parler.tones`): `calm` (default), `hushed`, `grave`, `wa
 
 **Props / overlays:** `army_kaurava, army_pandava, chariot, oil_lamp, gandiva_bow, panchajanya_conch, pandava_conches, sudarshana_chakra, gada_mace, lotus, inverted_tree, saree_cloth, fire_flames, fire_torch, lamp_flame_variants, god_rays, dust_haze, mist, celestial_halo, audience_silhouettes, horse_silhouettes, child_silhouettes, banners_flags, devanagari_plaque_frame, plaque_dharmakshetre, plaque_chapter, plaque_sloka_wide`
 
-**Poses** (used in `dialogue` / `reflection` / `spotlight`): `idle, sanjaya_reporting, dhrit_grieving, dhrit_listening`. New poses go in `remotion/src/GitaShort.tsx` (channel-level code, not per-episode).
+**Poses** (used in `dialogue` / `reflection` / `spotlight`): `idle, sanjaya_reporting, dhrit_grieving, dhrit_listening`. New poses go in `remotion/src/Episode.tsx` (channel-level code, not per-episode).
 
 After drawing new SVGs in `style/gita/svg/`, mirror to Remotion's public dir:
 
