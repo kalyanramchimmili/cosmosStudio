@@ -26,7 +26,8 @@ from transformers import AutoTokenizer  # noqa: E402
 
 
 def main() -> None:
-    job = json.loads(open(sys.argv[1]).read())
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        job = json.load(fh)
     name = job.get("model", "ai4bharat/indic-parler-tts")
     dev = "mps" if torch.backends.mps.is_available() else "cpu"
     t0 = time.time()

@@ -24,7 +24,7 @@ def norm(w: str) -> str:
     return re.sub(r"[^a-z0-9']", "", w)
 
 
-DIGITS = "zero one two three four five six seven eight nine".split()
+DIGITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 
 
 def spell_digits(heard: list[WordTiming]) -> list[WordTiming]:
