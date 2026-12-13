@@ -11,7 +11,7 @@ REPO = Path(__file__).resolve().parent.parent
 RUN_SH = REPO / "run.sh"
 
 
-@pytest.fixture()
+@pytest.fixture
 def tmp_repo(tmp_path: Path) -> Path:
     """Minimal repo copy: only the dirs run.sh `new` touches."""
     for d in ("content/gita", "remotion/public/recipes"):
@@ -53,3 +53,16 @@ def test_new_requires_id(tmp_repo: Path) -> None:
         cwd=str(tmp_repo),
     )
     assert r.returncode != 0
+
+
+def test_new_custom_channel_scaffolds_narration_and_ai_video(tmp_repo: Path) -> None:
+    (tmp_repo / "content/mythology").mkdir(parents=True)
+    r = subprocess.run(
+        [str(tmp_repo / "run.sh"), "new", "--channel", "mythology", "ram-setu"],
+        capture_output=True,
+        text=True,
+        cwd=str(tmp_repo),
+    )
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert (tmp_repo / "content/mythology/ram-setu/authored.yaml").exists()
+    assert (tmp_repo / "remotion/public/recipes/ram-setu.json").exists()
