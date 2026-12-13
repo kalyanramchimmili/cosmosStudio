@@ -88,6 +88,41 @@ export type QuizProps = {
   chips?: string[];            // call-to-action chips — ["COMMENT A OR B", "NEXT · VERSE 1.2"]
 };
 
+export type AiVideoProps = {
+  clip_src?: string;           // "<episode>/clips/scene_00.mp4" (in public/)
+  clip_duration_sec?: number;  // actual clip length in seconds (for smooth playbackRate stretch)
+  image?: string;              // original keyframe path (e.g. style/<ch>/images/...)
+  image_public?: string;       // staged public/ path for Remotion <Img> fallback
+  image_prompt?: string;
+  prompt?: string;
+  motion_prompt?: string;
+  chip?: string;               // top pill badge, e.g. "THE SECRET OF SINDOOR"
+  ambient_volume?: number;     // 0 (muted, default) .. 1
+  ken_burns?: boolean;         // subtle zoom push-in (default true)
+};
+
+export type AiVideoScene = {
+  id?: string;
+  type: "ai_video";
+  from?: number;
+  to?: number;
+  duration_sec?: number;
+  cue?: string;
+  chip?: string;
+  image?: string;
+  image_public?: string;
+  image_prompt?: string;
+  prompt?: string;
+  motion_prompt?: string;
+  clip_src?: string;
+  clip_duration_sec?: number;
+  seed?: number;
+  ambient_volume?: number;
+  ken_burns?: boolean;
+  ltx_params?: Record<string, unknown>;
+  props?: AiVideoProps;
+};
+
 export type PoseKey =
   | "idle"
   | "sanjaya_reporting"
@@ -104,13 +139,21 @@ export type Scene =
   | { type: "reflection";  from: number; to: number; props: ReflectionProps }
   | { type: "spotlight";   from: number; to: number; props: SpotlightProps }
   | { type: "quiz";        from: number; to: number; props: QuizProps }
-  | { type: "outro";       from: number; to: number; props: OutroProps };
+  | { type: "outro";       from: number; to: number; props: OutroProps }
+  | AiVideoScene;
 
 export type Recipe = {
-  verse_id: string;            // "bg-01-01"
-  channel_bug: string;         // "G"
-  audio: string;               // "voice.wav" (in public/)
-  timings: string;             // "timings.json" (in public/)
+  verse_id?: string;           // "bg-01-01" (legacy Gita)
+  episode_id?: string;         // "hanuman-sindoor" (generic)
+  channel?: string;            // "gita" | "mythology" | ...
+  channel_bug?: string;        // "G"
+  audio?: string;              // "voice.wav" (in public/)
+  timings?: string;            // "timings.json" (in public/)
+  aspect_ratio?: string;
+  width?: number;
+  height?: number;
+  fps?: number;
+  note?: string;
   scenes: Scene[];
   backdrop?: string;           // "sunburst" | "mandala" | "starfield" | "off"; omit = auto-pick by verse number
   // Filled by bin/mix-audio.py from the voice: where the chanted verse is and each pada's span,

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "remotion studio src/index.tsx",
-    "render": "remotion render src/index.tsx GitaShort out/remotion.mp4 --concurrency=4"
+    "render": "remotion render src/index.tsx Episode out/remotion.mp4 --concurrency=4"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.280",
