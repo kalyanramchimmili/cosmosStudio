@@ -1,6 +1,6 @@
-"""Scene timing + sound design for one verse. Called by bin/render-verse after regen-voice.
+"""Scene timing + sound design for one episode. Called by bin/render-verse after regen-voice.
 
-Usage:  python bin/mix-audio.py <VERSE_ID>
+Usage:  python bin/mix-audio.py <EPISODE_ID> [--channel <ch>]
 
 1. Cues: a recipe scene may carry `"cue": "<first words spoken in it>"`. Its `from` is then
    set from timings.json (and the previous scene's `to` follows), so scenes stay in sync
@@ -19,6 +19,7 @@ Writes content/gita/<VERSE_ID>/mix.wav (+ mix.json report)."""
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -29,6 +30,7 @@ import yaml
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
+from agent.channels import channel_config, resolve_channel  # noqa: E402
 from providers import audio_fx  # noqa: E402
 
 TAIL = 0.5  # Root.tsx renders timings.duration + 15 frames
@@ -63,27 +65,31 @@ def resolve_cues(recipe: dict, words: list[dict], duration: float) -> bool:
             sys.exit(f"    cue not found after word {pos}: scene {k} ({sc['type']}) {cue!r}")
         pos = hit + len(want)
         start = 0.0 if k == 0 else round(max(words[hit]["start"] - 0.15, 0), 2)
-        if sc["from"] != start:
+        if sc.get("from") != start:
             sc["from"], changed = start, True
-        if k and scenes[k - 1]["to"] != start:
+        if k and scenes[k - 1].get("to") != start:
             scenes[k - 1]["to"], changed = start, True
     end = round(duration + TAIL, 2)
-    if any(sc.get("cue") for sc in scenes) and scenes[-1]["to"] != end:
+    if any(sc.get("cue") for sc in scenes) and scenes[-1].get("to") != end:
         scenes[-1]["to"], changed = end, True
     return changed
 
 
 def main() -> None:
-    if len(sys.argv) != 2:
-        sys.exit("usage: python bin/mix-audio.py <VERSE_ID>")
-    vid = sys.argv[1]
-    job = REPO / "content/gita" / vid
+    ap = argparse.ArgumentParser()
+    ap.add_argument("episode_id")
+    ap.add_argument("--channel", default=None)
+    args = ap.parse_args()
+
+    vid = args.episode_id
     recipe_path = REPO / "remotion/public/recipes" / f"{vid}.json"
     recipe = json.loads(recipe_path.read_text())
+    channel = resolve_channel(REPO, vid, args.channel or recipe.get("channel"))
+    job = REPO / "content" / channel / vid
     timings = json.loads((job / "timings.json").read_text())
     parts_path = job / "voice_parts.json"
     parts = json.loads(parts_path.read_text()) if parts_path.exists() else {}
-    ch = yaml.safe_load((REPO / "config/channels/gita.yaml").read_text())
+    ch = channel_config(REPO, channel)
     a = ch["audio"]
 
     changed = resolve_cues(recipe, timings["words"], timings["duration"])
@@ -128,7 +134,7 @@ def main() -> None:
             "    [cues] scene times updated: "
             + ", ".join(f"{s['type']} {s['from']:.1f}" for s in recipe["scenes"])
         )
-    last = recipe["scenes"][-1]["to"]
+    last = float(recipe["scenes"][-1].get("to") or timings["duration"])
     if last < timings["duration"]:
         print(
             f"    [cues] WARN: scenes end at {last:.1f}s "
@@ -139,6 +145,8 @@ def main() -> None:
     sfx_map = ch.get("sfx") or {}
     cues = []
     for k, sc in enumerate(recipe["scenes"]):
+        if "from" not in sc:
+            continue
         kind = sc["sfx"] if "sfx" in sc else sfx_map.get(sc["type"])
         if kind:
             cues.append(
@@ -177,7 +185,7 @@ def main() -> None:
     spans = [
         (sc["from"], sc["to"], float(moves[sc["music"]]))
         for sc in recipe["scenes"]
-        if sc.get("music")
+        if sc.get("music") and "from" in sc and "to" in sc
     ]
     if spans:
         audio_fx.music_envelope(bed, spans)

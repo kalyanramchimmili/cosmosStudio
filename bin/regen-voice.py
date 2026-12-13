@@ -1,7 +1,7 @@
-"""TTS + Whisper for any verse. Called by bin/render-verse.
+"""TTS + Whisper for any episode. Called by bin/render-verse.
 
-Usage:  python bin/regen-voice.py <VERSE_ID>
-Expects content/gita/<VERSE_ID>/authored.yaml; writes voice.wav, timings.json,
+Usage:  python bin/regen-voice.py <EPISODE_ID> [--channel <ch>]
+Expects content/<channel>/<EPISODE_ID>/authored.yaml; writes voice.wav, timings.json,
 tts_input.txt and voice_parts.json (recitation span, for the mixer) into the same dir.
 
 TTS adapter comes from config/providers.yaml `tts.free.adapter`:
@@ -15,6 +15,7 @@ TTS adapter comes from config/providers.yaml `tts.free.adapter`:
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -30,6 +31,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 os.environ.setdefault("PYTHONHASHSEED", "0")
 
+from agent.channels import channel_config, resolve_channel  # noqa: E402
 from agent.models import WordTiming  # noqa: E402
 from providers.audio_fx import write_wav  # noqa: E402
 from providers.whisper_stt import WhisperSTT  # noqa: E402
@@ -247,36 +249,47 @@ def recite(tts, rec: dict, voice: str, tmp: Path) -> tuple[np.ndarray, list[dict
     return np.concatenate(parts), words
 
 
-if len(sys.argv) != 2:
-    sys.exit("usage: python bin/regen-voice.py <VERSE_ID>")
-verse_id = sys.argv[1]
-JOB = REPO / "content/gita" / verse_id
+ap = argparse.ArgumentParser()
+ap.add_argument("verse_id")
+ap.add_argument("--channel", default=None)
+_args = ap.parse_args()
+
+verse_id = _args.verse_id
+channel = resolve_channel(REPO, verse_id, _args.channel)
+JOB = REPO / "content" / channel / verse_id
 if not (JOB / "authored.yaml").exists():
     sys.exit(f"missing: {JOB}/authored.yaml")
 
-ch = yaml.safe_load((REPO / "config/channels/gita.yaml").read_text())
+ch = channel_config(REPO, channel)
 voice_cfg = ch["voice"]
 ipa = voice_cfg.get("ipa") or {}
 speed = float(voice_cfg.get("speed", 1.0))
 
 prov = yaml.safe_load((REPO / "config/providers.yaml").read_text())
 tts_free = prov["tts"]["free"]
-adapter = tts_free.get("adapter", "kokoro")
+adapter = voice_cfg.get("adapter") or tts_free.get("adapter", "kokoro")
 
 authored = yaml.safe_load((JOB / "authored.yaml").read_text())
-s = authored["script"]
-# Hook plays FIRST (before the Sanskrit recitation) so the reel has a reason to stay
-# in the first 2 seconds. See the recitation-handling block below for the splice.
-_hook = s["hook_variants"][0]["text"]
-_opener = authored.get("opener", "")
-parts = [
-    _hook,
-    _opener,
-    s["setup"],
-    *s["beats"],
-    s["payoff"],
-    s["loop_line"],
-]
+if authored.get("script"):
+    s = authored["script"]
+    # Hook plays FIRST (before the Sanskrit recitation) so the reel has a reason to stay
+    # in the first 2 seconds. See the recitation-handling block below for the splice.
+    _hook = s["hook_variants"][0]["text"]
+    _opener = authored.get("opener", "")
+    parts = [
+        _hook,
+        _opener,
+        s["setup"],
+        *s["beats"],
+        s["payoff"],
+        s["loop_line"],
+    ]
+elif authored.get("narration"):
+    _hook = ""
+    _opener = ""
+    parts = [authored["narration"]]
+else:
+    sys.exit(f"authored.yaml must define either `script:` or `narration:`: {JOB}/authored.yaml")
 marked = re.sub(r"\s+", " ", " ".join(p.strip().replace("\n", " ") for p in parts if p)).strip()
 TONE_TAG = re.compile(
     r"\{\w+(?:\s+[\d.]+)?\}"
@@ -303,7 +316,7 @@ if adapter == "parler":
 
     def describe(tone: str) -> str:
         if tone not in pcfg["tones"]:
-            sys.exit(f"    unknown tone {{{tone}}}: add it to voice.parler.tones in gita.yaml")
+            sys.exit(f"    unknown tone {{{tone}}}: add it to voice.parler.tones in {channel}.yaml")
         return f"{pcfg['speaker']} speaks {pcfg['tones'][tone]}. {pcfg['base']}"
 else:
     # respellings only for words the IPA lexicon doesn't already cover (Kokoro); all of them for F5
@@ -460,7 +473,7 @@ else:
     )
 
 voice_parts = {"recitation": None, "english_offset": 0.0}
-pre_sloka = REPO / "content" / "gita" / "_slokas" / f"{verse_id}-sloka-f5_tts.wav"
+pre_sloka = REPO / "content" / channel / "_slokas" / f"{verse_id}-sloka-f5_tts.wav"
 if rec:  # recited verse first, over the title card that shows it in Devanagari
     if pre_sloka.exists():
         ra, rwords, rvoice = read_pcm(pre_sloka), [], f"pre-rendered: {pre_sloka.name}"
@@ -550,7 +563,7 @@ if adapter == "parler":
     if m:
         prefix = m.group(1)
         last = int(m.group(3)) if m.group(3) else int(m.group(2))
-        content_dir = REPO / "content/gita"
+        content_dir = REPO / "content" / channel
         next_vid = next(
             (
                 d.name

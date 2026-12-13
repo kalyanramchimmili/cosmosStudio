@@ -1,49 +1,74 @@
 #!/usr/bin/env bash
-# bin/render-verse VERSE_ID
+# bin/render-verse [--keep-voice] [--force-clips] [--channel <ch>] <EPISODE_ID>
 #
-# One-command pipeline for a new verse. Expects two hand-authored files:
-#   content/gita/<VERSE_ID>/authored.yaml           (script, facts, metadata)
-#   remotion/public/recipes/<VERSE_ID>.json      (scene picks + props)
+# One-command pipeline for any episode across any channel. Expects two hand-authored files:
+#   content/<channel>/<EPISODE_ID>/authored.yaml  (script or narration, metadata)
+#   remotion/public/recipes/<EPISODE_ID>.json     (scene plan + props)
 #
 # Does everything else:
-#   1. TTS (Kokoro cast + Sanskrit recitation, or F5-TTS) synthesizes voice.wav
-#   2. Whisper gives word-level timings.json
-#   2b. mix-audio: scene cues -> recipe times; music bed + SFX + loudnorm -> mix.wav
-#   3. Copies voice + timings into remotion/public/<VERSE_ID>/
-#   4. Patches Root.tsx to include this verse (idempotent)
-#   5. Renders via Remotion
-#   6. ffmpeg -movflags +faststart remux → content/gita/<VERSE_ID>/remotion.mp4
+#   1. TTS (Parler / Kokoro / F5-TTS) synthesizes voice.wav + Whisper word timings
+#   2. mix-audio: scene cues -> recipe times; music bed + SFX + loudnorm -> mix.wav
+#   3. gen-clips: generates/caches mflux keyframes + ltx-2-mlx clips for ai_video scenes
+#   4. Copies mix + timings into remotion/public/<EPISODE_ID>/
+#   5. Bundles recipe + timings + audioSrc into --props JSON
+#   6. Renders generic Episode via Remotion + faststart remux -> content/<channel>/<EPISODE_ID>/remotion-<ID>.mp4
+#   7. Concatenates teaser or _outro/subscribe_cta.mp4 -> final-<ID>.mp4
 #
 # Usage:
 #   bin/render-verse bg-01-03
+#   bin/render-verse --channel mythology hanuman-sindoor
 set -euo pipefail
 
 KEEP_VOICE=0
-if [ "${1:-}" = "--keep-voice" ]; then KEEP_VOICE=1; shift; fi
-if [ $# -ne 1 ]; then
-  echo "usage: bin/render-verse [--keep-voice] <VERSE_ID>  (e.g. bg-01-03)" >&2
-  echo "  --keep-voice  reuse the existing voice.wav + timings.json (re-mix and re-render only)" >&2
+FORCE_CLIPS=0
+IMAGES_ONLY=0
+CHANNEL_ARG=""
+VERSE_ID=""
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --keep-voice)  KEEP_VOICE=1; shift ;;
+    --force-clips) FORCE_CLIPS=1; shift ;;
+    --images-only) IMAGES_ONLY=1; shift ;;
+    --channel|-c)  CHANNEL_ARG="${2:-}"; shift 2 ;;
+    --channel=*)   CHANNEL_ARG="${1#*=}"; shift ;;
+    -*)            echo "unknown option: $1" >&2; exit 2 ;;
+    *)
+      if [ -n "$VERSE_ID" ]; then
+        echo "unexpected extra argument: $1" >&2; exit 2
+      fi
+      VERSE_ID="$1"; shift ;;
+  esac
+done
+
+if [ -z "$VERSE_ID" ]; then
+  echo "usage: bin/render-verse [--keep-voice] [--force-clips] [--channel <ch>] <EPISODE_ID>" >&2
+  echo "  --keep-voice   reuse existing voice.wav + timings.json (re-mix and re-render only)" >&2
+  echo "  --force-clips  bypass SHA-256 cache for ai_video keyframes/clips" >&2
   exit 2
 fi
-VERSE_ID="$1"
+
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-JOB="$REPO/content/gita/$VERSE_ID"
+PY="$REPO/.venv/bin/python"
+CHANNEL="$("$PY" -m agent.channels resolve "$VERSE_ID" "$CHANNEL_ARG")"
+COMP_ID="$("$PY" -m agent.channels comp-id "$VERSE_ID")"
+JOB="$REPO/content/$CHANNEL/$VERSE_ID"
 RP="$REPO/remotion"
 PUBLIC="$RP/public/$VERSE_ID"
 RECIPE="$RP/public/recipes/$VERSE_ID.json"
-# Composition id: "Bg" + chapter + verse (zero-padded), e.g. bg-01-03 → Bg0103
-COMP_ID="Bg$(echo "$VERSE_ID" | sed 's/^bg-//; s/-//g')"
 
 if [ ! -f "$JOB/authored.yaml" ]; then
   echo "❌ missing: $JOB/authored.yaml" >&2
-  echo "   write the verse script first (see docs/content.md)" >&2
+  echo "   write the script first (see development.md)" >&2
   exit 1
 fi
 if [ ! -f "$RECIPE" ]; then
   echo "❌ missing: $RECIPE" >&2
-  echo "   write the recipe first (see remotion/public/recipes/bg-01-01.json for shape)" >&2
+  echo "   write the recipe first (see remotion/public/recipes/ for shape)" >&2
   exit 1
 fi
+
+echo "── rendering [$CHANNEL] $VERSE_ID ($COMP_ID) ──"
 
 if [ "$KEEP_VOICE" = 1 ]; then
   echo "[1/7] voice kept (--keep-voice): $(shasum -a 256 "$JOB/voice.wav" | cut -c1-16)…"
@@ -51,11 +76,17 @@ if [ "$KEEP_VOICE" = 1 ]; then
 else
   echo "[1/7] voice regen (TTS + Whisper) …"
   FORGE_RAQM_REEXEC=1 PYTHONHASHSEED=0 \
-    "$REPO/.venv/bin/python" "$REPO/bin/regen-voice.py" "$VERSE_ID"
+    "$PY" "$REPO/bin/regen-voice.py" "$VERSE_ID" --channel "$CHANNEL"
 fi
 
 echo "[1b/7] scene cues + music + sfx + loudness …"
-"$REPO/.venv/bin/python" "$REPO/bin/mix-audio.py" "$VERSE_ID"
+"$PY" "$REPO/bin/mix-audio.py" "$VERSE_ID" --channel "$CHANNEL"
+
+echo "[1c/7] ai_video keyframes & clips (if any) …"
+CLIP_ARGS=("$VERSE_ID" "--channel" "$CHANNEL")
+[ "$FORCE_CLIPS" = 1 ] && CLIP_ARGS+=("--force")
+[ "$IMAGES_ONLY" = 1 ] && CLIP_ARGS+=("--images-only")
+"$PY" "$REPO/bin/gen-clips.py" "${CLIP_ARGS[@]}"
 
 echo "[2/7] copy mix + timings → remotion public …"
 mkdir -p "$PUBLIC"
@@ -65,57 +96,29 @@ for plat in yt ig; do
   [ -f "$JOB/teaser_voice_${plat}.wav" ] && cp "$JOB/teaser_voice_${plat}.wav" "$PUBLIC/teaser_voice_${plat}.wav"
 done
 
-echo "[3/7] patch Root.tsx (idempotent) …"
-ROOT="$RP/src/Root.tsx"
-if ! grep -q "recipes/$VERSE_ID\.json" "$ROOT"; then
-  python3 - <<PY
+echo "[3/7] build Remotion --props …"
+PROPS_FILE="$RP/out/${VERSE_ID}-props.json"
+mkdir -p "$RP/out"
+"$PY" - <<PY
+import json
 from pathlib import Path
-import re
-p = Path("$ROOT"); s = p.read_text()
-vid = "$VERSE_ID"; comp = "$COMP_ID"
-# key short name: Bg0103 → "0103"
-suffix = comp.replace("Bg", "")
-imp = (
-    f'import recipe{suffix}  from "../public/recipes/{vid}.json";\n'
-    f'import timings{suffix} from "../public/{vid}/timings.json";\n'
-)
-# Insert imports after the last existing recipe import.
-s = re.sub(
-    r'((?:import recipe\d+\s+from "../public/recipes/[^"]+";\s*\nimport timings\d+ from "../public/[^"]+/timings\.json";\s*\n)+)',
-    lambda m: m.group(1) + imp, s, count=1,
-)
-# Insert verse entry inside the verses[] array (before the closing "];").
-entry = f'  {{ id: "{comp}", recipe: recipe{suffix} as unknown as Recipe, timings: timings{suffix}, audio: "{vid}/voice.wav" }},\n'
-s = re.sub(r'(const verses: Entry\[\] = \[\n(?:[^\]]|\n)*?)(\n\];)', lambda m: m.group(1) + "\n" + entry + m.group(2), s)
-p.write_text(s)
-print(f"patched: added {comp}")
+props = {
+    "recipe": json.loads(Path("$RECIPE").read_text()),
+    "timings": json.loads(Path("$PUBLIC/timings.json").read_text()),
+    "audioSrc": "$VERSE_ID/voice.wav",
+}
+Path("$PROPS_FILE").write_text(json.dumps(props))
 PY
-else
-  echo "    (already registered)"
-fi
-
-# Root.tsx imports every registered verse's timings; give not-yet-voiced verses a placeholder
-# so a fresh clone (where public/bg-*/ is git-ignored) still bundles.
-grep -o 'public/bg-[0-9-]*/timings.json' "$ROOT" | sort -u | while read -r rel; do
-  f="$RP/$rel"
-  if [ ! -f "$f" ]; then
-    mkdir -p "$(dirname "$f")"
-    echo '{"source":"placeholder","duration":1,"words":[]}' > "$f"
-    echo "    placeholder timings for $(basename "$(dirname "$f")") (not voiced yet)"
-  fi
-done
 
 echo "[4/7] render Remotion → $RP/out/$VERSE_ID.mp4 (1080x1920) …"
-( cd "$RP" && npx remotion render src/index.tsx "$COMP_ID" "out/$VERSE_ID.mp4" --concurrency=4 --scale=1.5 )
+( cd "$RP" && npx remotion render src/index.tsx Episode "out/$VERSE_ID.mp4" --props="out/${VERSE_ID}-props.json" --concurrency=4 --scale=1.5 )
 
 echo "[5/7] faststart remux → $JOB/remotion-${VERSE_ID}.mp4 …"
 ffmpeg -y -hide_banner -loglevel error \
   -i "$RP/out/$VERSE_ID.mp4" -c copy -movflags +faststart "$JOB/remotion-${VERSE_ID}.mp4"
 
 echo "[5b/7] thumbnail → $JOB/thumb-${VERSE_ID}.jpg …"
-# Hook-first flow: capture the midpoint of the hook scene (visible headline + char).
-# Fallback to english_offset + 4 s for older voice_parts without pre_hook.
-TS=$("$REPO/.venv/bin/python" -c "
+TS="$("$PY" -c "
 import json
 try:
     d = json.load(open('$JOB/voice_parts.json'))
@@ -123,37 +126,34 @@ try:
     if pre:
         print(f\"{(pre[0] + pre[1]) / 2:.3f}\")
     else:
-        print(f\"{d.get('english_offset', 0.0) + 4.0:.3f}\")
+        print(f\"{d.get('english_offset', 0.0) + 2.0:.3f}\")
 except Exception:
     print('2.0')
-")
+")"
 ffmpeg -y -hide_banner -loglevel error \
   -i "$JOB/remotion-${VERSE_ID}.mp4" -ss "$TS" -vframes 1 -q:v 2 "$JOB/thumb-${VERSE_ID}.jpg"
 echo "    ✅ $JOB/thumb-${VERSE_ID}.jpg (@ ${TS}s)"
 
 echo "[6/7] stitch outro → final MP4s …"
-# If the next verse's authored.yaml exists, build a per-platform teaser from its
-# hook_variants[0].text and the first keyword with a matching SVG. Otherwise
-# fall back to the static subscribe CTA.
-NEXT_TEASER_JSON="$("$REPO/.venv/bin/python" - <<PY
+NEXT_TEASER_JSON="$("$PY" - <<PY
 import json, re, sys, yaml
 from pathlib import Path
 
 vid = "$VERSE_ID"
+ch_name = "$CHANNEL"
 repo = Path("$REPO")
-# Handle both single-verse ids (bg-01-03) and range-verse ids (bg-01-04-06).
-m = re.match(r"^(bg-\d+)-(\d+)(?:-(\d+))?(?:-[a-z]\w*)?$", vid)  # variant suffix allowed
-if not m: sys.exit(0)
-# authored.yaml next_teaser: {label, title, character} wins (next verse not on this machine)
-own = (yaml.safe_load((repo / "content/gita" / vid / "authored.yaml").read_text()) or {}).get("next_teaser")
+own = (yaml.safe_load((repo / "content" / ch_name / vid / "authored.yaml").read_text()) or {}).get("next_teaser")
 if own and own.get("title"):
-    print(json.dumps({"nextLabel": own.get("label", "NEXT VERSE"), "headline": own["title"],
+    print(json.dumps({"nextLabel": own.get("label", "NEXT EPISODE"), "headline": own["title"],
                       "characterSrc": f"svg/{own.get('character', 'arjuna')}.svg"}))
     sys.exit(0)
+if ch_name != "gita":
+    sys.exit(0)
+m = re.match(r"^(bg-\d+)-(\d+)(?:-(\d+))?(?:-[a-z]\w*)?$", vid)
+if not m: sys.exit(0)
 prefix, start, end = m.group(1), int(m.group(2)), int(m.group(3) or 0)
 last = end if end else start
-# Find the next existing episode dir (handles bg-01-NN or bg-01-NN-MM).
-content = repo / "content/gita"
+content = repo / "content" / ch_name
 nxt = next((d.name for d in sorted(content.iterdir())
             if d.is_dir() and d.name.startswith(f"{prefix}-{last + 1:02d}")
             and (d / "authored.yaml").exists()), None)
@@ -172,8 +172,7 @@ print(json.dumps({
 PY
 )"
 
-# end card audio is levelled to the channel loudness (it has no music bed; it came out ~4 LU quiet)
-TARGET_LUFS="$("$REPO/.venv/bin/python" -c "import yaml;print(yaml.safe_load(open('$REPO/config/channels/gita.yaml'))['audio']['target_lufs'])")"
+TARGET_LUFS="$("$PY" -m agent.channels lufs "$CHANNEL")"
 concat() {
   # concat $1 (main) + $2 (outro) → $3 (final)
   ffmpeg -y -hide_banner -loglevel error \
@@ -190,12 +189,11 @@ import json, os, sys
 from pathlib import Path
 d = json.load(sys.stdin)
 d['platform'] = os.environ['PLATFORM']
-# audio from the main voice regen step; omit prop if the wav is missing (Remotion falls silent)
 aud = Path('$PUBLIC') / f\"teaser_voice_{os.environ['PLATFORM']}.wav\"
 if aud.is_file():
     d['audioSrc'] = f\"{os.environ['VID']}/teaser_voice_{os.environ['PLATFORM']}.wav\"
     import wave
-    with wave.open(str(aud)) as w:  # end card lasts as long as its voice + 1 s
+    with wave.open(str(aud)) as w:
         d['seconds'] = round(w.getnframes() / w.getframerate() + 0.5, 2)
 print(json.dumps(d))
 ")"
@@ -206,14 +204,17 @@ print(json.dumps(d))
     echo "    ✅ $JOB/final-${VERSE_ID}-${PLATFORM}.mp4"
   done
 else
-  OUTRO="$REPO/content/gita/_outro/subscribe_cta.mp4"
+  OUTRO="$REPO/content/$CHANNEL/_outro/subscribe_cta.mp4"
   if [ ! -f "$OUTRO" ]; then
-    echo "    (missing $OUTRO — skipping stitch, final = remotion.mp4)"
+    echo "    (missing $OUTRO — skipping stitch, final = remotion-${VERSE_ID}.mp4)"
     cp "$JOB/remotion-${VERSE_ID}.mp4" "$JOB/final-${VERSE_ID}.mp4"
   else
     concat "$JOB/remotion-${VERSE_ID}.mp4" "$OUTRO" "$JOB/final-${VERSE_ID}.mp4"
   fi
 fi
+
+echo "[6b/7] descriptions → $JOB/description-{yt,ig}.txt …"
+"$PY" "$REPO/bin/make-description.py" "$VERSE_ID" --channel "$CHANNEL"
 
 echo "[7/7] done"
 for MP4 in "$JOB/final-${VERSE_ID}.mp4" "$JOB/final-${VERSE_ID}-yt.mp4" "$JOB/final-${VERSE_ID}-ig.mp4"; do
