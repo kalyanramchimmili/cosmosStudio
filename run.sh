@@ -175,7 +175,7 @@ case "$cmd" in
     echo "── ruff ──"
     "$REPO/.venv/bin/ruff" check "$REPO/agent/" "$REPO/providers/" "$REPO/bin/" "$REPO/web/" "$REPO/tests/"
     echo "── bash -n ──"
-    bash -n "$REPO/run.sh" "$REPO/bin/render-verse" "$REPO/bin/render-hanuman-scenes.sh" && echo "All bash scripts valid!"
+    bash -n "$REPO/run.sh" "$REPO/bin/render-verse" && echo "All bash scripts valid!"
     if command -v node >/dev/null 2>&1 && [ -f "$REPO/web/static/index.html" ]; then
       echo "── web js syntax ──"
       "$REPO/.venv/bin/python" -c "
