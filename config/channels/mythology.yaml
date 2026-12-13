@@ -1,0 +1,65 @@
+name: Mythology Shorts
+niche: Hindu mythology stories, one devotional short at a time
+description: '60-second AI-animated shorts: one story per episode, scene keyframes
+  rendered as 9:16 vertical clips via ltx-2-mlx image-to-video.'
+tone: warm, reverent, cinematic; dignified portrayal of every deity and figure
+audience: English-speaking Hindu diaspora + global mythology-curious audience 18-45
+language: en
+series:
+  kind: topic_list
+content_rules:
+- Deities depicted with dignity; traditional iconography; no humour at their expense.
+- Stories sourced from Ramayana, Mahabharata, Puranas, Bhagavata; cite canonical source
+  in the episode description.
+- Interpretations framed as 'tradition says' / 'one reading is', never stated as fact.
+- English-only narration (unlike Gita, no Sanskrit recitation layer unless the episode
+  specifically calls for it).
+style:
+  art_direction: Pixar-inspired 3D cinematic animation, warm golden light, rich saturated
+    colours, feature-film lighting and depth of field.
+  palette:
+    saffron: '#FF9933'
+    royal_blue: '#1E3A8A'
+    vermilion: '#E34234'
+    gold: '#D4AF37'
+    cream: '#FFF8E7'
+  aspect_ratio: '9:16'
+  reference_resolution: 832x1216
+  video_resolution: 480x832
+voice:
+  speed: 1.05
+  parler:
+    speaker: Divya
+    base: The recording is of very high quality, with very clear audio and the voice
+      sounding close up.
+    max_words: 30
+    default_tone: warm
+    tones:
+      warm: calmly and warmly with gentle wonder, like a storyteller telling a sacred
+        story at a slow, unhurried pace, softly expressive and clear
+      hushed: in a soft, hushed, intimate voice, as if sharing a sacred story
+      grave: slowly and gravely, in a heavy, reverent voice
+    cast: {}
+    respell: {}
+  adapter: parler
+  kokoro_voice: hm_omega
+ltx:
+  model: dgrauet/ltx-2.3-mlx-q4
+  mode: distilled
+  frames: 97
+  frame_rate: 24
+  compute_dtype: float16
+publish:
+  platforms:
+  - youtube
+  - instagram
+  hashtags_yt:
+  - '#HinduMythology'
+  - '#Shorts'
+  - '#IndianMythology'
+  hashtags_ig:
+  - '#HinduMythology'
+  - '#Mythology'
+  - '#SanatanDharma'
+  - '#Reels'
+visual_mode: ai_video

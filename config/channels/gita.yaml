@@ -1,169 +1,169 @@
-# Channel profile — Bhagavad Gita, verse by verse.
-name: "Gita, Verse by Verse"
-niche: "Bhagavad Gita explained one verse at a time"
-description: "45-second animated explainers of each Bhagavad Gita verse: the Sanskrit, an original plain-English translation, and why it still matters."
-tone: "reverent, warm, curious and clear; never preachy, never sectarian; treats the text and every tradition of commentary with respect"
-audience: "curious 18-45 year olds worldwide, Indian diaspora, English-speaking"
-language: "en"
+name: Gita, Verse by Verse
+niche: Bhagavad Gita explained one verse at a time
+description: '45-second animated explainers of each Bhagavad Gita verse: the Sanskrit,
+  an original plain-English translation, and why it still matters.'
+tone: reverent, warm, curious and clear; never preachy, never sectarian; treats the
+  text and every tradition of commentary with respect
+audience: curious 18-45 year olds worldwide, Indian diaspora, English-speaking
+language: en
 series:
-  kind: "verse_by_verse"     # topic suggestions follow the text in order (build step 6)
-  next: "1.2"
-
+  kind: verse_by_verse
+  next: '1.2'
 content_rules:
-  - "Sanskrit text is public domain; translations and explanations must be our own wording."
-  - "Interpretations are labelled as readings ('many commentators read...'), never stated as fact."
-  - "Cite references in the description; never copy modern translations or commentary."
-  - "Deities and epic figures are depicted with dignity in traditional iconography; no humour at their expense, no gore."
-
+- Sanskrit text is public domain; translations and explanations must be our own wording.
+- Interpretations are labelled as readings ('many commentators read...'), never stated
+  as fact.
+- Cite references in the description; never copy modern translations or commentary.
+- Deities and epic figures are depicted with dignity in traditional iconography; no
+  humour at their expense, no gore.
 voice:
   speed: 1.08
-  parler:                    # tts adapter = parler; description = "<speaker> speaks <tone>. <base>"
-    speaker: Raghav            # Indic Parler-TTS named voice (Indian English)
-    base: "He has an Indian English accent and a deep, warm voice with a low pitch. The recording is of very high quality, with very clear audio and the voice sounding close up."
-    max_words: 45              # words per generated passage; ~55+ (27 s+) drifts: repeats, stretched words
-    default_tone: calm         # one steady narrator: scripts use {pause N} only, no tone switches
-    tones:                     # {tone} before a sentence switches delivery (off for the Gita channel)
-      calm: "calmly, like a storyteller, slightly expressive, at a slightly slow, unhurried pace"
-      hushed: "in a soft, hushed, intimate voice, slowly, as if sharing a secret"
-      grave: "slowly and gravely, in a heavy, serious voice"
-      warm: "warmly and gently, slightly expressive, at a moderate pace"
-      tense: "with tension and urgency, expressive, at a moderate pace"
-      anxious: "in an anxious, strained, trembling voice, slowly, like a worried old king"
-    cast: {}                   # [[speaker: ...]] -> a tone; empty = the narrator reads quoted lines in his own voice
-    recitation: "Aman recites slowly and reverently in a deep, steady voice with a low pitch, like a temple chant. The recording is of very high quality, with very clear audio and the voice sounding close up."
-    recitation_text: deva      # deva = Devanagari | say = romanised per pada; recitation: narrator = narrator's voice
-    respell:                   # one token each; Parler says most names well unaided — only list names it actually stumbles on
-      Sanjaya: "Sanjayaa"            # plain "Sanjaya" comes out as "Sanjay"
-      Duryodhana: "Dhuryodhanaa"        # bg-01-02: dragged the 'u' into "Dhooooryodhana"; Hindi-form (drop trailing 'a') lands clean
-      Dronacharya: "Drohnacharya"    # raw "Dronacharya" slurred the first 'o'; audition if still off
-      Drupada: "Droopadha"              # plain "Drupad" came out garbled on bg-01-03
-      Dhrishtadyumna: "Dhrishtadyumna"  # drop the 'h' Parler keeps swallowing; audition if still off
-      Mamakah: "Maamakaa"              # the quiz word (māmakāḥ) said by the English narrator
-      breath: "breth"                  # bg-01-08: raw "breath" came out as voiced "breathe"
-      vipreet: "vi-preet"              # Sanskrit compound in bg-01-10; respell forces /vi-preet/
-      buddhi: "boodhi"                 # bg-01-10 "vipreet buddhi"; forces /BOOD-hee/
-  kokoro_voice: hm_omega     # narrator (Sanjaya) — Kokoro Hindi-English male; used when tts adapter = kokoro
-  cast:                      # [[speaker: ...]] lines in authored.yaml; recitation.speaker
-    dhritarashtra: {kokoro_voice: "hm_psi", speed: 1.0}    # the old blind king
-  ipa:                       # exact pronunciation for Kokoro (beats respelling); 's adds /z/ automatically
-    Kurukshetra: "kʊɾʊkʃˈeːtɾə"
-    Dhritarashtra: "dʰɾɪtəɾˈaːʃʈɾə"
-    Sanjaya: "sˈəɲdʒəjə"
-    dharma: "dʰˈəɾmə"
-    Pandu: "pˈaːɳɖuː"
-    Pandava: "pˈaːɳɖəʋə"
-    Pandavas: "pˈaːɳɖəʋəz"
-    Kurus: "kˈʊɾʊz"
-    Kuru: "kˈʊɾʊ"
-    Gita: "ɡˈiːtaː"
-    Bhagavad: "bʰˈəɡəʋəd"
-    Vyasa: "ʋjˈaːsə"
-    Arjuna: "ˈəɾdʒʊnə"
-    Krishna: "kɾˈɪʃɳə"
-    Hastinapura: "həstɪnaːpˈʊɾə"
-  local_rate_wpm: 150        # storyboard pacing estimate (words/min) for a reflective delivery
-  # For f5_tts: reference sample path is in providers.yaml; sample_text below is its transcript.
-  sample_text: "faced each other at dawn, Arjuna stood in his chariot, drawn by white horses, holding the great Bhagandiv beside him sat Krishna, his friend and charioteer."
-  pronunciations: # paste under voice: in channel profile, replacing the old block
-    # places
-    Kurukshetra: "Kuruk-shetra"
-    Hastinapura: "Hasti-naapoora"
-    Dwaraka: "Dwaa-raka"
-    # Kuru elders
-    Dhritarashtra: "Dree-ta-raash-tra"   # old "Dhruta" came out as "Dharaya Dharashtra"; "dhr" gets a vowel pushed in. Fallback to test: "Dri-ta-raash-tra"
-    Bhishma: "Bheesh-ma"
-    Drona: "Drohna"
-    Dronacharya: "Drona-chaarya"
-    Kripa: "Kripa"
-    Vyasa: "Vyaasa"
-    Sanjaya: "San-jaya"
-    # Pandavas
-    Pandu: "Paan-doo"
-    Pandava: "Paan-dava"
-    Pandavas: "Paan-davas"
-    Yudhishthira: "Yoo-dhish-tira"
-    Bhima: "Bheema"
-    Arjuna: "Ar-joona"
-    Nakula: "Naa-koola"
-    Sahadeva: "Saha-dayva"
-    Abhimanyu: "Abhi-manyoo"
-    Draupadi: "Drow-padee"
-    Drupada: "Droo-pada"
-    Dhrishtadyumna: "Dhrish-ta-dyoomna"
-    Satyaki: "Sat-yaki"
-    Virata: "Vi-raata"
-    Kunti: "Koon-tee"
-    Subhadra: "Su-bhadra"
-    # Kauravas
-    Kaurava: "Kow-rava"
-    Kauravas: "Kow-ravas"
-    Duryodhana: "Door-yodhana"
-    Karna: "Kar-na"
-    Dushasana: "Doo-shaasana"
-    Shakuni: "Shaa-kuni"
-    Ashwatthama: "Ash-wat-taama"
-    Vikarna: "Vi-karna"
-    Jayadratha: "Jaya-dratta"
-    Gandhari: "Gaan-dhaaree"
-    # names of Krishna and Arjuna
-    Krishna: "Krish-na"
-    Madhava: "Maa-dhava"
-    Madhusudana: "Madhu-soodana"
-    Keshava: "Kay-shava"
-    Hrishikesha: "Hree-shee-kaysha"
-    Govinda: "Go-vinda"
-    Janardana: "Ja-nar-dana"
-    Achyuta: "Aa-chyoota"
-    Vasudeva: "Vaasu-dayva"
-    Partha: "Paar-ta"
-    Kaunteya: "Kown-tayya"
-    Gudakesha: "Goo-daa-kaysha"
-    Dhananjaya: "Dhanan-jaya"
-    Bharata: "Bhaa-rata"
-    # weapons and conch shells
-    Gandiva: "Gaan-deeva"
-    Panchajanya: "Pancha-janya"
-    Devadatta: "Dayva-datta"
-    Paundra: "Pownd-ra"
-    Anantavijaya: "Ananta-vijaya"
-    Sughosha: "Soo-ghosha"
-    Manipushpaka: "Mani-pushpaka"
-    # text and themes
-    Bhagavad: "Bhaga-vad"
-    Gita: "Gheeta"            # no "th": English TTS turns "tha" into the soft th of "think"
-    Mahabharata: "Mahaa-bhaarata"
-    Vishvarupa: "Vishva-roopa"
-    Upanishad: "Oo-pani-shad"
-    shloka: "shloh-ka"
-    sutra: "soo-tra"
-    dharma: "dhar-ma"
-    karma: "kar-ma"
-    yoga: "yoh-ga"
-    moksha: "mok-sha"
-    maya: "maa-yaa"
-    samsara: "sam-saara"
-    ahimsa: "a-him-saa"
-    Atman: "Aatman"
-    Brahman: "Braahman"
-    Sattva: "Sat-va"
-    Rajas: "Raa-jas"
-    Tamas: "Ta-mas"
-    Prakriti: "Pra-kriti"
-    Purusha: "Poo-rusha"
-
+  parler:
+    speaker: Raghav
+    base: The recording is of very high quality, with very clear audio and the voice
+      sounding close up.
+    max_words: 45
+    default_tone: calm
+    tones:
+      calm: calmly, like a storyteller, slightly expressive, at a slightly slow, unhurried
+        pace
+      hushed: in a soft, hushed, intimate voice, slowly, as if sharing a secret
+      grave: slowly and gravely, in a heavy, serious voice
+      warm: warmly and gently, slightly expressive, at a moderate pace
+      tense: with tension and urgency, expressive, at a moderate pace
+      anxious: in an anxious, strained, trembling voice, slowly, like a worried old
+        king
+    cast: {}
+    recitation: Aman recites slowly and reverently in a deep, steady voice with a
+      low pitch, like a temple chant. The recording is of very high quality, with
+      very clear audio and the voice sounding close up.
+    recitation_text: deva
+    respell:
+      Sanjaya: Sanjayaa
+      Duryodhana: Dhuryodhanaa
+      Dronacharya: Drohnacharya
+      Drupada: Droopadha
+      Dhrishtadyumna: Dhrishtadyumna
+      Mamakah: Maamakaa
+      breath: breth
+      vipreet: vi-preet
+      buddhi: boodhi
+  kokoro_voice: hm_omega
+  cast:
+    dhritarashtra:
+      kokoro_voice: hm_psi
+      speed: 1.0
+  ipa:
+    Kurukshetra: kʊɾʊkʃˈeːtɾə
+    Dhritarashtra: dʰɾɪtəɾˈaːʃʈɾə
+    Sanjaya: sˈəɲdʒəjə
+    dharma: dʰˈəɾmə
+    Pandu: pˈaːɳɖuː
+    Pandava: pˈaːɳɖəʋə
+    Pandavas: pˈaːɳɖəʋəz
+    Kurus: kˈʊɾʊz
+    Kuru: kˈʊɾʊ
+    Gita: ɡˈiːtaː
+    Bhagavad: bʰˈəɡəʋəd
+    Vyasa: ʋjˈaːsə
+    Arjuna: ˈəɾdʒʊnə
+    Krishna: kɾˈɪʃɳə
+    Hastinapura: həstɪnaːpˈʊɾə
+  local_rate_wpm: 150
+  sample_text: faced each other at dawn, Arjuna stood in his chariot, drawn by white
+    horses, holding the great Bhagandiv beside him sat Krishna, his friend and charioteer.
+  pronunciations:
+    Kurukshetra: Kuruk-shetra
+    Hastinapura: Hasti-naapoora
+    Dwaraka: Dwaa-raka
+    Dhritarashtra: Dree-ta-raash-tra
+    Bhishma: Bheesh-ma
+    Drona: Drohna
+    Dronacharya: Drona-chaarya
+    Kripa: Kripa
+    Vyasa: Vyaasa
+    Sanjaya: San-jaya
+    Pandu: Paan-doo
+    Pandava: Paan-dava
+    Pandavas: Paan-davas
+    Yudhishthira: Yoo-dhish-tira
+    Bhima: Bheema
+    Arjuna: Ar-joona
+    Nakula: Naa-koola
+    Sahadeva: Saha-dayva
+    Abhimanyu: Abhi-manyoo
+    Draupadi: Drow-padee
+    Drupada: Droo-pada
+    Dhrishtadyumna: Dhrish-ta-dyoomna
+    Satyaki: Sat-yaki
+    Virata: Vi-raata
+    Kunti: Koon-tee
+    Subhadra: Su-bhadra
+    Kaurava: Kow-rava
+    Kauravas: Kow-ravas
+    Duryodhana: Door-yodhana
+    Karna: Kar-na
+    Dushasana: Doo-shaasana
+    Shakuni: Shaa-kuni
+    Ashwatthama: Ash-wat-taama
+    Vikarna: Vi-karna
+    Jayadratha: Jaya-dratta
+    Gandhari: Gaan-dhaaree
+    Krishna: Krish-na
+    Madhava: Maa-dhava
+    Madhusudana: Madhu-soodana
+    Keshava: Kay-shava
+    Hrishikesha: Hree-shee-kaysha
+    Govinda: Go-vinda
+    Janardana: Ja-nar-dana
+    Achyuta: Aa-chyoota
+    Vasudeva: Vaasu-dayva
+    Partha: Paar-ta
+    Kaunteya: Kown-tayya
+    Gudakesha: Goo-daa-kaysha
+    Dhananjaya: Dhanan-jaya
+    Bharata: Bhaa-rata
+    Gandiva: Gaan-deeva
+    Panchajanya: Pancha-janya
+    Devadatta: Dayva-datta
+    Paundra: Pownd-ra
+    Anantavijaya: Ananta-vijaya
+    Sughosha: Soo-ghosha
+    Manipushpaka: Mani-pushpaka
+    Bhagavad: Bhaga-vad
+    Gita: Gheeta
+    Mahabharata: Mahaa-bhaarata
+    Vishvarupa: Vishva-roopa
+    Upanishad: Oo-pani-shad
+    shloka: shloh-ka
+    sutra: soo-tra
+    dharma: dhar-ma
+    karma: kar-ma
+    yoga: yoh-ga
+    moksha: mok-sha
+    maya: maa-yaa
+    samsara: sam-saara
+    ahimsa: a-him-saa
+    Atman: Aatman
+    Brahman: Braahman
+    Sattva: Sat-va
+    Rajas: Raa-jas
+    Tamas: Ta-mas
+    Prakriti: Pra-kriti
+    Purusha: Poo-rusha
+  adapter: parler
 art_style:
-  name: "devotional-miniature"
-  reference: "style/gita/reference.md"
-  refs: "style/gita/refs"
+  name: devotional-miniature
+  reference: style/gita/reference.md
+  refs: style/gita/refs
   palette:
-    indigo: "#1F2A5A"
-    night: "#141833"
-    saffron: "#F28C28"
-    gold: "#D4A72C"
-    cream: "#F5E6C8"
-    maroon: "#7A1F2B"
-  caption_emphasis: "saffron"
-
+    indigo: '#1F2A5A'
+    night: '#141833'
+    saffron: '#F28C28'
+    gold: '#D4A72C'
+    cream: '#F5E6C8'
+    maroon: '#7A1F2B'
+  caption_emphasis: saffron
 video:
   target_seconds: 48
   min_seconds: 30
@@ -172,63 +172,87 @@ video:
   height: 1920
   fps: 30
   tail_seconds: 0.5
-
 captions:
-  font: "assets/fonts/Anton-Regular.ttf"   # SIL OFL 1.1
+  font: assets/fonts/Anton-Regular.ttf
   font_size: 88
   words_per_line_min: 2
   words_per_line_max: 4
   center_y: 1200
-  active_box: "maroon"
-  keyword_color: "saffron"
-  safe_zone: {top: 220, bottom: 400, right: 140, left: 60}
-
-cards:                       # on-screen text (shloka, titles) — upper third, inside safe zone
+  active_box: maroon
+  keyword_color: saffron
+  safe_zone:
+    top: 220
+    bottom: 400
+    right: 140
+    left: 60
+cards:
   top: 300
-  font_latin: "assets/fonts/NotoSans-VF.ttf"            # OFL, full IAST diacritics
-  font_devanagari: "assets/fonts/NotoSansDevanagari-VF.ttf"  # OFL; needs libraqm
+  font_latin: assets/fonts/NotoSans-VF.ttf
+  font_devanagari: assets/fonts/NotoSansDevanagari-VF.ttf
   title_size: 58
   body_size: 44
   devanagari_size: 60
-  panel: "night"
+  panel: night
   panel_alpha: 190
-  text: "cream"
-  title: "gold"
-
-music_mood: "devotional"     # assets/music/devotional/, else a generated tanpura-style drone
-
+  text: cream
+  title: gold
+music_mood: devotional
 audio:
   target_lufs: -14.0
   true_peak_db: -1.5
-  music_under_voice_db: -20  # bed loudness vs the voice, before ducking
+  music_under_voice_db: -20
   sfx_master_db: -8
-  sfx_db: {tick: -12, bell: -9, bell_soft: -8, conch: -6, boom: -4, whoosh: -16, heartbeat: -8, wind: -14}
+  sfx_db:
+    tick: -12
+    bell: -9
+    bell_soft: -8
+    conch: -6
+    boom: -4
+    whoosh: -16
+    heartbeat: -8
+    wind: -14
   whoosh_on_cut: true
-  music_moves: {drop: -18, low: -6, swell: 4}   # recipe scene "music": drop | low | swell
-
-sfx:                         # scene type -> effect at scene start (recipe scene "sfx" overrides; null = none)
+  music_moves:
+    drop: -18
+    low: -6
+    swell: 4
+sfx:
   title: bell
   two_armies: conch
   verse_plaque: bell_soft
   emphasis: boom
   outro: bell
-
 budget:
-  per_video_usd: 1.50
+  per_video_usd: 1.5
   hero_shots_max: 3
-
 qa:
   auto_approve_score: 7.0
   max_file_mb: 100
   max_silence_s: 0.7
   max_sync_drift_ms: 150
-
 publish:
-  platforms: [youtube, instagram]
-  timezone: "Asia/Kolkata"
+  platforms:
+  - youtube
+  - instagram
+  youtube_handle: '@cosmicRitham'
+  instagram_handle: '@cosmic.ritham'
+  hashtags_yt:
+  - '#BhagavadGita'
+  - '#Gita'
+  - '#Shorts'
+  - '#cosmicRitham'
+  hashtags_ig:
+  - '#BhagavadGita'
+  - '#Gita'
+  - '#Krishna'
+  - '#Mahabharata'
+  - '#Sanskrit'
+  - '#cosmicRitham'
+  timezone: Asia/Kolkata
   schedule:
-    - "Mon 07:00"
-    - "Wed 07:00"
-    - "Fri 07:00"
-    - "Sun 07:00"
+  - Mon 07:00
+  - Wed 07:00
+  - Fri 07:00
+  - Sun 07:00
   ai_disclosure: true
+visual_mode: puppetry
