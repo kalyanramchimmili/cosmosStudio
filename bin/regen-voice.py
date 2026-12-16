@@ -193,7 +193,7 @@ def tighten_gaps(
     """Parler sometimes stretches the silence between sentences past a second, which drags the
     story and pushes a Short over 60 s. Shorten any silent gap between two script words to
     max_gap s, plus keep[i] s before word i (the authored {pause}, so beats still breathe).
-    Cuts come from the gap's middle and are skipped if they would touch voice.
+    Cuts come from the gap's middle and are skipped if they would touch voice at either end.
     Returns the new audio and the seconds removed."""
     hop = int(0.02 * SR)
     n = len(x) // hop
@@ -207,7 +207,10 @@ def tighten_gaps(
             continue
         r0 = a.end + cap / 2
         r1 = r0 + excess
-        if voiced[int(r0 / 0.02) : int(r1 / 0.02) + 1].any():
+        # never cut at a word's edge; a short blip mid-gap (a breath or a half-said syllable
+        # too short for cut_unscripted) goes with the silence around it
+        i0, i1 = int(r0 / 0.02), int(r1 / 0.02)
+        if voiced[i0 : i0 + 5].any() or voiced[max(i1 - 4, i0) : i1 + 1].any():
             continue
         cuts.append((r0, r1))
     for r0, r1 in reversed(cuts):
